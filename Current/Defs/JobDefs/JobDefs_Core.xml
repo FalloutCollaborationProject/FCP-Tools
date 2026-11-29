@@ -291,6 +291,14 @@
         <reportString>cooking at TargetA.</reportString>
     </JobDef>
 
+    <!-- Load Liberty Prime Bomb -->
+
+    <JobDef>
+        <defName>FCP_LoadLibertyPrimeBomb</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_LoadLibertyPrimeBomb</driverClass>
+        <reportString>loading TargetB onto TargetA.</reportString>
+    </JobDef>
+
     <!-- Radio -->
 
     <JobDef>

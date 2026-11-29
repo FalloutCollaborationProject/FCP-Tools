@@ -9,7 +9,8 @@ public static class SynthDetectionUtility
 
         foreach (Pawn pawn in map.mapPawns.FreeColonists)
         {
-            if (pawn.health.hediffSet.HasHediff(RailroadDefOf.FCP_Hediff_SynthComponents_GenIII))
+            Hediff components = pawn.health.hediffSet.GetFirstHediffOfDef(RailroadDefOf.FCP_Hediff_SynthComponents_GenIII);
+            if (components != null && !components.Visible)
                 yield return pawn;
         }
     }

@@ -55,7 +55,6 @@ public class InfoSettings : SettingsTab
         ["FCP_Settings_Info_Cyberdogs"] = "Rick.FCP.Animals",
         ["FCP_Settings_Info_SuperMutants"] = "Rick.FCP.SuperMutants",
         ["FCP_Settings_Info_Blueprints"] = "Rick.FCP.Wastelanders",
-        ["FCP_Settings_Info_PocketMaps"] = "Rick.FCPPocketMap",
         ["FCP_Settings_Info_FeralWildlife"] = "Rick.FCP.Animals",
         ["FCP_Settings_Info_AnimalHerds"] = "Rick.FCP.Animals",
         ["FCP_Settings_Info_Synths"] = "Rick.FCP.Institute",

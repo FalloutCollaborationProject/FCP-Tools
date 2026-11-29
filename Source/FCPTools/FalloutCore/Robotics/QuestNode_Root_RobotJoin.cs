@@ -13,8 +13,25 @@ namespace FCP.Core.Robotics
 
         public SlateRef<string> presetId;
 
+        public SlateRef<FactionDef> requiredAlly;
+
+        public SlateRef<string> letterLabelKey;
+
+        public SlateRef<string> letterTextKey;
+
         private string signalAccept;
         private string signalReject;
+
+        protected override bool TestRunInt(Slate slate)
+        {
+            FactionDef allyDef = requiredAlly.GetValue(slate);
+            if (allyDef != null && Find.FactionManager.FirstFactionOfDef(allyDef)?.PlayerRelationKind != FactionRelationKind.Ally)
+            {
+                return false;
+            }
+
+            return base.TestRunInt(slate);
+        }
 
         protected override void RunInt()
         {
@@ -79,8 +96,10 @@ namespace FCP.Core.Robotics
         [System.Obsolete]
         public override void SendLetter(Quest quest, Pawn pawn)
         {
-            TaggedString letterTitle = "FCP_LetterLabel_RobotJoins".Translate(pawn.Named("PAWN")).AdjustedFor(pawn);
-            TaggedString letterText = "FCP_Letter_RobotJoins".Translate(pawn.Named("PAWN")).AdjustedFor(pawn);
+            string labelKey = letterLabelKey.GetValue(QuestGen.slate) ?? "FCP_LetterLabel_RobotJoins";
+            string textKey = letterTextKey.GetValue(QuestGen.slate) ?? "FCP_Letter_RobotJoins";
+            TaggedString letterTitle = labelKey.Translate(pawn.Named("PAWN")).AdjustedFor(pawn);
+            TaggedString letterText = textKey.Translate(pawn.Named("PAWN")).AdjustedFor(pawn);
             ChoiceLetter_AcceptJoinerScenario choiceLetter = (ChoiceLetter_AcceptJoinerScenario)LetterMaker.MakeLetter(letterTitle, letterText, FCPDefOf.FCP_Letter_AcceptRobotJoin);
             choiceLetter.signalAccept = signalAccept;
             choiceLetter.signalReject = signalReject;

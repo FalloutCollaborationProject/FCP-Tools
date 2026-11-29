@@ -49,6 +49,10 @@ public class ChoiceLetter_RailroadLiberation : ChoiceLetter
         if (relatedFaction != null)
             relatedFaction.TryAffectGoodwillWith(Faction.OfPlayer, 10, canSendHostilityLetter: false);
 
+        Hediff components = target.health.hediffSet.GetFirstHediffOfDef(RailroadDefOf.FCP_Hediff_SynthComponents_GenIII);
+        if (components != null)
+            components.Severity = 0.5f;
+
         target.needs?.mood?.thoughts?.memories?.TryGainMemory(RailroadDefOf.FCP_Thought_RailroadLiberated);
 
         Find.LetterStack.RemoveLetter(this);

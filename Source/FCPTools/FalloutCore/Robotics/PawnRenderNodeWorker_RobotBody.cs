@@ -20,6 +20,12 @@ namespace FCP.Core.Robotics
                 }
             }
 
+            RobotChargeGraphics chargeGraphics = parms.pawn?.def.GetModExtension<RobotChargeGraphics>();
+            if (chargeGraphics != null && baseGraphic != null)
+            {
+                baseGraphic = chargeGraphics.GraphicFor(parms.pawn) ?? baseGraphic;
+            }
+
             CompColorable colorable = parms.pawn?.GetComp<CompColorable>();
             if (baseGraphic != null && colorable != null && colorable.Active && colorable.Color != baseGraphic.Color)
             {

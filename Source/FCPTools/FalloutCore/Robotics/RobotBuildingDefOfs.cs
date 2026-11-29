@@ -26,4 +26,31 @@ namespace FCP.Core.Robotics
             DefOfHelper.EnsureInitializedInCtor(typeof(ThingDefOf_SentryBot));
         }
     }
+
+    [DefOf]
+    public static class ThingDefOf_LibertyPrime
+    {
+        [MayRequire("Rick.FCP.Robotics")]
+        public static ThingDef FCP_LibertyPrime;
+
+        [MayRequire("Rick.FCP.Robotics")]
+        public static ThingDef FCP_Item_LibertyPrime_Bomb;
+
+        static ThingDefOf_LibertyPrime()
+        {
+            DefOfHelper.EnsureInitializedInCtor(typeof(ThingDefOf_LibertyPrime));
+        }
+    }
+
+    [DefOf]
+    public static class AbilityDefOf_LibertyPrime
+    {
+        [MayRequire("Rick.FCP.Robotics")]
+        public static AbilityDef FCP_Ability_LibertyPrime_Bomb;
+
+        static AbilityDefOf_LibertyPrime()
+        {
+            DefOfHelper.EnsureInitializedInCtor(typeof(AbilityDefOf_LibertyPrime));
+        }
+    }
 }

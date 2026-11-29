@@ -11,6 +11,7 @@ namespace FCP.Core.Robotics
         public static JobDef FCP_HackRobot;
         public static JobDef FCP_RobotPowerDown;
         public static JobDef FCP_MrHandyCook;
+        public static JobDef FCP_LoadLibertyPrimeBomb;
 
         static JobDefOf_Robotics()
         {

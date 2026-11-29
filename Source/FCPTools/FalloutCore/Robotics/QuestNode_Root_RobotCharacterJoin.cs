@@ -20,7 +20,7 @@ namespace FCP.Core.Robotics
             return base.TestRunInt(slate);
         }
 
-        public override Pawn GeneratePawn()
+        public override Pawn GeneratePawn_NewTemp(Map map)
         {
             CharacterDef charDef = characterDef.GetValue(QuestGen.slate);
             Pawn pawn;

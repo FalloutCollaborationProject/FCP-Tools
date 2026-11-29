@@ -92,9 +92,12 @@
         <rulePack>
             <rulesStrings>
                 <li>name->[Raider_Settlements]</li>
+                <li>name->[Raider_Settlement_Prefix] [Raider_Settlement_Place]</li>
             </rulesStrings>
             <rulesFiles>
                 <li>Raider_Settlements->Settlement_Names/Raider/Raider_Settlements</li>
+                <li>Raider_Settlement_Prefix->Settlement_Names/Raider/Raider_Settlement_Prefixes</li>
+                <li>Raider_Settlement_Place->Settlement_Names/Raider/Raider_Settlement_Places</li>
             </rulesFiles>
         </rulePack>
     </RulePackDef>

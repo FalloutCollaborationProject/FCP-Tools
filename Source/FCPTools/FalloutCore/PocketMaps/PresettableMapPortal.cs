@@ -123,6 +123,17 @@ namespace FCP.PocketMaps
                     TrySpawnThing(item, pos, map, spawnedAt);
                 }
             }
+
+            var buildings = map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial);
+            for (int i = buildings.Count - 1; i >= 0; i--)
+            {
+                var b = buildings[i];
+                if (b.def.building?.isAttachment == true && GenConstruct.GetWallAttachedTo(b) == null)
+                {
+                    FCPLog.Warning($"Removed {b.def.defName} at {b.Position} facing {b.Rotation.ToStringHuman()} while spawning a pocket map prefab - there is no wall behind it.");
+                    b.Destroy();
+                }
+            }
         }
 
         private void TrySpawnThing(PrefabItem item, IntVec3 pos, Map map, HashSet<(IntVec3, ThingDef)> spawnedAt)
@@ -143,6 +154,12 @@ namespace FCP.PocketMaps
                 if (quality != null && !string.IsNullOrEmpty(item.quality) && System.Enum.TryParse<QualityCategory>(item.quality, out var qc))
                     quality.SetQuality(qc, null);
 
+                if (item.thingDef.EverTransmitsPower && !ClearPowerTransmitters(building, pos, rot, map))
+                {
+                    FCPLog.Warning($"Skipped {item.thingDef.defName} at {pos} while spawning a pocket map prefab - another power transmitter is already on that cell.");
+                    return;
+                }
+
                 GenSpawn.Spawn(building, pos, map, rot);
 
                 if (item.hp.HasValue && item.hp.Value > 0)
@@ -161,6 +178,23 @@ namespace FCP.PocketMaps
             }
         }
 
+        private bool ClearPowerTransmitters(Building building, IntVec3 pos, Rot4 rot, Map map)
+        {
+            bool isEdifice = building.def.building?.isEdifice ?? true;
+            foreach (var cell in GenAdj.OccupiedRect(pos, rot, building.def.size))
+            {
+                if (!cell.InBounds(map)) continue;
+                var things = map.thingGrid.ThingsListAt(cell);
+                for (int i = things.Count - 1; i >= 0; i--)
+                {
+                    if (!things[i].def.EverTransmitsPower) continue;
+                    if (!isEdifice) return false;
+                    things[i].Destroy();
+                }
+            }
+            return true;
+        }
+
         private List<Pawn> SpawnPawns(Map map, PawnKindsContainer container, Faction faction)
         {
             var spawned = new List<Pawn>();
@@ -172,7 +206,7 @@ namespace FCP.PocketMaps
 
                 for (int i = 0; i < def.count; i++)
                 {
-                    var request = new PawnGenerationRequest(def.pawnKindDef, faction, forceGenerateNewPawn: true);
+                    var request = new PawnGenerationRequest(def.pawnKindDef, faction, forceGenerateNewPawn: true, canGeneratePawnRelations: false);
                     var pawn = PawnGenerator.GeneratePawn(request);
 
                     if (CellFinder.TryRandomClosewalkCellNear(map.Center, map, 999, out var pos))

@@ -569,6 +569,7 @@ public class Window_SynthCustomization : Window
         if (pawn.ageTracker.AgeBiologicalYears != initialAge)
             AgeInjuryUtility.GenerateRandomOldAgeInjuries(pawn, tryNotToKillPawn: true);
 
+        pawn.Notify_DisabledWorkTypesChanged();
         pawn.Drawer.renderer.SetAllGraphicsDirty();
         Close();
     }
