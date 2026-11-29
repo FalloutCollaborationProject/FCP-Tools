@@ -13,13 +13,18 @@ public static class PawnWeaponGenerator_TryGenerateWeaponFor_Patch
     public static void Prefix(Pawn pawn)
     {
         var xenotype = pawn.genes?.Xenotype;
-        if (xenotype == null)
-            return;
 
         allWeaponPairsField ??= typeof(PawnWeaponGenerator).GetField("allWeaponPairs", BindingFlags.NonPublic | BindingFlags.Static);
         var allWeaponPairs = (List<ThingStuffPair>)allWeaponPairsField.GetValue(null);
-        removedPairs = allWeaponPairs.Where(x => !x.thing.CanUseByXenotype(xenotype)).ToList();
-        allWeaponPairs.RemoveAll(x => removedPairs.Contains(x));
+        for (int i = allWeaponPairs.Count - 1; i >= 0; i--)
+        {
+            ThingDef def = allWeaponPairs[i].thing;
+            if ((xenotype != null && !def.CanUseByXenotype(xenotype)) || def.IsUniqueItemAndCreatedAlready())
+            {
+                removedPairs.Add(allWeaponPairs[i]);
+                allWeaponPairs.RemoveAt(i);
+            }
+        }
     }
 
     public static void Finalizer()
