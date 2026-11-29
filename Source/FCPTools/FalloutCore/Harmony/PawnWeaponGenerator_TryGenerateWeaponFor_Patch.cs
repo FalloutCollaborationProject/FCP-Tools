@@ -1,39 +1,25 @@
-using System.Reflection;
 using HarmonyLib;
 
 namespace FCP.Core;
 
 [HarmonyPatchCategory(FCPCoreMod.LatePatchesCategory)]
-[HarmonyPatch(typeof(PawnWeaponGenerator), "TryGenerateWeaponFor")]
+[HarmonyPatch(typeof(PawnWeaponGenerator), nameof(PawnWeaponGenerator.TryGenerateWeaponFor))]
 public static class PawnWeaponGenerator_TryGenerateWeaponFor_Patch
 {
-    private static List<ThingStuffPair> removedPairs = new List<ThingStuffPair>();
-    private static FieldInfo allWeaponPairsField;
-
-    public static void Prefix(Pawn pawn)
+    // Prefix skips workingWeapons.Add(w) in PawnWeaponGenerator for weapons this pawn must not receive.
+    [HarmonyInfix(typeof(List<ThingStuffPair>), "Add", typeof(ThingStuffPair), Positions = [1])]
+    [HarmonyPrefix]
+    public static bool FilterCandidate(ThingStuffPair item, [HarmonyOuter] Pawn pawn)
     {
-        var xenotype = pawn.genes?.Xenotype;
+        ThingDef thingDef = item.thing;
+        XenotypeDef xenotype = pawn.genes?.Xenotype;
+        
+        if (xenotype != null && !thingDef.CanUseByXenotype(xenotype))
+            return false;
 
-        allWeaponPairsField ??= typeof(PawnWeaponGenerator).GetField("allWeaponPairs", BindingFlags.NonPublic | BindingFlags.Static);
-        var allWeaponPairs = (List<ThingStuffPair>)allWeaponPairsField.GetValue(null);
-        for (int i = allWeaponPairs.Count - 1; i >= 0; i--)
-        {
-            ThingDef def = allWeaponPairs[i].thing;
-            if ((xenotype != null && !def.CanUseByXenotype(xenotype)) || def.IsUniqueItemAndCreatedAlready())
-            {
-                removedPairs.Add(allWeaponPairs[i]);
-                allWeaponPairs.RemoveAt(i);
-            }
-        }
-    }
+        if (thingDef.IsUniqueItemAndCreatedAlready())
+            return false;
 
-    public static void Finalizer()
-    {
-        if (removedPairs.Count == 0)
-            return;
-
-        var allWeaponPairs = (List<ThingStuffPair>)allWeaponPairsField.GetValue(null);
-        allWeaponPairs.AddRange(removedPairs);
-        removedPairs.Clear();
+        return true;
     }
 }
