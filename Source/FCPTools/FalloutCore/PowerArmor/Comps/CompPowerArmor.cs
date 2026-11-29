@@ -20,7 +20,7 @@ public class CompPowerArmor : ThingComp
 {
     public CompProperties_PowerArmor Props => props as CompProperties_PowerArmor;
 
-    public CompRefuelable CompRefuelable => parent.GetComp<CompRefuelable>();
+    public CompRefuelable CompRefuelable => field ??= parent.GetComp<CompRefuelable>();
 
     public override void CompTick()
     {
@@ -32,7 +32,7 @@ public class CompPowerArmor : ThingComp
         if (refuelable == null)
             return;
 
-        refuelable.ConsumeFuel(refuelable.GetConsumptionRatePerTick());
+        refuelable.ConsumeFuel(refuelable.P_ConsumptionRatePerTick);
         if (Props.hediffOnEmptyFuel == null || !parent.IsHashIntervalTick(30))
             return;
 

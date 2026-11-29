@@ -15,9 +15,8 @@ public class FCPSettings : ModSettings
 
     public IReadOnlyList<SettingsTab> Tabs => [Info, General, VATS, Enlist, Scenarios, Institute, Debug];
     
-    private Dictionary<Type, SettingsTab> _tabsByType;
     private Dictionary<Type, SettingsTab> TabsByType
-        => _tabsByType ??= Tabs.ToDictionary(tab => tab.GetType());
+        => field ??= Tabs.ToDictionary(tab => tab.GetType());
 
     public T GetTab<T>() where T : SettingsTab
         => TabsByType.TryGetValue(typeof(T), out SettingsTab tab) ? (T)tab : null;
