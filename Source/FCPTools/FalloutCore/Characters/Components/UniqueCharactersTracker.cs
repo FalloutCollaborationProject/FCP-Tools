@@ -28,10 +28,12 @@ public class UniqueCharactersTracker : WorldComponent
         return charactersByDef.TryGetValue(charDef, out var character) && character.PawnExists() && !character.pawn.Dead;
     }
 
+    /// <summary>True only if this character was generated and has since died or been lost.
+    /// Never-generated characters are not dead; use CharacterPawnExists to tell them apart.</summary>
     public bool CharacterPawnDead(CharacterDef charDef)
     {
         if (!charactersByDef.TryGetValue(charDef, out var character))
-            return true;
+            return false; // never generated: available to spawn
         return character.pawn is null or { Dead: true };
     }
 
