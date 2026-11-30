@@ -9,7 +9,7 @@ public enum SynthPodState
     UpdatingProgramming
 }
 
-public class Building_SynthesizerPod : Building, IThingHolder
+public class Building_SynthesizerPod : Building, ISuspendableThingHolder
 {
     private const float IngredientSearchRadius = 8f;
 
@@ -28,6 +28,8 @@ public class Building_SynthesizerPod : Building, IThingHolder
 
     private Pawn ContainedPawn => innerContainer.Count > 0 ? innerContainer[0] : null;
 
+    public bool IsContentsSuspended => true;
+
     public ThingOwner GetDirectlyHeldThings()
     {
         return innerContainer;
@@ -43,6 +45,36 @@ public class Building_SynthesizerPod : Building, IThingHolder
         base.SpawnSetup(map, respawningAfterLoad);
         powerComp = GetComp<CompPowerTrader>();
         UpdatePowerDraw();
+    }
+
+    public override void DeSpawn(DestroyMode mode = DestroyMode.Vanish)
+    {
+        if (mode != DestroyMode.WillReplace)
+        {
+            if (ContainedPawn is { } pawn)
+            {
+                if (state == SynthPodState.UpdatingProgramming)
+                {
+                    // Gestation already finished; only the programming update is interrupted.
+                    innerContainer.TryDrop(pawn, Position, Map, ThingPlaceMode.Near, out _);
+                    pawn.apparel?.DestroyAll(DestroyMode.Vanish);
+                    pawn.Drawer.renderer.SetAllGraphicsDirty();
+                }
+                else
+                {
+                    // Unfinished synth is lost with the pod.
+                    pawn.Destroy(DestroyMode.Vanish);
+                    pawn.Discard(silentlyRemoveReferences: true);
+                }
+            }
+
+            state = SynthPodState.Idle;
+            activeTier = null;
+            ticksRemaining = 0;
+            programmingTicksRemaining = 0;
+        }
+
+        base.DeSpawn(mode);
     }
 
     public override void ExposeData()
