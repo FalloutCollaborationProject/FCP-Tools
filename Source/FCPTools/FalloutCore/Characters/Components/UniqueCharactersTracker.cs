@@ -32,7 +32,7 @@ public class UniqueCharactersTracker : WorldComponent
     {
         if (!charactersByDef.TryGetValue(charDef, out var character))
             return true;
-        return character.pawn == null || character.pawn is { Dead: true };
+        return character.pawn is null or { Dead: true };
     }
 
     public bool CharacterPawnSpawned(CharacterDef charDef)
@@ -96,7 +96,21 @@ public class UniqueCharactersTracker : WorldComponent
 
         PawnGenerationRequest request = requestParams ?? new PawnGenerationRequest(charDef.pawnKind);
         request.KindDef ??= charDef.pawnKind;
-        request.Faction ??= Find.FactionManager.FirstFactionOfDef(charDef.faction);
+
+        if (request.Faction == null)
+        {
+            if (forcedFaction != null)
+            {
+                request.Faction = forcedFaction;
+            }
+            else if (charDef.faction != null)
+            {
+                request.Faction = Find.FactionManager.FirstFactionOfDef(charDef.faction);
+                if (request.Faction == null) 
+                    FCPLog.Warning($"Failed to find existing faction of def {charDef.faction.defName} for character {charDef.defName}");
+            }
+        }
+        
         request.ForceGenerateNewPawn = true;
 
         CharacterDefinitionUtils.ApplyRequestDefinitions(ref request, charDef.definitions);
