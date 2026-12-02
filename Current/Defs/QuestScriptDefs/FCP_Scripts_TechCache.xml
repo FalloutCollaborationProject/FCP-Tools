@@ -3,6 +3,7 @@
 
     <QuestScriptDef>
         <defName>FCP_Quest_TechCache</defName>
+        <label>tech cache</label>
         <rootSelectionWeight>0.9</rootSelectionWeight>
         <rootMinPoints>200</rootMinPoints>
         <defaultChallengeRating>1</defaultChallengeRating>

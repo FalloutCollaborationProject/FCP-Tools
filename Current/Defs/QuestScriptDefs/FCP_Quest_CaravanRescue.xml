@@ -3,6 +3,7 @@
 
     <QuestScriptDef>
         <defName>FCP_Quest_CaravanRescue</defName>
+        <label>caravan rescue</label>
         <rootSelectionWeight>1.0</rootSelectionWeight>
         <rootMinPoints>35</rootMinPoints>
         <defaultChallengeRating>1</defaultChallengeRating>

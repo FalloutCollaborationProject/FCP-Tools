@@ -575,6 +575,8 @@
 	<FCP_Enlist_DeliveryQuests>Delivery Board</FCP_Enlist_DeliveryQuests>
 	<FCP_Enlist_WorkDetails>Work Details</FCP_Enlist_WorkDetails>
 	<FCP_Enlist_AbilityTraining>Ability Training</FCP_Enlist_AbilityTraining>
+	<FCP_TrainingAlreadyActive>{PAWN_nameDef} is already in training.</FCP_TrainingAlreadyActive>
+	<FCP_TrainingNotEnoughFunds>Not enough funds to pay for this training.</FCP_TrainingNotEnoughFunds>
 
 	<!-- GECK -->
 	<FCP_GECK_Activate>Activate G.E.C.K.</FCP_GECK_Activate>

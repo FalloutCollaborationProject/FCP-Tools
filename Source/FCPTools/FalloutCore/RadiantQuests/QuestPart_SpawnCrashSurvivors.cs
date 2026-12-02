@@ -71,6 +71,11 @@ public class QuestPart_SpawnCrashSurvivors : QuestPart
         Find.LetterStack.ReceiveLetter("Crash Site", text, LetterDefOf.NeutralEvent, new LookTargets(center, map));
     }
 
+    public override bool QuestPartReserves(Pawn p)
+    {
+        return pawns != null && pawns.Contains(p);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();

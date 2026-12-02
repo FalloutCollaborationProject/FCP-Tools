@@ -114,6 +114,9 @@ public class QuestNode_GenerateSurvivorGroup : QuestNode
     Pawn GeneratePawn(PawnKindDef kind, Faction fac, int tile)
     {
         PawnGenerationRequest request = new PawnGenerationRequest(kind, fac, PawnGenerationContext.NonPlayer, tile, forceGenerateNewPawn: true, allowDead: false, allowDowned: false, canGeneratePawnRelations: false);
-        return PawnGenerator.GeneratePawn(request);
+        Pawn pawn = PawnGenerator.GeneratePawn(request);
+        QuestGen.AddToGeneratedPawns(pawn);
+        Find.WorldPawns.PassToWorld(pawn);
+        return pawn;
     }
 }

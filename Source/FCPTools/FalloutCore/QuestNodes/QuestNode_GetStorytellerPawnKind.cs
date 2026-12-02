@@ -34,6 +34,9 @@ public class QuestNode_Root_StorytellerJoin : QuestNode_Root_WandererJoin
 	public override Pawn GeneratePawn_NewTemp(Map map)
 	{
 		var extension = Find.Storyteller.def.GetModExtension<ModExtension_StoryTellerIsJoiner>();
+		if (extension == null)
+			return base.GeneratePawn_NewTemp(map);
+
 		List<CharacterDef> available = extension.AllCharacterDefs.Where(def => !UniqueCharactersTracker.Instance.CharacterPawnExists(def)).ToList();
 		CharacterDef charDef = available.Any() ? available.RandomElement() : extension.AllCharacterDefs.First();
 		Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(charDef);

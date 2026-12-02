@@ -51,6 +51,11 @@ public class QuestPart_ShuttleLeaveWithPawns : QuestPart
         }
     }
 
+    public override bool QuestPartReserves(Pawn p)
+    {
+        return pawns != null && pawns.Contains(p);
+    }
+
     public override void ExposeData()
     {
         base.ExposeData();

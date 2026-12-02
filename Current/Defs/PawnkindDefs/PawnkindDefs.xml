@@ -18,7 +18,7 @@
             <li>Nudist</li>
         </disallowedTraits>
         <apparelTags>
-            <li>FCP_Vault_Tec</li>
+            <li>FCP_Vault_Tec_Apparel</li>
         </apparelTags>
         <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
     </PawnKindDef>
@@ -100,7 +100,7 @@
 			<li MayRequire="Rick.FCP.BOS,Rick.FCP.PowerArmor">FCP_Apparel_BoS_T60_Power_Armor_Helmet</li>
 		</apparelRequired>
 		<forcedTraits>
-			<FCP_Power_Armor_Trained />
+			<FCP_Trait_Power_Armor_Trained />
 		</forcedTraits>
         <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
 	</PawnKindDef>

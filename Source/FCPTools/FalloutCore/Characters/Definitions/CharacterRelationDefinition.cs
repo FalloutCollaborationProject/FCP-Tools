@@ -29,25 +29,27 @@ public class CharacterRelationDefinition : CharacterBaseDefinition
             if (otherPawn == null || otherPawn == pawn)
                 continue;
 
-            if (!pawn.relations.DirectRelationExists(rel.relation, otherPawn))
-                pawn.relations.AddDirectRelation(rel.relation, otherPawn);
-
-            PawnRelationDef opposite = OppositeOf(rel.relation);
-            if (opposite != null && !otherPawn.relations.DirectRelationExists(opposite, pawn))
-                otherPawn.relations.AddDirectRelation(opposite, pawn);
+            if (rel.relation == PawnRelationDefOf.Child)
+                AddRelation(otherPawn, PawnRelationDefOf.Parent, pawn);
+            else if (rel.relation == PawnRelationDefOf.Sibling)
+                AddSibling(pawn, otherPawn);
+            else
+                AddRelation(pawn, rel.relation, otherPawn);
         }
     }
 
-    private static PawnRelationDef OppositeOf(PawnRelationDef def)
+    private static void AddRelation(Pawn pawn, PawnRelationDef def, Pawn other)
     {
-        if (def == PawnRelationDefOf.Parent) return PawnRelationDefOf.Child;
-        if (def == PawnRelationDefOf.Child) return PawnRelationDefOf.Parent;
-        if (def == PawnRelationDefOf.Spouse) return PawnRelationDefOf.Spouse;
-        if (def == PawnRelationDefOf.Fiance) return PawnRelationDefOf.Fiance;
-        if (def == PawnRelationDefOf.Lover) return PawnRelationDefOf.Lover;
-        if (def == PawnRelationDefOf.Sibling) return PawnRelationDefOf.Sibling;
-        if (def == PawnRelationDefOf.ExSpouse) return PawnRelationDefOf.ExSpouse;
-        if (def == PawnRelationDefOf.ExLover) return PawnRelationDefOf.ExLover;
-        return null;
+        if (!pawn.relations.DirectRelationExists(def, other) && (!def.reflexive || !other.relations.DirectRelationExists(def, pawn)))
+            pawn.relations.AddDirectRelation(def, other);
+    }
+
+    private static void AddSibling(Pawn pawn, Pawn other)
+    {
+        if (PawnRelationDefOf.Sibling.Worker.InRelation(pawn, other))
+            return;
+
+        var request = new PawnGenerationRequest(pawn.kindDef, pawn.Faction);
+        PawnRelationDefOf.Sibling.Worker.CreateRelation(pawn, other, ref request);
     }
 }

@@ -10,6 +10,7 @@
 
     <QuestScriptDef>
         <defName>FCP_Quest_StorytellerJoins</defName>
+        <label>storyteller joins</label>
         <autoAccept>true</autoAccept>
         <defaultHidden>true</defaultHidden>
         <isRootSpecial>true</isRootSpecial>

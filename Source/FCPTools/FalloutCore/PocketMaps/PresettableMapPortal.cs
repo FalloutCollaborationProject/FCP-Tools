@@ -145,7 +145,7 @@ namespace FCP.PocketMaps
                 return;
             }
 
-            var thing = ThingMaker.MakeThing(item.thingDef, item.stuff);
+            var thing = ThingMaker.MakeThing(item.thingDef, item.stuff ?? GenStuff.DefaultStuffFor(item.thingDef));
             if (thing is Building building)
             {
                 var rot = ParseRotation(item.relativeRotation);

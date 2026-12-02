@@ -122,7 +122,6 @@
             <li>WeaponRanged</li>
         </tradeTags>
         <comps>
-            <li Class="CompProperties_Biocodable"/>
             <li Class="FCP.Core.WeaponCondition.CompProperties_WeaponCondition">
                 <conditionLossPerShot>0.03</conditionLossPerShot>
                 <jamThreshold>30</jamThreshold>

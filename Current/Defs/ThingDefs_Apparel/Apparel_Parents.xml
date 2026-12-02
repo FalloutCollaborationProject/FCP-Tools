@@ -53,12 +53,6 @@
             <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
             <developmentalStageFilter>Adult</developmentalStageFilter>
         </apparel>
-        <comps>
-            <li Class="CompProperties_Forbiddable"/>
-            <li>
-                <compClass>CompColorable</compClass>
-            </li>
-        </comps>
     </ThingDef>
 
 </Defs>

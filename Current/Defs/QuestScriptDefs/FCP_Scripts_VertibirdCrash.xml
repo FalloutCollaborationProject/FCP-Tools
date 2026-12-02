@@ -3,6 +3,7 @@
 
   <QuestScriptDef>
     <defName>FCP_VertibirdCrashRescue</defName>
+    <label>vertibird crash rescue</label>
     <rootSelectionWeight>1.0</rootSelectionWeight>
     <canGiveRoyalFavor>false</canGiveRoyalFavor>
     <expireDaysRange>4~8</expireDaysRange>

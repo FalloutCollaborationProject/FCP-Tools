@@ -90,6 +90,7 @@
             <EquipDelay>3</EquipDelay>
         </statBases>
         <recipeMaker>
+            <workSkill>Crafting</workSkill>
             <skillRequirements>
                 <Crafting>2</Crafting>
             </skillRequirements>
@@ -128,6 +129,7 @@
     <ThingDef Name="FCP_Apparel_Combat_Armor_Light_Base_Craftable" ParentName="FCP_Armor_Machineable_Base" Abstract="True">
         <smeltable>false</smeltable>
         <recipeMaker>
+            <workSkill>Crafting</workSkill>
             <skillRequirements>
                 <Crafting>2</Crafting>
             </skillRequirements>
@@ -173,6 +175,7 @@
     <ThingDef Name="FCP_Apparel_Combat_Armor_Base" Abstract="True" ParentName="FCP_Armor_Machineable_Base">
         <smeltable>false</smeltable>
         <recipeMaker>
+            <workSkill>Crafting</workSkill>
             <skillRequirements>
                 <Crafting>4</Crafting>
             </skillRequirements>
@@ -232,6 +235,7 @@
             <drawSize>0.90</drawSize>
         </graphicData>
         <recipeMaker>
+            <workSkill>Crafting</workSkill>
             <skillRequirements>
                 <Crafting>4</Crafting>
             </skillRequirements>
@@ -294,6 +298,7 @@
             <graphicClass>Graphic_Single</graphicClass>
         </graphicData>
         <recipeMaker>
+            <workSkill>Crafting</workSkill>
             <researchPrerequisite>FCP_Research_BusinessWear</researchPrerequisite>
             <skillRequirements>
                 <Crafting>4</Crafting>

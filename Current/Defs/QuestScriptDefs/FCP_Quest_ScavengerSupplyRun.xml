@@ -3,6 +3,7 @@
 
     <QuestScriptDef>
         <defName>FCP_Quest_ScavengerSupplyRun</defName>
+        <label>scavenger supply run</label>
         <rootSelectionWeight>1.0</rootSelectionWeight>
         <rootMinPoints>50</rootMinPoints>
         <defaultChallengeRating>1</defaultChallengeRating>

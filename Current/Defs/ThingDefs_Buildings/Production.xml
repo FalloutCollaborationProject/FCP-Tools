@@ -843,7 +843,7 @@
         <defName>FCP_Production_Tool_Bench</defName>
         <label>tool bench</label>
         <description>A tool bench.</description>
-        <thingClass>Building_ResearchBench</thingClass>
+        <thingClass>Building_WorkTable</thingClass>
         <graphicData>
             <texPath>Things/Building/Production/FCP_Tool_Bench/FCP_Tool_Bench</texPath>
             <graphicClass>Graphic_Multi</graphicClass>

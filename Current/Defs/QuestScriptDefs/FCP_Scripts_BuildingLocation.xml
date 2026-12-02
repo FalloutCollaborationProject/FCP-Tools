@@ -7,6 +7,7 @@
 
     <QuestScriptDef>
         <defName>FCP_Quest_Power_Armor_Building_Location</defName>
+        <label>power armor location</label>
         <rootSelectionWeight>1.0</rootSelectionWeight>
         <rootMinPoints>0</rootMinPoints>
         <defaultChallengeRating>1</defaultChallengeRating>

@@ -295,6 +295,12 @@ public class CompGauntletSpawner : ThingComp
         }
     }
 
+    private IntVec3 SpawnCell()
+    {
+        Map map = parent.MapHeld;
+        return GenAdj.CellsAdjacent8Way(parent).Where(c => c.InBounds(map) && c.Standable(map)).RandomElementWithFallback(parent.PositionHeld);
+    }
+
     public void DoTrigger()
     {
         if (compRefuelable != null)
@@ -313,11 +319,11 @@ public class CompGauntletSpawner : ThingComp
                         }
                         if (Props.spawnAsDroppod)
                         {
-                            SpawnDropPod(parent.MapHeld, newPawn, parent.RandomAdjacentCell8Way());
+                            SpawnDropPod(parent.MapHeld, newPawn, SpawnCell());
                         }
                         else
                         {
-                            GenSpawn.Spawn(newPawn, parent.RandomAdjacentCell8Way(), parent.MapHeld);
+                            GenSpawn.Spawn(newPawn, SpawnCell(), parent.MapHeld);
                         }
                         spawnedPawns.Add(newPawn);
                         if (spawnedPawns.Count >= Props.maxCount)
@@ -343,11 +349,11 @@ public class CompGauntletSpawner : ThingComp
                     }
                     if (Props.spawnAsDroppod)
                     {
-                        SpawnDropPod(parent.MapHeld, newPawn, parent.RandomAdjacentCell8Way());
+                        SpawnDropPod(parent.MapHeld, newPawn, SpawnCell());
                     }
                     else
                     {
-                        GenSpawn.Spawn(newPawn, parent.RandomAdjacentCell8Way(), parent.MapHeld);
+                        GenSpawn.Spawn(newPawn, SpawnCell(), parent.MapHeld);
                     }
                     spawnedPawns.Add(newPawn);
                     if (spawnedPawns.Count >= Props.maxCount)

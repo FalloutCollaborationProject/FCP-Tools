@@ -3,6 +3,7 @@
 
     <QuestScriptDef>
         <defName>FCP_Quest_SettlementRaidDefense</defName>
+        <label>settlement raid defense</label>
         <rootSelectionWeight>1.0</rootSelectionWeight>
         <rootMinPoints>50</rootMinPoints>
         <defaultChallengeRating>1</defaultChallengeRating>

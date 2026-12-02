@@ -10,7 +10,7 @@
         <label>settlement</label>
         <description>A small settlement.</description>
         <siteTexture>World/WorldObjects/Sites/Outpost</siteTexture>
-        <expandingIconTexture>MapIcons/Sites/FCP_Settlement_Site</expandingIconTexture>
+        <expandingIconTexture>MapIcons/Sites/FCP_Small_Settlement_Site</expandingIconTexture>
         <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
         <showFactionInInspectString>true</showFactionInInspectString>
         <requiresFaction>true</requiresFaction>

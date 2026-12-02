@@ -45,9 +45,9 @@
         </inventoryOptions>
         <gearHealthRange>1~1</gearHealthRange>
         <itemQuality>Good</itemQuality>
-        <weaponMoney>500~500</weaponMoney>
+        <weaponMoney>600~600</weaponMoney>
         <weaponTags>
-            <li>FCP_Gun_Mysterious_Revolver</li>
+            <li>FCP_44Magnum_Revolver</li>
         </weaponTags>
         <apparelRequired>
             <li>FCP_Apparel_Mysterious_Stranger_Outfit</li>

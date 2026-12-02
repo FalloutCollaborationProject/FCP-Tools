@@ -86,11 +86,8 @@ public class IncidentWorker_GautletSpawner : IncidentWorker
     {
         float spawnerPoint = SpawnPoints;
         float totalPointAvailable = parms.points;
-        IntVec3 rootLoc = IntVec3.Invalid;
-        if (TryFindSpawnLoc(map, out var cell))
-        {
-            rootLoc = cell;
-        }
+        if (!TryFindSpawnLoc(map, out IntVec3 rootLoc))
+            yield break;
         if (modExtension.count <= 0)
         {
             while (totalPointAvailable > 0)

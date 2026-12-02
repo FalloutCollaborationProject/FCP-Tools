@@ -28,6 +28,16 @@ public class HediffComp_ForceHostileFaction : HediffComp
         EnsureHostile();
     }
 
+    public override void CompPostTick(ref float severityAdjustment)
+    {
+        base.CompPostTick(ref severityAdjustment);
+        if (!Pawn.IsHashIntervalTick(60) || !Pawn.Spawned || Pawn.Dead || Pawn.Downed || Pawn.IsPrisoner || Pawn.Faction == null || Pawn.Faction.IsPlayer || Pawn.GetLord() != null)
+            return;
+
+        LordJob_AssaultColony lordJob = new LordJob_AssaultColony(Pawn.Faction, canKidnap: false, canTimeoutOrFlee: false);
+        LordMaker.MakeNewLord(Pawn.Faction, lordJob, Pawn.Map, Gen.YieldSingle(Pawn));
+    }
+
     private void EnsureHostile()
     {
         Faction faction = Find.FactionManager.FirstFactionOfDef(Props.factionDef) ?? Faction.OfPirates;
@@ -36,13 +46,5 @@ public class HediffComp_ForceHostileFaction : HediffComp
         {
             Pawn.SetFaction(faction);
         }
-
-        if (!Pawn.Spawned || Pawn.Map == null || Pawn.GetLord() != null)
-        {
-            return;
-        }
-
-        LordJob_AssaultColony lordJob = new LordJob_AssaultColony(faction, canKidnap: false, canTimeoutOrFlee: false);
-        LordMaker.MakeNewLord(faction, lordJob, Pawn.Map, Gen.YieldSingle(Pawn));
     }
 }
