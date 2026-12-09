@@ -12,7 +12,6 @@ public class UniqueCharactersTracker : WorldComponent
     private HashSet<ThingDef> spawnedUniqueThings = [];
 
     private readonly Dictionary<CharacterDef, UniqueCharacter> charactersByDef = new Dictionary<CharacterDef, UniqueCharacter>();
-    private readonly Dictionary<Pawn, UniqueCharacter> charactersByPawn = new Dictionary<Pawn, UniqueCharacter>();
 
     public UniqueCharactersTracker(World world) : base(world)
     {
@@ -53,7 +52,8 @@ public class UniqueCharactersTracker : WorldComponent
 
     public bool TryGetPawnCharacter(Pawn pawn, out UniqueCharacter character)
     {
-        return charactersByPawn.TryGetValue(pawn, out character);
+        character = pawn.FcpCharacter;
+        return character != null;
     }
 
     public bool IsUniquePawn(Pawn pawn)
@@ -120,7 +120,7 @@ public class UniqueCharactersTracker : WorldComponent
             request.ForcedCustomXenotype = null;
         }
 
-        CharacterDefinitionUtils.ApplyRequestDefinitions(ref request, charDef.definitions);
+        request.ApplyCharacterDefinitions(charDef);
         Pawn pawn = PawnGenerator.GeneratePawn(request);
 
         if (character == null)
@@ -131,11 +131,11 @@ public class UniqueCharactersTracker : WorldComponent
         }
         else if (character.pawn != null)
         {
-            charactersByPawn.Remove(character.pawn);
+            character.pawn.FcpCharacter = null;
         }
 
         character.pawn = pawn;
-        charactersByPawn[pawn] = character;
+        pawn.FcpCharacter = character;
         world.worldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
 
         ApplyInitialDefinitions(pawn, charDef.definitions.Where(def => !IsCharacterLink(def)));
@@ -201,20 +201,21 @@ public class UniqueCharactersTracker : WorldComponent
         Instance = this;
 
         if (fromLoad)
-            RebuildDictionaries();
+            RebuildCharacterLookups();
     }
 
-    private void RebuildDictionaries()
+    private void RebuildCharacterLookups()
     {
         charactersByDef.Clear();
-        charactersByPawn.Clear();
 
         foreach (UniqueCharacter character in characters)
         {
             if (character.def != null)
                 charactersByDef[character.def] = character;
-            if (character.pawn != null)
-                charactersByPawn[character.pawn] = character;
+            if (character.pawn != null && character.def != null)
+            {
+                character.pawn.FcpCharacter = character;
+            }
         }
     }
 

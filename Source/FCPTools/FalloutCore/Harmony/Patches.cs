@@ -493,20 +493,19 @@ public static class Patches
 
     public static bool PawnGroupKindWorker_Trader_GeneratePawns_Prefix(PawnGroupMakerParms parms, PawnGroupMaker groupMaker)
     {
-        if (groupMaker is GroupMakerWithCustomTraderChar dedicatedTrader)
-        {
-            var tracker = UniqueCharactersTracker.Instance;
-            return dedicatedTrader.characterDefs.Any(c => c != null && !tracker.CharacterPawnDead(c));
-        }
-
-        if (groupMaker is not GroupMakerWithTraderKind groupMakerWithTrader) return true;
-        if (groupMakerWithTrader.traderKinds.Empty())
+        if (CharacterGroupConfig.For(groupMaker) is not { } config)
+            return true;
+        if (groupMaker is GroupMakerWithCustomTraderChar)
+            return config.Characters.Any(c => c != null && !UniqueCharactersTracker.Instance.CharacterPawnDead(c));
+        if (config.TraderKinds == null)
+            return true;
+        if (config.TraderKinds.Empty())
         {
             FCPLog.Warning("A GroupMakerWithTraderKind was defined without any traderKindDefs assigned");
             return true;
         }
 
-        parms.traderKind = groupMakerWithTrader.traderKinds.RandomElement();
+        parms.traderKind = config.TraderKinds.RandomElement();
         return true;
     }
 
@@ -516,45 +515,27 @@ public static class Patches
 
     public static bool PawnGroupKindWorker_Trader_GenerateTrader_Prefix(ref Pawn __result, PawnGroupMakerParms parms, PawnGroupMaker groupMaker, TraderKindDef traderKind)
     {
-        if (groupMaker is GroupMakerWithCustomTraderChar dedicatedTrader)
-        {
-            var tracker = UniqueCharactersTracker.Instance;
-            var dedicatedCharacter = dedicatedTrader.characterDefs.FirstOrDefault(c => tracker.CanJoinEncounter(c, parms.faction));
-            if (dedicatedCharacter == null) return true;
-            var dedicatedPawn = tracker.GetOrGenPawn(dedicatedCharacter, null, parms.faction);
-            dedicatedPawn.mindState.wantsToTradeWithColony = true;
-            PawnComponentsUtility.AddAndRemoveDynamicComponents(dedicatedPawn, true);
-            dedicatedPawn.trader.traderKind = dedicatedTrader.traderKind;
-            parms.points -= dedicatedPawn.kindDef.combatPower;
-            __result = dedicatedPawn;
-            return false;
-        }
+        if (groupMaker is not (GroupMakerWithCustomTraderChar or GroupMakerWithTraderKind)
+            || CharacterGroupConfig.For(groupMaker) is not { } config || config.Characters.NullOrEmpty())
+            return true;
 
-        if (groupMaker is not GroupMakerWithTraderKind groupMakerWithTrader || groupMakerWithTrader.characterDefs.Empty()) return true;
-        if (!Rand.Chance(groupMakerWithTrader.characterChance)) return true;
-        var list = groupMakerWithTrader.characterDefs.ToList();
-        var uniqueCharTracker = UniqueCharactersTracker.Instance;
-        Pawn customPawn = null;
-        CharacterDef chosenCharacter = null;
-        var faction = parms.faction;
-        while (list.Count > 0)
-        {
-            var index = Rand.Range(0, list.Count);
-            var characterCustom = list[index];
-            if (uniqueCharTracker.CanJoinEncounter(characterCustom, faction))
-            {
-                customPawn = uniqueCharTracker.GetOrGenPawn(characterCustom, null, faction);
-                chosenCharacter = characterCustom;
-                break;
-            }
-            list.RemoveAt(index);
-        }
-        if (customPawn == null) return true;
-        customPawn.mindState.wantsToTradeWithColony = true;
-        PawnComponentsUtility.AddAndRemoveDynamicComponents(customPawn, true);
-        customPawn.trader.traderKind = groupMakerWithTrader.characterTraderKinds.TryGetValue(chosenCharacter, out var boundTraderKind) ? boundTraderKind : traderKind;
-        parms.points -= customPawn.kindDef.combatPower;
-        __result = customPawn;
+        var tracker = UniqueCharactersTracker.Instance;
+        CharacterDef chosen;
+        if (groupMaker is GroupMakerWithCustomTraderChar)
+            chosen = config.Characters.FirstOrDefault(def => tracker.CanJoinEncounter(def, parms.faction));
+        else
+            chosen = Rand.Chance(config.Chance) ? config.PickAvailable(tracker, parms.faction) : null;
+        if (chosen == null)
+            return true;
+
+        Pawn pawn = tracker.GetOrGenPawn(chosen, null, parms.faction);
+        pawn.mindState.wantsToTradeWithColony = true;
+        PawnComponentsUtility.AddAndRemoveDynamicComponents(pawn, true);
+        pawn.trader.traderKind = config.DedicatedTraderKind
+            ?? config.CharacterTraderKinds?.GetValueOrDefault(chosen)
+            ?? traderKind;
+        parms.points -= pawn.kindDef.combatPower;
+        __result = pawn;
         return false;
     }
 
@@ -564,30 +545,20 @@ public static class Patches
 
     public static void PawnGroupKindWorker_Normal_GeneratePawns_Postfix(PawnGroupMakerParms parms, PawnGroupMaker groupMaker, ref List<Pawn> outPawns)
     {
-        if (groupMaker is not GroupMakerWithCustomChar groupMakerWithCustomChar) return;
-        if (groupMakerWithCustomChar.characterDefs.Empty())
+        if (groupMaker is not GroupMakerWithCustomChar || CharacterGroupConfig.For(groupMaker) is not { } config)
+            return;
+        if (config.Characters.NullOrEmpty())
         {
             FCPLog.Warning("A GroupMakerWithCustomChar was defined without any characterDefs assigned");
             return;
         }
-        if (!Rand.Chance(groupMakerWithCustomChar.characterChance)) return;
-        var list = groupMakerWithCustomChar.characterDefs.ToList();
-        var uniqueCharTracker = UniqueCharactersTracker.Instance;
-        Pawn customPawn = null;
-        var faction = parms.faction;
-        while (list.Count > 0)
-        {
-            var index = Rand.Range(0, list.Count);
-            var characterCustom = list[index];
-            if (uniqueCharTracker.CanJoinEncounter(characterCustom, faction))
-            {
-                customPawn = uniqueCharTracker.GetOrGenPawn(characterCustom, null, faction);
-                break;
-            }
-            list.RemoveAt(index);
-        }
-        if (customPawn == null) return;
-        outPawns.Add(customPawn);
+        if (!Rand.Chance(config.Chance))
+            return;
+
+        var tracker = UniqueCharactersTracker.Instance;
+        CharacterDef chosen = config.PickAvailable(tracker, parms.faction);
+        if (chosen != null)
+            outPawns.Add(tracker.GetOrGenPawn(chosen, null, parms.faction));
     }
 
     #endregion
@@ -670,11 +641,7 @@ public static class Patches
     {
         var tracker = UniqueCharactersTracker.Instance;
 
-        var leaderDefs = CharacterRoleUtils.GetAllWithRole<CharacterRole_FactionLeader>()
-            .Where(charWithRole => charWithRole.characterDef.faction == __instance.def)
-            .OrderByDescending(charWithRole => charWithRole.role.seniority);
-
-        foreach (CharacterDefWithRole<CharacterRole_FactionLeader> charWithRole in leaderDefs)
+        foreach (var charWithRole in CharacterRoleUtils.GetLeaders(__instance.def))
         {
             if (tracker.CharacterPawnDead(charWithRole.characterDef))
                 continue;

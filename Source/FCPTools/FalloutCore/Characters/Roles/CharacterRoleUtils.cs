@@ -7,6 +7,11 @@ public static class CharacterRoleUtils
 {
     private static readonly Dictionary<Type, IList> RoleRegistry = new Dictionary<Type, IList>();
 
+    private static readonly Dictionary<FactionDef, CharacterDefWithRole<CharacterRole_FactionLeader>[]> LeadersByFaction;
+
+    internal static IReadOnlyList<CharacterDefWithRole<CharacterRole_FactionLeader>> GetLeaders(FactionDef faction)
+        => LeadersByFaction.GetValueOrDefault(faction) ?? [];
+
     public static IReadOnlyList<CharacterDefWithRole<TRole>> GetAllWithRole<TRole>() where TRole : CharacterRole
     {
         if (RoleRegistry.TryGetValue(typeof(TRole), out IList roleList))
@@ -28,6 +33,8 @@ public static class CharacterRoleUtils
         {
             foreach (CharacterRole role in characterDef.roles)
             {
+                if (role == null)
+                    continue;
                 Type roleType = role.GetType();
 
                 if (!RoleRegistry.ContainsKey(roleType))
@@ -45,8 +52,9 @@ public static class CharacterRoleUtils
                 RoleRegistry[roleType].Add(defWithRole);
             }
         }
+        LeadersByFaction = GetAllWithRole<CharacterRole_FactionLeader>()
+            .Where(entry => entry.characterDef.faction != null)
+            .GroupBy(entry => entry.characterDef.faction)
+            .ToDictionary(group => group.Key, group => group.OrderByDescending(entry => entry.role.seniority).ToArray());
     }
-
-    
-
 }

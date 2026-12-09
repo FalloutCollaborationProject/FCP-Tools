@@ -8,13 +8,9 @@ namespace FCP.Core
     {
         public static void Postfix(Pawn __instance, ref string __result)
         {
-            UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
-            if (tracker != null
-                && tracker.TryGetPawnCharacter(__instance, out UniqueCharacter character)
-                && !character.def.description.NullOrEmpty())
-            {
-                __result = character.def.description;
-            }
+            CharacterDef def = __instance.CharacterDefinition;
+            if (def != null && !def.description.NullOrEmpty())
+                __result = def.description;
         }
     }
 }
