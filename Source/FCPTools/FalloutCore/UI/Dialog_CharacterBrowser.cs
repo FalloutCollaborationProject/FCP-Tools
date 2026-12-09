@@ -660,8 +660,7 @@ public class Dialog_CharacterBrowser : Window
 
         if (Widgets.ButtonText(gotoButton, "Go to Pawn") && canGoTo)
         {
-            Pawn pawn = tracker.GetOrGenPawn(selectedCharacter);
-            if (pawn is { Spawned: true })
+            if (tracker.TryGetExistingPawn(selectedCharacter, out Pawn pawn) && pawn.Spawned)
             {
                 CameraJumper.TryJumpAndSelect(pawn);
                 Close();

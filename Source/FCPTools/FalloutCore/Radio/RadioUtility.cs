@@ -14,7 +14,8 @@ public static class RadioUtility
             failReason = "FCP_Radio_TraderDead".Translate(characterDef.LabelCap);
             return false;
         }
-        if (tracker.CharacterPawnSpawned(characterDef))
+        Faction faction = Find.FactionManager.FirstFactionOfDef(characterDef.faction);
+        if (faction == null || !tracker.CanJoinEncounter(characterDef, faction))
         {
             failReason = "FCP_Radio_TraderBusy".Translate(characterDef.LabelCap);
             return false;

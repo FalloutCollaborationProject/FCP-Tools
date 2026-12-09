@@ -496,7 +496,7 @@ public static class Patches
         if (groupMaker is GroupMakerWithCustomTraderChar dedicatedTrader)
         {
             var tracker = UniqueCharactersTracker.Instance;
-            return dedicatedTrader.characterDefs.Any(c => !tracker.CharacterPawnDead(c));
+            return dedicatedTrader.characterDefs.Any(c => c != null && !tracker.CharacterPawnDead(c));
         }
 
         if (groupMaker is not GroupMakerWithTraderKind groupMakerWithTrader) return true;
@@ -519,7 +519,7 @@ public static class Patches
         if (groupMaker is GroupMakerWithCustomTraderChar dedicatedTrader)
         {
             var tracker = UniqueCharactersTracker.Instance;
-            var dedicatedCharacter = dedicatedTrader.characterDefs.FirstOrDefault(c => !tracker.CharacterPawnDead(c) && !tracker.CharacterPawnSpawned(c));
+            var dedicatedCharacter = dedicatedTrader.characterDefs.FirstOrDefault(c => tracker.CanJoinEncounter(c, parms.faction));
             if (dedicatedCharacter == null) return true;
             var dedicatedPawn = tracker.GetOrGenPawn(dedicatedCharacter, null, parms.faction);
             dedicatedPawn.mindState.wantsToTradeWithColony = true;
@@ -541,7 +541,7 @@ public static class Patches
         {
             var index = Rand.Range(0, list.Count);
             var characterCustom = list[index];
-            if (!uniqueCharTracker.CharacterPawnDead(characterCustom) && !uniqueCharTracker.CharacterPawnSpawned(characterCustom))
+            if (uniqueCharTracker.CanJoinEncounter(characterCustom, faction))
             {
                 customPawn = uniqueCharTracker.GetOrGenPawn(characterCustom, null, faction);
                 chosenCharacter = characterCustom;
@@ -579,8 +579,7 @@ public static class Patches
         {
             var index = Rand.Range(0, list.Count);
             var characterCustom = list[index];
-            if (!uniqueCharTracker.CharacterPawnDead(characterCustom) &&
-                !uniqueCharTracker.CharacterPawnSpawned(characterCustom))
+            if (uniqueCharTracker.CanJoinEncounter(characterCustom, faction))
             {
                 customPawn = uniqueCharTracker.GetOrGenPawn(characterCustom, null, faction);
                 break;
@@ -677,6 +676,12 @@ public static class Patches
 
         foreach (CharacterDefWithRole<CharacterRole_FactionLeader> charWithRole in leaderDefs)
         {
+            if (tracker.CharacterPawnDead(charWithRole.characterDef))
+                continue;
+            if (tracker.TryGetExistingPawn(charWithRole.characterDef, out Pawn existing)
+                && (existing.Faction != __instance || !charWithRole.role.PawnIsValid(existing)))
+                continue;
+
             var request = new PawnGenerationRequest(charWithRole.characterDef.pawnKind, __instance);
             Pawn leader = tracker.GetOrGenPawn(charWithRole.characterDef, request);
 
