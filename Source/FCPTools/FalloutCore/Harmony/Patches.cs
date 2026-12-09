@@ -496,7 +496,7 @@ public static class Patches
         if (CharacterGroupConfig.For(groupMaker) is not { } config)
             return true;
         if (groupMaker is GroupMakerWithCustomTraderChar)
-            return config.Characters.Any(c => c != null && !UniqueCharactersTracker.Instance.CharacterPawnDead(c));
+            return config.Characters.Any(c => c != null && !Find.UniqueCharacters.CharacterPawnDead(c));
         if (config.TraderKinds == null)
             return true;
         if (config.TraderKinds.Empty())
@@ -519,7 +519,7 @@ public static class Patches
             || CharacterGroupConfig.For(groupMaker) is not { } config || config.Characters.NullOrEmpty())
             return true;
 
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
         CharacterDef chosen;
         if (groupMaker is GroupMakerWithCustomTraderChar)
             chosen = config.Characters.FirstOrDefault(def => tracker.CanJoinEncounter(def, parms.faction));
@@ -555,7 +555,7 @@ public static class Patches
         if (!Rand.Chance(config.Chance))
             return;
 
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
         CharacterDef chosen = config.PickAvailable(tracker, parms.faction);
         if (chosen != null)
             outPawns.Add(tracker.GetOrGenPawn(chosen, null, parms.faction));
@@ -639,7 +639,7 @@ public static class Patches
 
     public static bool Faction_TryGenerateNewLeader_Prefix(Faction __instance, ref bool __result)
     {
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
 
         foreach (var charWithRole in CharacterRoleUtils.GetLeaders(__instance.def))
         {

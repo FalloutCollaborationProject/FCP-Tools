@@ -19,7 +19,7 @@ namespace FCP.Core.Robotics
                 return;
             }
 
-            UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+            UniqueCharactersTracker tracker = Find.UniqueCharacters;
             if (tracker == null)
             {
                 return;

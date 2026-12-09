@@ -30,7 +30,7 @@ public class GenStep_SpawnSettlementPawns : GenStep
 
         if (guaranteedCharacters != null)
         {
-            UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+            UniqueCharactersTracker tracker = Find.UniqueCharacters;
             for (int i = 0; i < guaranteedCharacters.Count; i++)
             {
                 Pawn pawn = tracker.GetOrGenPawn(guaranteedCharacters[i], null, settlement.Faction);

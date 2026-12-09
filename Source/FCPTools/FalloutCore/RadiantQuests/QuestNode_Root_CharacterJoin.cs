@@ -12,7 +12,7 @@ namespace FCP.Core.RadiantQuests
         protected override bool TestRunInt(Slate slate)
         {
             CharacterDef charDef = characterDef.GetValue(slate);
-            if (charDef != null && UniqueCharactersTracker.Instance.CharacterPawnExists(charDef))
+            if (charDef != null && Find.UniqueCharacters.CharacterPawnExists(charDef))
             {
                 return false;
             }
@@ -28,7 +28,7 @@ namespace FCP.Core.RadiantQuests
         public override Pawn GeneratePawn_NewTemp(Map map)
         {
             CharacterDef charDef = characterDef.GetValue(QuestGen.slate);
-            Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(charDef);
+            Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(charDef);
             if (!pawn.IsWorldPawn())
             {
                 Find.WorldPawns.PassToWorld(pawn);

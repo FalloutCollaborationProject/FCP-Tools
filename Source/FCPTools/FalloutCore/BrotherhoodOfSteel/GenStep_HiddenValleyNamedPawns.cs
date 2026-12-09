@@ -18,7 +18,7 @@ namespace FCP.BrotherhoodOfSteel
 
         public override void Generate(Map map, GenStepParams parms)
         {
-            UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+            UniqueCharactersTracker tracker = Find.UniqueCharacters;
             if (tracker == null || pawns.NullOrEmpty()) return;
 
             foreach (HiddenValleyNamedPawnEntry entry in pawns)

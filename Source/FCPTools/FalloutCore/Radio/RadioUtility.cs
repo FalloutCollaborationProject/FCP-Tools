@@ -8,7 +8,7 @@ public static class RadioUtility
 {
     public static bool CanSpawnNamedCaravan(CharacterDef characterDef, out string failReason)
     {
-        UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+        UniqueCharactersTracker tracker = Find.UniqueCharacters;
         if (tracker.CharacterPawnDead(characterDef))
         {
             failReason = "FCP_Radio_TraderDead".Translate(characterDef.LabelCap);
@@ -29,7 +29,7 @@ public static class RadioUtility
         if (!CanSpawnNamedCaravan(characterDef, out failReason))
             return false;
 
-        UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+        UniqueCharactersTracker tracker = Find.UniqueCharacters;
         Faction faction = Find.FactionManager.FirstFactionOfDef(characterDef.faction);
         Pawn trader = tracker.GetOrGenPawn(characterDef, null, faction);
         trader.mindState.wantsToTradeWithColony = true;

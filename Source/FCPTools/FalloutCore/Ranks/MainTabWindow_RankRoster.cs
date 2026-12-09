@@ -474,7 +474,7 @@ public class MainTabWindow_RankRoster : MainTabWindow
 
         bool isLeader = IsCurrentFactionLeader(characterDef);
         RankTierDef tier = characterDef.definitions.OfType<CharacterRankDefinition>().FirstOrDefault()?.tier;
-        bool exists = UniqueCharactersTracker.Instance != null && UniqueCharactersTracker.Instance.CharacterPawnExists(characterDef);
+        bool exists = Find.UniqueCharacters != null && Find.UniqueCharacters.CharacterPawnExists(characterDef);
 
         string name = GetCharacterDisplayName(characterDef);
         string tag = isLeader ? GetLeaderTag(characterDef) : tier?.LabelCap.ToString();
@@ -489,7 +489,7 @@ public class MainTabWindow_RankRoster : MainTabWindow
 
         if (exists && Widgets.ButtonInvisible(lineRect))
         {
-            Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(characterDef);
+            Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(characterDef);
             if (allColonists.Contains(pawn))
             {
                 selectedPawn = pawn;
@@ -502,14 +502,14 @@ public class MainTabWindow_RankRoster : MainTabWindow
 
     private static bool IsCurrentFactionLeader(CharacterDef characterDef)
     {
-        if (characterDef.faction == null || UniqueCharactersTracker.Instance == null)
+        if (characterDef.faction == null || Find.UniqueCharacters == null)
             return false;
 
         Faction faction = Find.FactionManager.FirstFactionOfDef(characterDef.faction);
         if (faction?.leader == null)
             return false;
 
-        return UniqueCharactersTracker.Instance.TryGetPawnCharacter(faction.leader, out UniqueCharacter character)
+        return Find.UniqueCharacters.TryGetPawnCharacter(faction.leader, out UniqueCharacter character)
             && character.def == characterDef;
     }
 

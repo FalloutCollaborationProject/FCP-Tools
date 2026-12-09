@@ -35,7 +35,7 @@ public class CharacterUniqueItemDefinition : CharacterBaseDefinition
             return;
         }
 
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
         if (tracker.IsUniqueThingCreated(uniqueItem))
         {
             return;

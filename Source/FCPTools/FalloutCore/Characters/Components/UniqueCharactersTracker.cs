@@ -5,8 +5,6 @@ namespace FCP.Core;
 [UsedImplicitly]
 public class UniqueCharactersTracker : WorldComponent
 {
-    public static UniqueCharactersTracker Instance { get; private set; }
-
     private List<UniqueCharacter> characters = [];
     private HashSet<CharacterDef> pendingRelationships = [];
     private HashSet<ThingDef> spawnedUniqueThings = [];
@@ -15,7 +13,6 @@ public class UniqueCharactersTracker : WorldComponent
 
     public UniqueCharactersTracker(World world) : base(world)
     {
-        Instance = this;
     }
 
     public bool CharacterPawnExists(CharacterDef charDef)
@@ -198,7 +195,6 @@ public class UniqueCharactersTracker : WorldComponent
     public override void FinalizeInit(bool fromLoad)
     {
         base.FinalizeInit(fromLoad);
-        Instance = this;
 
         if (fromLoad)
             RebuildCharacterLookups();

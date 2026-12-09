@@ -53,7 +53,7 @@ public class GenStep_FactionOutpost : GenStep
 
         if (comp.guaranteedCharacters != null)
         {
-            UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+            UniqueCharactersTracker tracker = Find.UniqueCharacters;
             for (int i = 0; i < comp.guaranteedCharacters.Count; i++)
             {
                 Pawn pawn = tracker.GetOrGenPawn(comp.guaranteedCharacters[i], null, faction);

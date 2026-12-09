@@ -1,9 +1,26 @@
+using Prepatcher;
+using RimWorld.Planet;
 using Waylith.Injection;
 
 namespace FCP.Core;
 
-internal static class CharacterExtensions
+public static class CharacterExtensions
 {
+    [PrepatcherField]
+    [InjectComponent]
+    private static UniqueCharactersTracker GetUniqueCharacters(World world)
+        => throw new InvalidOperationException("World.UniqueCharacters was not injected.");
+
+    extension(World world)
+    {
+        public UniqueCharactersTracker UniqueCharacters => GetUniqueCharacters(world);
+    }
+
+    extension(Find)
+    {
+        public static UniqueCharactersTracker UniqueCharacters => Find.World?.UniqueCharacters;
+    }
+
     extension(Pawn pawn)
     {
         [InjectedField]

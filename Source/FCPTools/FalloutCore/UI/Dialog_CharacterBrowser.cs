@@ -98,7 +98,7 @@ public class Dialog_CharacterBrowser : Window
 
         if (statusFilter != StatusFilter.All)
         {
-            var tracker = UniqueCharactersTracker.Instance;
+            var tracker = Find.UniqueCharacters;
             if (tracker == null) return statusFilter == StatusFilter.NotSpawned;
 
             bool exists = tracker.CharacterPawnExists(charDef);
@@ -412,7 +412,7 @@ public class Dialog_CharacterBrowser : Window
             });
         }
 
-        UniqueCharactersTracker.Instance.TryGetExistingPawn(selectedCharacter, out Pawn existingPawn);
+        Find.UniqueCharacters.TryGetExistingPawn(selectedCharacter, out Pawn existingPawn);
         if (existingPawn?.story != null && (existingPawn.story.Childhood != null || existingPawn.story.Adulthood != null))
         {
             DrawSection(listing, "Backstory", () =>
@@ -574,7 +574,7 @@ public class Dialog_CharacterBrowser : Window
             if (story.chronologicalAge != null && story.chronologicalAge != story.age) height += 24f;
         }
 
-        UniqueCharactersTracker.Instance.TryGetExistingPawn(selectedCharacter, out Pawn existingPawn);
+        Find.UniqueCharacters.TryGetExistingPawn(selectedCharacter, out Pawn existingPawn);
         if (existingPawn?.story != null && (existingPawn.story.Childhood != null || existingPawn.story.Adulthood != null))
         {
             height += 30f;
@@ -621,7 +621,7 @@ public class Dialog_CharacterBrowser : Window
         var spawnButton = new Rect(generateButton.xMax + PanelMargin, rect.y, buttonWidth, rect.height);
         var gotoButton = new Rect(spawnButton.xMax + PanelMargin, rect.y, buttonWidth, rect.height);
 
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
 
         bool alreadyExists = tracker?.CharacterPawnExists(selectedCharacter) ?? false;
         GUI.color = alreadyExists ? DimPrimary : TerminalColors.PrimaryColor;
@@ -634,7 +634,7 @@ public class Dialog_CharacterBrowser : Window
             }
             else
             {
-                UniqueCharactersTracker.Instance.GetOrGenPawn(selectedCharacter);
+                Find.UniqueCharacters.GetOrGenPawn(selectedCharacter);
                 Messages.Message($"Generated {GetDisplayName(selectedCharacter)}", MessageTypeDefOf.PositiveEvent, false);
             }
         }
@@ -645,7 +645,7 @@ public class Dialog_CharacterBrowser : Window
             if (Find.CurrentMap != null)
             {
                 IntVec3 cell = UI.MouseCell();
-                Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(selectedCharacter);
+                Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(selectedCharacter);
                 GenSpawn.Spawn(pawn, cell, Find.CurrentMap);
                 Messages.Message($"Spawned {GetDisplayName(selectedCharacter)}", MessageTypeDefOf.PositiveEvent, false);
             }
@@ -686,7 +686,7 @@ public class Dialog_CharacterBrowser : Window
 
     private static string GetStatusString(CharacterDef charDef)
     {
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
 
         if (!tracker.CharacterPawnExists(charDef))
             return "None";

@@ -26,7 +26,7 @@ public class QuestNode_GenerateUniqueCharacterPawn : QuestNode
             return;
         }
 
-        Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(def);
+        Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(def);
 
         string storeAsName = storeAs.GetValue(slate);
         if (!storeAsName.NullOrEmpty())

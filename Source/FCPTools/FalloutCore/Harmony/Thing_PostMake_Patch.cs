@@ -10,7 +10,7 @@ public static class Thing_PostMake_Patch
     {
         if (__instance.def.HasModExtension<UniqueThingExtension>())
         {
-            UniqueCharactersTracker.Instance.Notify_UniqueThingSpawned(__instance.def);
+            Find.UniqueCharacters?.Notify_UniqueThingSpawned(__instance.def);
         }
         if (FCPCoreMod.Settings.General.consumableGrenades || __instance.stackCount <= 1) return;
         if (IsConsumableGrenade(__instance.def))

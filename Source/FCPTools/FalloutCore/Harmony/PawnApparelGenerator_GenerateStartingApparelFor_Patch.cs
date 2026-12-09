@@ -12,7 +12,7 @@ public static class PawnApparelGenerator_GenerateStartingApparelFor_Patch
 
     public static void Prefix(Pawn pawn)
     {
-        if (UniqueCharactersTracker.Instance != null && UniqueCharactersTracker.Instance.IsUniquePawn(pawn))
+        if (Find.UniqueCharacters != null && Find.UniqueCharacters.IsUniquePawn(pawn))
         {
             FCPLog.Warning($"GenerateStartingApparelFor running on unique pawn {pawn} (this destroys and regenerates all current apparel)");
         }

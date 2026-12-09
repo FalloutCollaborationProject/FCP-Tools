@@ -10,7 +10,7 @@ public class CharacterAnimalCompanionDefinition : CharacterBaseDefinition
 
     public override void ApplyToPawn(Pawn pawn)
     {
-        Pawn animal = UniqueCharactersTracker.Instance.GetOrGenPawn(animalCharacterDef);
+        Pawn animal = Find.UniqueCharacters.GetOrGenPawn(animalCharacterDef);
         if (animal.Dead)
         {
             return;

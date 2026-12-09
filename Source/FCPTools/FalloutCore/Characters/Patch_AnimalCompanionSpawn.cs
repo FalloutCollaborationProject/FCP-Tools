@@ -13,7 +13,7 @@ namespace FCP.Core
                 return;
             }
 
-            UniqueCharactersTracker tracker = UniqueCharactersTracker.Instance;
+            UniqueCharactersTracker tracker = Find.UniqueCharacters;
             if (tracker == null || !tracker.TryGetPawnCharacter(__instance, out UniqueCharacter character))
             {
                 return;

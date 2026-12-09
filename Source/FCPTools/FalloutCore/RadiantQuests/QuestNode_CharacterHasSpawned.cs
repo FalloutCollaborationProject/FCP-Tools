@@ -14,7 +14,7 @@ public class QuestNode_CharacterHasSpawned : QuestNode
     protected override void RunInt()
     {
         CharacterDef def = characterDef.GetValue(QuestGen.slate);
-        bool hasSpawned = def != null && UniqueCharactersTracker.Instance.CharacterPawnExists(def);
+        bool hasSpawned = def != null && Find.UniqueCharacters.CharacterPawnExists(def);
         if (hasSpawned)
         {
             node?.Run();

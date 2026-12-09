@@ -25,7 +25,7 @@ public class CharacterRelationDefinition : CharacterBaseDefinition
             if (rel?.relation == null || rel.otherCharacter == null)
                 continue;
 
-            Pawn otherPawn = UniqueCharactersTracker.Instance.GetOrGenPawn(rel.otherCharacter);
+            Pawn otherPawn = Find.UniqueCharacters.GetOrGenPawn(rel.otherCharacter);
             if (otherPawn == null || otherPawn == pawn)
                 continue;
 

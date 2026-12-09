@@ -12,7 +12,7 @@ namespace FCP.Core.Robotics
         protected override bool TestRunInt(Slate slate)
         {
             CharacterDef charDef = characterDef.GetValue(slate);
-            if (charDef != null && UniqueCharactersTracker.Instance.CharacterPawnExists(charDef))
+            if (charDef != null && Find.UniqueCharacters.CharacterPawnExists(charDef))
             {
                 return false;
             }
@@ -27,7 +27,7 @@ namespace FCP.Core.Robotics
             WildRobotSpawn_Patch.Suppress = true;
             try
             {
-                pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(charDef);
+                pawn = Find.UniqueCharacters.GetOrGenPawn(charDef);
             }
             finally
             {
