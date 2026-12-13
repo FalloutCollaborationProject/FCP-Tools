@@ -66,10 +66,10 @@ public static class AirshipDebugActions
                 {
                     if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
                         return;
-                    
+
                     var route = new PatrolRoute(settlements);
                     BuildLegs(route, settlements);
-                    airship.AssignRoute(route);
+                    airship.TryAssignRoute(route);
                     NotifySpawned(airship, "patrol");
                 }
             },
@@ -79,11 +79,11 @@ public static class AirshipDebugActions
                 {
                     if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
                         return;
-                    
+
                     WorldObject tradeTarget = settlements.Last();
                     var route = new TradeRoute(tradeTarget);
                     BuildLegs(route, settlements);
-                    airship.AssignRoute(route);
+                    airship.TryAssignRoute(route);
                     NotifySpawned(airship, "trade");
                 }
             },
@@ -93,10 +93,10 @@ public static class AirshipDebugActions
                 {
                     if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
                         return;
-                    
+
                     var route = new DirectRoute();
                     BuildLegs(route, settlements);
-                    airship.AssignRoute(route);
+                    airship.TryAssignRoute(route);
                     NotifySpawned(airship, "direct");
                 }
             }

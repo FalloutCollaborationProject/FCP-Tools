@@ -18,24 +18,11 @@ public class IdleState : AirshipState
         if (!AirshipRoute.ValidDestination(dockedAt, airship.Tile))
             dockedAt = null;
 
-
         FCPLog.Verbose($"Airship idle at {dockedAt?.Label ?? "Unknown"}");
     }
 
-    public override void OnExit()
-    {
-
-    }
-
-    public override Vector3 GetDrawPosition()
-    {
-        return dockedAt is { Destroyed: false } and not Airship ? dockedAt.DrawPos : airship.TileCenter;
-    }
-
-    public override void Tick(int delta)
-    {
-        // Idle - waiting for new orders
-    }
+    public override Vector3 DrawPosition
+        => dockedAt is { Destroyed: false } and not Airship ? dockedAt.DrawPos : airship.TileCenter;
 
     public override void ExposeData()
     {

@@ -14,7 +14,7 @@ public class AtStopState : AirshipState
     public override void OnEnter()
     {
         arrivedTick = GenTicks.TicksGame;
-        currentStop = airship.Route.CurrentLeg.toObject;
+        currentStop = airship.Route.CurrentLeg.Destination;
         airship.Route.CompleteCurrentLeg();
         airship.Tile = currentStop.Tile;
 
@@ -28,11 +28,8 @@ public class AtStopState : AirshipState
         currentStop = null;
     }
 
-    public override Vector3 GetDrawPosition()
-    {
-        // TODO Offset slightly from settlement center
-        return currentStop is { Destroyed: false } and not Airship ? currentStop.DrawPos : airship.TileCenter;
-    }
+    public override Vector3 DrawPosition
+        => currentStop is { Destroyed: false } and not Airship ? currentStop.DrawPos : airship.TileCenter;
 
     public override void Tick(int delta)
     {

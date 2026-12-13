@@ -16,15 +16,15 @@ public class AirshipTweener
         this.airship = airship;
     }
 
-    public void TweenerTickInterval(int delta)
+    public void Tick(int delta)
     {
-        Vector3 target = airship.TargetPos;
+        Vector3 target = airship.TargetDrawPos;
         float factor = delta == 1 ? SpringTightness : 1f - MathF.Pow(1f - SpringTightness, delta);
         TweenedPos += (target - TweenedPos) * factor;
     }
 
     public void ResetToTarget()
     {
-        TweenedPos = airship.TargetPos;
+        TweenedPos = airship.TargetDrawPos;
     }
 }

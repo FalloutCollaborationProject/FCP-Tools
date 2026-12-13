@@ -5,27 +5,24 @@ namespace FCP.Core;
 public abstract class AirshipState : IExposable
 {
     protected Airship airship;
-    
-    public AirshipState(Airship airship)
+
+    protected AirshipState(Airship airship)
     {
         this.airship = airship;
     }
-    
-    public AirshipState() { }
-    
+
+    protected AirshipState() { }
+
     // Called after loading to restore the airship reference
-    public virtual void PostLoadInit(Airship loadAirship)
+    public virtual void PostLoadInit(Airship airship)
     {
-        airship = loadAirship;
+        this.airship = airship;
     }
 
-    public abstract Vector3 GetDrawPosition();
-    public abstract void Tick(int delta);
+    public abstract Vector3 DrawPosition { get; }
+    public virtual void Tick(int delta) { }
     public abstract void OnEnter();
-    public abstract void OnExit();
-    
-    public virtual void ExposeData()
-    {
-        
-    }
+    public virtual void OnExit() { }
+
+    public virtual void ExposeData() { }
 }

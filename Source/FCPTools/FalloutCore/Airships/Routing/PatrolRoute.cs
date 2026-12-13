@@ -13,12 +13,10 @@ public class PatrolRoute : AirshipRoute
 
     public PatrolRoute(List<WorldObject> stops)
     {
-        patrolStops = new List<WorldObject>(stops);
+        patrolStops = [.. stops];
     }
 
     public override int GetDwellTicks(WorldObject stop) => GenDate.TicksPerHour * 3;
-
-    public override void OnArriveAtStop(Airship airship, WorldObject stop) { }
 
     public override void OnRouteComplete(Airship airship)
     {
@@ -33,7 +31,7 @@ public class PatrolRoute : AirshipRoute
         for (int i = 0; i < patrolStops.Count - 1; i++)
             AddLeg(patrolStops[i], patrolStops[i + 1]);
 
-        StartRoute();
+        TryStart();
     }
 
     public override bool ShouldLoop => true;
@@ -45,7 +43,7 @@ public class PatrolRoute : AirshipRoute
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            patrolStops ??= new List<WorldObject>();
+            patrolStops ??= [];
         }
     }
 }

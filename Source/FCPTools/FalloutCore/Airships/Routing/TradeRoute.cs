@@ -27,8 +27,6 @@ public class TradeRoute : AirshipRoute
         }
     }
 
-    public override void OnRouteComplete(Airship airship) { }
-
     public override void ExposeData()
     {
         base.ExposeData();

@@ -14,8 +14,8 @@ public class Airship : WorldObject
     public AirshipRoute Route => route;
     public bool IsIdle => currentState is IdleState or null;
     internal Vector3 TileCenter => Tile.Valid && Find.WorldGrid.InBounds(Tile) ? Find.WorldGrid.GetTileCenter(Tile) : Vector3.zero;
-    public Vector3 TargetPos => currentState?.GetDrawPosition() ?? TileCenter;
-    public override Vector3 DrawPos => tweener?.TweenedPos ?? TargetPos;
+    public Vector3 TargetDrawPos => currentState?.DrawPosition ?? TileCenter;
+    public override Vector3 DrawPos => tweener?.TweenedPos ?? TargetDrawPos;
 
     internal void Arrive()
     {
@@ -28,14 +28,14 @@ public class Airship : WorldObject
         if (currentState is not TravellingState travel)
             return true;
 
-        if (AirshipRoute.ValidDestination(route?.CurrentLeg?.toObject, Tile))
+        if (AirshipRoute.ValidDestination(route?.CurrentLeg?.Destination, Tile))
             return true;
 
         if (route is { ShouldLoop: true } && !route.EnsureDestination(Tile))
             route.OnRouteComplete(this);
 
         if (route?.EnsureDestination(Tile) == true)
-            travel.Redirect(travel.GetDrawPosition());
+            travel.Redirect(travel.DrawPosition);
         else
             CancelRoute();
         return false;
@@ -68,15 +68,12 @@ public class Airship : WorldObject
     /// <summary>
     /// Assign a new route to the airship and start travelling.
     /// </summary>
-    public void AssignRoute(AirshipRoute newRoute) => TryAssignRoute(newRoute);
-
     public bool TryAssignRoute(AirshipRoute newRoute)
     {
-        if (!IsIdle || newRoute == null || !newRoute.CanStart(Tile))
+        if (!IsIdle || newRoute == null || !newRoute.CanStart(Tile) || !newRoute.TryStart())
             return false;
 
         route = newRoute;
-        route.StartRoute();
         TransitionToState(new TravellingState(this));
         return true;
     }
@@ -107,7 +104,7 @@ public class Airship : WorldObject
             CancelRoute();
         else if (ValidateJourney())
             currentState?.Tick(delta);
-        tweener?.TweenerTickInterval(delta);
+        tweener?.Tick(delta);
     }
 
     public override void DrawExtraSelectionOverlays()
@@ -119,7 +116,7 @@ public class Airship : WorldObject
         Vector3 prev = DrawPos;
 
         // Line to current leg destination
-        if (AirshipRoute.ValidDestination(route.CurrentLeg?.toObject, Tile))
+        if (AirshipRoute.ValidDestination(route.CurrentLeg?.Destination, Tile))
         {
             Vector3 next = Find.WorldGrid.GetTileCenter(route.CurrentLeg.ToTile);
             DrawWorldArc(prev, next);
@@ -129,7 +126,7 @@ public class Airship : WorldObject
         // Lines between remaining stops
         foreach (RouteLeg leg in route.RemainingLegs)
         {
-            if (!AirshipRoute.ValidDestination(leg?.toObject, Tile))
+            if (!AirshipRoute.ValidDestination(leg?.Destination, Tile))
                 continue;
             Vector3 next = Find.WorldGrid.GetTileCenter(leg.ToTile);
             DrawWorldArc(prev, next);
@@ -157,8 +154,6 @@ public class Airship : WorldObject
         }
     }
 
-    public void AppendDestination(WorldObject destination) => TryAppendDestination(destination);
-
     public bool TryAppendDestination(WorldObject destination)
     {
         if (!AirshipRoute.ValidDestination(destination, Tile))
@@ -174,8 +169,8 @@ public class Airship : WorldObject
         if (!route.TryAppendLeg(destination))
             return false;
 
-        if (route.CurrentLeg == null)
-            route.StartRoute();
+        if (!route.HasActiveLeg && !route.TryStart())
+            return false;
         if (IsIdle)
             TransitionToState(new TravellingState(this));
         return true;
@@ -261,7 +256,7 @@ public class Airship : WorldObject
                     null => "No state",
                     _ => currentState.GetType().Name
                 };
-                int legsLeft = route?.RemainingLegs.Count() ?? 0;
+                int legsLeft = route?.RemainingLegs.Count ?? 0;
                 FCPLog.Message($"[Airship] State: {stateInfo} | Route: {route?.GetType().Name ?? "None"} | Legs remaining: {legsLeft}");
             }
         };
@@ -276,8 +271,7 @@ public class Airship : WorldObject
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
-            currentState?.PostLoadInit(loadAirship: this);
+            currentState?.PostLoadInit(this);
         }
     }
-
 }

@@ -84,7 +84,7 @@ public class AirshipManager : WorldComponent
     /// </summary>
     public bool RequestAirship(WorldObject destination, Faction faction, AirshipRoute route)
     {
-        if (route == null || route.HasNextLeg() || destination == null || faction == null
+        if (route == null || route.HasActiveLeg || route.HasRemainingLegs || destination == null || faction == null
             || !AirshipRoute.ValidDestination(destination, destination.Tile))
             return false;
 
