@@ -39,4 +39,24 @@
         <shaderPath>FCP_VATSZoom</shaderPath>
     </ShaderTypeDef>
 
+
+    <ShaderDef>
+        <defName>FCP_GlowingOneAura</defName>
+        <shaderProgram>
+            <vertexShaderFileName>FCP_GlowingOneAura.vert.glsl</vertexShaderFileName>
+            <fragmentShaderFileName>FCP_GlowingOneAura.frag.glsl</fragmentShaderFileName>
+            <useTexture>false</useTexture>
+            <transparent>true</transparent>
+            <depthTest>false</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <blendMode>Additive</blendMode>
+            <renderQueue>3151</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+
+    <ShaderTypeDef>
+        <defName>FCP_GlowingOneAura</defName>
+        <shaderPath>FCP_GlowingOneAura</shaderPath>
+    </ShaderTypeDef>
 </Defs>

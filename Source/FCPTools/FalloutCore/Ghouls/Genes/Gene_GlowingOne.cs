@@ -3,15 +3,14 @@ namespace FCP.Core.Ghouls;
 public class Gene_Ghoul_GlowingOne : Gene
 {
     private int tickCounter;
-    private int moteCounter;
+    private int lastDischargeTick = -1;
     private const int RadiationTickInterval = 600;
-    private const int MoteTickInterval = 120;
-    private const float RadiationRadius = 3f;
+    internal const float RadiationRadius = 3f;
     private const float ToxicBuildupAmount = 0.025f;
     private const float HealAmount = 3f;
 
-    private static ThingDef moteDef;
-    private static ThingDef MoteDef => moteDef ??= DefDatabase<ThingDef>.GetNamedSilentFail("FCP_Mote_GlowingOneAura");
+    internal float CycleProgress => (float)tickCounter / RadiationTickInterval;
+    internal int DischargeAge => lastDischargeTick < 0 ? -1 : Find.TickManager.TicksGame - lastDischargeTick;
 
     public override void PostAdd()
     {
@@ -45,28 +44,9 @@ public class Gene_Ghoul_GlowingOne : Gene
         if (tickCounter >= RadiationTickInterval)
         {
             tickCounter = 0;
+            lastDischargeTick = Find.TickManager.TicksGame;
             EmitRadiation();
         }
-
-        moteCounter++;
-        if (moteCounter >= MoteTickInterval && MoteDef != null)
-        {
-            moteCounter = 0;
-            SpawnGlowMote();
-        }
-    }
-
-    private void SpawnGlowMote()
-    {
-        if (pawn.Map == null)
-            return;
-
-        MoteThrown mote = (MoteThrown)ThingMaker.MakeThing(moteDef);
-        mote.Scale = 2.5f;
-        mote.rotationRate = 0.01f;
-        mote.exactPosition = pawn.DrawPos;
-        mote.SetVelocity(0, 0);
-        GenSpawn.Spawn(mote, pawn.Position, pawn.Map);
     }
 
     private void EmitRadiation()
@@ -109,5 +89,6 @@ public class Gene_Ghoul_GlowingOne : Gene
     {
         base.ExposeData();
         Scribe_Values.Look(ref tickCounter, "tickCounter", 0);
+        Scribe_Values.Look(ref lastDischargeTick, "lastDischargeTick", -1);
     }
 }
