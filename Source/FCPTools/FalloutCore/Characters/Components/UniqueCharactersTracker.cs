@@ -5,65 +5,69 @@ namespace FCP.Core;
 [UsedImplicitly]
 public class UniqueCharactersTracker : WorldComponent
 {
-    public static UniqueCharactersTracker Instance { get; private set; }
-
     private List<UniqueCharacter> characters = [];
+    private HashSet<CharacterDef> pendingRelationships = [];
     private HashSet<ThingDef> spawnedUniqueThings = [];
 
-    // Dictionary indices for O(1) lookups
     private readonly Dictionary<CharacterDef, UniqueCharacter> charactersByDef = new Dictionary<CharacterDef, UniqueCharacter>();
-    private readonly Dictionary<Pawn, UniqueCharacter> charactersByPawn = new Dictionary<Pawn, UniqueCharacter>();
 
     public UniqueCharactersTracker(World world) : base(world)
     {
-        Instance = this;
     }
 
-    /// <summary>
-    /// Check for a UniqueCharacter entry in the tracker and if the entry has a non-destroyed/discarded pawn.
-    /// </summary>
     public bool CharacterPawnExists(CharacterDef charDef)
     {
         return charactersByDef.TryGetValue(charDef, out var character) && character.PawnExists();
     }
 
-    /// <summary>
-    /// Check for a UniqueCharacter entry in the tracker and if the entry has a non destroyed/discarded living pawn.
-    /// </summary>
     public bool CharacterPawnExistsAlive(CharacterDef charDef)
     {
         return charactersByDef.TryGetValue(charDef, out var character) && character.PawnExists() && !character.pawn.Dead;
     }
 
-    /// <summary>
-    /// Check for a UniqueCharacter entry in the tracker and if the entry has a non destroyed/discarded dead pawn.
-    /// </summary>
     public bool CharacterPawnDead(CharacterDef charDef)
     {
-        if (!charactersByDef.TryGetValue(charDef, out var character))
-            return true;
-        return character.pawn == null || character.pawn is { Dead: true };
+        return charDef != null && charactersByDef.TryGetValue(charDef, out var character)
+            && character.pawn is { Dead: true };
     }
 
-    /// <summary>
-    /// Check for a UniqueCharacter entry in the tracker and if the entry has a spawned pawn.
-    /// </summary>
+    internal bool CanJoinEncounter(CharacterDef def, Faction faction)
+    {
+        if (def == null || CharacterPawnDead(def))
+            return false;
+        if (!TryGetExistingPawn(def, out Pawn pawn))
+            return true;
+
+        return pawn.Faction == faction && !pawn.Spawned && pawn.holdingOwner == null
+            && world.worldPawns.GetSituation(pawn) == WorldPawnSituation.Free;
+    }
+
     public bool CharacterPawnSpawned(CharacterDef charDef)
     {
         return charactersByDef.TryGetValue(charDef, out var character) && character.PawnExists() && character.pawn.Spawned;
     }
 
-    /// <summary>
-    /// Try to find a matching UniqueCharacter for a given pawn
-    /// </summary>
     public bool TryGetPawnCharacter(Pawn pawn, out UniqueCharacter character)
     {
-        return charactersByPawn.TryGetValue(pawn, out character);
+        character = pawn.FcpCharacter;
+        return character != null;
     }
 
     public bool IsUniquePawn(Pawn pawn)
     {
         return TryGetPawnCharacter(pawn, out _);
+    }
+
+    public bool TryGetExistingPawn(CharacterDef charDef, out Pawn pawn)
+    {
+        if (charactersByDef.TryGetValue(charDef, out var character) && character.PawnExists())
+        {
+            pawn = character.pawn;
+            return true;
+        }
+
+        pawn = null;
+        return false;
     }
 
     public bool IsUniqueThingCreated(ThingDef def)
@@ -83,69 +87,140 @@ public class UniqueCharactersTracker : WorldComponent
 
     public Pawn GetOrGenPawn(CharacterDef charDef, PawnGenerationRequest? requestParams = null, Faction forcedFaction = null)
     {
-        // If the character entry doesn't exist make one, if it does and has a pawn, return that.
-        if (!charactersByDef.TryGetValue(charDef, out var character))
+        if (TryGetExistingPawn(charDef, out Pawn existing))
+            return existing;
+
+        charactersByDef.TryGetValue(charDef, out var character);
+
+        PawnGenerationRequest request = requestParams ?? new PawnGenerationRequest(charDef.pawnKind);
+        request.KindDef ??= charDef.pawnKind;
+
+        if (request.Faction == null)
+        {
+            if (forcedFaction != null)
+            {
+                request.Faction = forcedFaction;
+            }
+            else if (charDef.faction != null)
+            {
+                request.Faction = Find.FactionManager.FirstFactionOfDef(charDef.faction);
+                if (request.Faction == null) 
+                    FCPLog.Warning($"Failed to find existing faction of def {charDef.faction.defName} for character {charDef.defName}");
+            }
+        }
+        
+        request.ForceGenerateNewPawn = true;
+
+        if (charDef.xenotype != null)
+        {
+            request.ForcedXenotype = charDef.xenotype;
+            request.ForcedCustomXenotype = null;
+        }
+
+        request.ApplyCharacterDefinitions(charDef);
+        Pawn pawn = PawnGenerator.GeneratePawn(request);
+
+        if (character == null)
         {
             character = new UniqueCharacter(charDef);
             characters.Add(character);
-            charactersByDef[charDef] = character;
+            charactersByDef.Add(charDef, character);
         }
-        else if (character.PawnExists())
+        else if (character.pawn != null)
         {
-            return character.pawn;
+            character.pawn.FcpCharacter = null;
         }
 
-        // Time to generate one then.
-#if DEBUG
-        FCPLog.Message($"Generating Unique Pawn: {charDef.defName}");
-#endif
+        character.pawn = pawn;
+        pawn.FcpCharacter = character;
+        world.worldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
 
-        // Create a new request if one wasn't provided, also ensure it's valid.
-        PawnGenerationRequest request = requestParams ?? new PawnGenerationRequest(charDef.pawnKind);
-        request.KindDef ??= charDef.pawnKind;
-        request.Faction ??= Find.FactionManager.FirstFactionOfDef(charDef.faction);
-        request.ForceGenerateNewPawn = true;
+        ApplyInitialDefinitions(pawn, charDef.definitions.Where(def => !IsCharacterLink(def)));
+        ApplyInitialDefinitions(pawn, charDef.definitions.OfType<CharacterAnimalCompanionDefinition>());
+        if (world.factionManager.OfPlayer == null)
+        {
+            if (charDef.definitions.Any(def => def is CharacterRelationDefinition))
+                pendingRelationships.Add(charDef);
+        }
+        else
+        {
+            ApplyInitialDefinitions(pawn, charDef.definitions.OfType<CharacterRelationDefinition>());
+        }
 
-        // Generate the pawn.
-        CharacterDefinitionUtils.ApplyRequestDefinitions(ref request, charDef.definitions);
-        character.pawn = PawnGenerator.GeneratePawn(request);
-        CharacterDefinitionUtils.ApplyPawnDefinitions(character.pawn, charDef.definitions);
+        return pawn;
+    }
 
-        // Add to pawn lookup dictionary
-        charactersByPawn[character.pawn] = character;
+    private static bool IsCharacterLink(CharacterBaseDefinition definition)
+        => definition is CharacterRelationDefinition or CharacterAnimalCompanionDefinition;
 
-        // Set the pawn to be ignored by the World Pawn GC and pass it to the world so it has somewhere to be saved.
-        Find.WorldPawns.PassToWorld(character.pawn, PawnDiscardDecideMode.KeepForever);
+    private static void ApplyInitialDefinitions(Pawn pawn, IEnumerable<CharacterBaseDefinition> definitions)
+    {
+        foreach (var definition in definitions)
+        {
+            try
+            {
+                if (definition?.AppliesPostGeneration == true)
+                    definition.ApplyToPawn(pawn);
+            }
+            catch (Exception exception)
+            {
+                Log.Error($"Failed to initialize {pawn} with {definition?.GetType().Name}: {exception}");
+            }
+        }
+    }
 
-        return character.pawn;
+    public bool RefreshPawnDefinitions(CharacterDef def, IEnumerable<CharacterBaseDefinition> definitions)
+    {
+        if (!TryGetExistingPawn(def, out Pawn pawn) || pawn.Dead)
+            return false;
+
+        ApplyInitialDefinitions(pawn, definitions);
+        return true;
+    }
+
+    public override void WorldComponentTick()
+    {
+        if (pendingRelationships.Count == 0 || world.factionManager.OfPlayer == null)
+            return;
+
+        var pending = pendingRelationships.ToArray();
+        pendingRelationships.Clear();
+        foreach (var def in pending)
+        {
+            if (def != null && TryGetExistingPawn(def, out Pawn pawn))
+                ApplyInitialDefinitions(pawn, def.definitions.OfType<CharacterRelationDefinition>());
+        }
     }
 
     public override void FinalizeInit(bool fromLoad)
     {
         base.FinalizeInit(fromLoad);
-        Instance = this;
 
         if (fromLoad)
-            RebuildDictionaries();
+            RebuildCharacterLookups();
     }
 
-    private void RebuildDictionaries()
+    private void RebuildCharacterLookups()
     {
         charactersByDef.Clear();
-        charactersByPawn.Clear();
 
         foreach (UniqueCharacter character in characters)
         {
             if (character.def != null)
                 charactersByDef[character.def] = character;
-            if (character.pawn != null)
-                charactersByPawn[character.pawn] = character;
+            if (character.pawn != null && character.def != null)
+            {
+                character.pawn.FcpCharacter = character;
+            }
         }
     }
 
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref characters, "character", lookMode: LookMode.Deep, saveDestroyedThings: true);
+        Scribe_Collections.Look(ref pendingRelationships, "pendingCharacterRelationships", LookMode.Def);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            pendingRelationships ??= [];
         Scribe_Collections.Look(ref spawnedUniqueThings, "spawnedUniqueThings", LookMode.Def);
     }
 }

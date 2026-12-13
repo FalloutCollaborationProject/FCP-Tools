@@ -1,6 +1,3 @@
-﻿// ReSharper disable UnassignedField.Global
-// ReSharper disable ClassNeverInstantiated.Global
-
 using FCP.Core;
 
 namespace FCP.Factions;
@@ -20,8 +17,8 @@ public class FactionExtension_FixedIdeo : DefModExtension
         ideo.memberName = memberName ?? ideo.memberName;
         ideo.adjective = adjective ?? ideo.adjective;
         ideo.WorshipRoomLabel = ritualRoomName ?? ideo.WorshipRoomLabel;
-        
-        if (!preceptDefs.NullOrEmpty()) 
+
+        if (!preceptDefs.NullOrEmpty())
             ApplyPrecepts(ideo);
 
         if (ideoIconDef != null)
@@ -29,7 +26,7 @@ public class FactionExtension_FixedIdeo : DefModExtension
             LongEventHandler.ExecuteWhenFinished(delegate
             {
                 ideo.SetIcon(ideoIconDef,
-                    ideoColorDef.colorDef ?? ideo.colorDef ?? IdeoFoundation.GetRandomColorDef(ideo));
+                    ideoColorDef?.colorDef ?? ideo.colorDef ?? IdeoFoundation.GetRandomColorDef(ideo));
             });
         }
     }

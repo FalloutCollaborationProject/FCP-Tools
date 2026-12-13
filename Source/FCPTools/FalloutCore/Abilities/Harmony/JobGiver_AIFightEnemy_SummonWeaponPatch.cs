@@ -8,7 +8,7 @@ public static class JobGiver_AIFightEnemy_SummonWeaponPatch
 {
     private static readonly AccessTools.FieldRef<JobGiver_AICastAbility, AbilityDef> AbilityRef =
         AccessTools.FieldRefAccess<JobGiver_AICastAbility, AbilityDef>("ability");
-    
+
     private static readonly Func<JobGiver_AICastAbility, Pawn, Job> TryGiveJob =
         AccessTools.MethodDelegate<Func<JobGiver_AICastAbility, Pawn, Job>>(
             AccessTools.Method(typeof(JobGiver_AICastAbility), "TryGiveJob"));
@@ -28,19 +28,29 @@ public static class JobGiver_AIFightEnemy_SummonWeaponPatch
         {
             return;
         }
-        foreach (var abilityDef in DefDatabase<AbilityDef>.AllDefs.InRandomOrder())
+        if (pawn.abilities == null || SummonAbilities.Count == 0)
         {
-            if (abilityDef.comps != null && abilityDef.comps.OfType<CompProperties_SummonWeapon>().FirstOrDefault() != null)
+            return;
+        }
+        foreach (var abilityDef in SummonAbilities.InRandomOrder())
+        {
+            if (pawn.abilities.GetAbility(abilityDef) == null)
             {
-                var jbg = new JobGiver_AICastSummonWeapon();
-                AbilityRef(jbg) = abilityDef;
-                var otherJob = TryGiveJob(jbg, pawn);
-                if (otherJob != null)
-                {
-                    __result = otherJob;
-                    return;
-                }
+                continue;
+            }
+            var jbg = new JobGiver_AICastSummonWeapon();
+            AbilityRef(jbg) = abilityDef;
+            var otherJob = TryGiveJob(jbg, pawn);
+            if (otherJob != null)
+            {
+                __result = otherJob;
+                return;
             }
         }
     }
+
+    private static List<AbilityDef> summonAbilities;
+
+    private static List<AbilityDef> SummonAbilities => summonAbilities ??= DefDatabase<AbilityDef>.AllDefsListForReading
+        .Where(d => d.comps != null && d.comps.Any(c => c is CompProperties_SummonWeapon)).ToList();
 }

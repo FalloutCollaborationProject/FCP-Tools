@@ -1,42 +1,39 @@
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
 using HarmonyLib;
-using RimWorld;
-using Verse;
 
-namespace FCP.Core
+namespace FCP.Core;
+
+[HarmonyPatchCategory(FCPCoreMod.LatePatchesCategory)]
+[HarmonyPatch(typeof(PawnApparelGenerator), "GenerateStartingApparelFor")]
+public static class PawnApparelGenerator_GenerateStartingApparelFor_Patch
 {
-	[HarmonyPatchCategory(FCPCoreMod.LatePatchesCategory)]
-	[HarmonyPatch(typeof(PawnApparelGenerator), "GenerateStartingApparelFor")]
-	public static class PawnApparelGenerator_GenerateStartingApparelFor_Patch
-	{
-		public static List<ThingStuffPair> staticList = new List<ThingStuffPair>();
-		private static FieldInfo allApparelPairsField;
+    private static List<ThingStuffPair> removedPairs = new List<ThingStuffPair>();
+    private static FieldInfo allApparelPairsField;
 
-		public static void Prefix(Pawn pawn)
-		{
-			var xenotype = pawn.genes?.Xenotype;
-			if (xenotype != null)
-			{
-				if (allApparelPairsField == null)
-				{
-					allApparelPairsField = typeof(PawnApparelGenerator).GetField("allApparelPairs", BindingFlags.NonPublic | BindingFlags.Static);
-				}
-				var allApparelPairs = (List<ThingStuffPair>)allApparelPairsField.GetValue(null);
-				staticList = allApparelPairs.Where(x => !x.thing.CanUseByXenotype(xenotype)).ToList();
-				allApparelPairs.RemoveAll(x => staticList.Contains(x));
-			}
-		}
+    public static void Prefix(Pawn pawn)
+    {
+        if (Find.UniqueCharacters != null && Find.UniqueCharacters.IsUniquePawn(pawn))
+        {
+            FCPLog.Warning($"GenerateStartingApparelFor running on unique pawn {pawn} (this destroys and regenerates all current apparel)");
+        }
 
-		public static void Postfix()
-		{
-			if (staticList.Any())
-			{
-				var allApparelPairs = (List<ThingStuffPair>)allApparelPairsField.GetValue(null);
-				allApparelPairs.AddRange(staticList);
-				staticList.Clear();
-			}
-		}
-	}
+        var xenotype = pawn.genes?.Xenotype;
+        if (xenotype == null)
+            return;
+
+        allApparelPairsField ??= typeof(PawnApparelGenerator).GetField("allApparelPairs", BindingFlags.NonPublic | BindingFlags.Static);
+        var allApparelPairs = (List<ThingStuffPair>)allApparelPairsField.GetValue(null);
+        removedPairs = allApparelPairs.Where(x => !x.thing.CanUseByXenotype(xenotype)).ToList();
+        allApparelPairs.RemoveAll(x => removedPairs.Contains(x));
+    }
+
+    public static void Finalizer()
+    {
+        if (removedPairs.Count == 0)
+            return;
+
+        var allApparelPairs = (List<ThingStuffPair>)allApparelPairsField.GetValue(null);
+        allApparelPairs.AddRange(removedPairs);
+        removedPairs.Clear();
+    }
 }

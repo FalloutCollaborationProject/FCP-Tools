@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+    <!--__________ Wastelander Clothing __________-->
+
+    <!--_____ Armor _____-->
+
+    <!--___ Pre-War Armor ___-->
+
+    <!--__ Combat Armor __-->
+
+    <!-- Combat Armor Helmet Base -->
+
+    <ThingDef Name="FCP_Apparel_Combat_Helmet_Base" ParentName="FCP_Armor_Helmet_Makeable_Base" Abstract="true">
+        <smeltable>false</smeltable>
+        <graphicData>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <recipeMaker>
+            <workSkill>Crafting</workSkill>
+            <skillRequirements>
+                <Crafting>8</Crafting>
+            </skillRequirements>
+        </recipeMaker>
+        <statBases>
+            <WorkToMake>3000</WorkToMake>
+            <MaxHitPoints>80</MaxHitPoints>
+            <Mass>0.8</Mass>
+            <MarketValue>150</MarketValue>
+            <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+            <Insulation_Heat>2</Insulation_Heat>
+            <EquipDelay>1.5</EquipDelay>
+        </statBases>
+        <apparel>
+            <bodyPartGroups>
+                <li>UpperHead</li>
+            </bodyPartGroups>
+            <layers>
+                <li>Overhead</li>
+            </layers>
+        </apparel>
+    </ThingDef>
+
+    <!--_____ Apparel _____-->
+
+    <!--___ Pre-War Apparel ___-->
+
+    <!--Officers Cap Base -->
+
+    <ThingDef ParentName="FCP_Hat_Makeable_Base" Name="FCP_Apparel_Officers_Cap_Base" Abstract="true">
+        <recipeMaker>
+            <workSkill>Crafting</workSkill>
+            <skillRequirements>
+                <Crafting>5</Crafting>
+            </skillRequirements>
+        </recipeMaker>
+        <graphicData>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <statBases>
+            <WorkToMake>2500</WorkToMake>
+            <MaxHitPoints>80</MaxHitPoints>
+            <Mass>0.2</Mass>
+            <ArmorRating_Sharp>0</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0</ArmorRating_Blunt>
+            <ArmorRating_Heat>0</ArmorRating_Heat>
+            <EquipDelay>1.5</EquipDelay>
+        </statBases>
+        <costList>
+            <Cloth>25</Cloth>
+        </costList>
+        <apparel>
+            <canBeDesiredForIdeo>true</canBeDesiredForIdeo>
+            <bodyPartGroups>
+                <li>UpperHead</li>
+            </bodyPartGroups>
+            <layers>
+                <li>Overhead</li>
+            </layers>
+        </apparel>
+        <comps>
+            <li Class="FCP.Core.CompProperties_LabelColored">
+                <rarity>Rare</rarity>
+            </li>
+        </comps>
+    </ThingDef>
+
+</Defs>

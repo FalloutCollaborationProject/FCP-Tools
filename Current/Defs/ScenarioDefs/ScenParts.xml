@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <!--__________ Scenario Parts __________-->
+
+    <!--_____ Player Pawns Arrive In Shuttle _____-->
+
+    <ScenPartDef>
+        <defName>FCP_PlayerPawnsArriveInShuttle</defName>
+        <label>arrival in shuttle</label>
+        <category>Fixed</category>
+        <scenPartClass>FCP.Core.Shuttles.ScenPart_PlayerPawnsArriveInShuttle</scenPartClass>
+        <summaryPriority>470</summaryPriority>
+    </ScenPartDef>
+
+    <!--_____ Start Enlisted _____-->
+
+    <ScenPartDef>
+        <defName>FCP_StartEnlisted</defName>
+        <label>start enlisted</label>
+        <category>Misc</category>
+        <scenPartClass>FCP.Enlist.ScenPart_StartEnlisted</scenPartClass>
+        <summaryPriority>50</summaryPriority>
+    </ScenPartDef>
+
+    <!--_____ G.O.A.T. Exam _____-->
+
+    <ScenPartDef>
+        <defName>FCP_GOATExam</defName>
+        <label>G.O.A.T. exam</label>
+        <category>Misc</category>
+        <scenPartClass>FCP.Core.GOAT.ScenPart_GOATExam</scenPartClass>
+        <summaryPriority>40</summaryPriority>
+    </ScenPartDef>
+
+</Defs>

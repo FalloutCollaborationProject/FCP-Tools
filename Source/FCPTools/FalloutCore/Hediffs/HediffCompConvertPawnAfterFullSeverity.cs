@@ -1,4 +1,7 @@
+using RimWorld;
 using UnityEngine;
+using Verse.AI.Group;
+using Verse.Sound;
 
 namespace FCP.Core.Hediffs;
 
@@ -22,13 +25,14 @@ public class HediffCompConvertPawnAfterFullSeverity : HediffComp
             }
         }
 
-        if (parent.Severity >= Props.severityToTransform)
+        if (parent.Severity >= Props.severityToTransform && Pawn.Spawned)
         {
             if (Props.isUsingImmunityList)
             {
+                bool transformed = false;
                 if (ModsConfig.BiotechActive && !Props.immuneXenotypeDef.NullOrEmpty())
                 {
-                    if (!Props.immuneXenotypeDef.Contains(parent.pawn.genes.Xenotype))
+                    if (parent.pawn.genes == null || !Props.immuneXenotypeDef.Contains(parent.pawn.genes.Xenotype))
                     {
                         if (Props.isPlayer)
                         {
@@ -39,6 +43,7 @@ public class HediffCompConvertPawnAfterFullSeverity : HediffComp
                             DoTransformation(Props.pawnKindDefs.RandomElement(),
                                 Find.FactionManager.FirstFactionOfDef(Props.factionDef));
                         }
+                        transformed = true;
                     }
                     else
                     {
@@ -49,7 +54,7 @@ public class HediffCompConvertPawnAfterFullSeverity : HediffComp
                     }
                 }
 
-                if (!Props.immuneHediffDef.NullOrEmpty())
+                if (!transformed && !Props.immuneHediffDef.NullOrEmpty())
                 {
                     if (!Props.immuneHediffDef.Any(x => Pawn.health.hediffSet.HasHediff(x)))
                     {
@@ -90,6 +95,12 @@ public class HediffCompConvertPawnAfterFullSeverity : HediffComp
 
     public void DoTransformation(PawnKindDef PawnKind, Faction faction)
     {
+        if (Props.factionDef != null && faction == null)
+        {
+            Log.Warning($"[FCP] Could not resolve a Faction instance for {Props.factionDef.defName} during pawn transformation; falling back to pirates so the result stays hostile.");
+            faction = Faction.OfPirates;
+        }
+
         for (int i = 0; i < Props.numberToSpawn; i++)
         {
             Pawn newThing = PawnGenerator.GeneratePawn(PawnKind, faction);
@@ -147,9 +158,17 @@ public class HediffCompConvertPawnAfterFullSeverity : HediffComp
             }
 
             GenSpawn.Spawn(newThing, curPos, currentMap);
+
+            if (!Props.isPlayer && faction != null && faction != Faction.OfPlayer)
+            {
+                LordJob_AssaultColony lordJob = new LordJob_AssaultColony(faction, canKidnap: false, canTimeoutOrFlee: false);
+                LordMaker.MakeNewLord(faction, lordJob, currentMap, Gen.YieldSingle(newThing));
+            }
         }
 
+        Props.transformSound?.PlayOneShot(SoundInfo.InMap(new TargetInfo(curPos, currentMap)));
+
         parent.pawn.Kill(new DamageInfo(DamageDefOf.Cut, 999f, 999f));
-        parent.pawn.Corpse.Destroy();
+        parent.pawn.Corpse?.Destroy();
     }
 }

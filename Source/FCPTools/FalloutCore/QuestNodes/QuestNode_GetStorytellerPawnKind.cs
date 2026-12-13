@@ -12,7 +12,8 @@ public class QuestNode_Root_StorytellerJoin : QuestNode_Root_WandererJoin
 
 	protected override bool TestRunInt(Slate slate)
 	{
-		return Find.Storyteller.def.HasModExtension<ModExtension_StoryTellerIsJoiner>();
+		var extension = Find.Storyteller.def.GetModExtension<ModExtension_StoryTellerIsJoiner>();
+		return extension != null && extension.AllCharacterDefs.Any(def => !Find.UniqueCharacters.CharacterPawnExists(def));
 	}
 
 	protected override void RunInt()
@@ -27,9 +28,19 @@ public class QuestNode_Root_StorytellerJoin : QuestNode_Root_WandererJoin
 
 	public override Pawn GeneratePawn()
 	{
+		return GeneratePawn_NewTemp(null);
+	}
+
+	public override Pawn GeneratePawn_NewTemp(Map map)
+	{
 		var extension = Find.Storyteller.def.GetModExtension<ModExtension_StoryTellerIsJoiner>();
-		Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(extension.characterDef);
-		
+		if (extension == null)
+			return base.GeneratePawn_NewTemp(map);
+
+		List<CharacterDef> available = extension.AllCharacterDefs.Where(def => !Find.UniqueCharacters.CharacterPawnExists(def)).ToList();
+		CharacterDef charDef = available.Any() ? available.RandomElement() : extension.AllCharacterDefs.First();
+		Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(charDef);
+
 		if (!pawn.IsWorldPawn())
 		{
 			Find.WorldPawns.PassToWorld(pawn);

@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+    <!--__________ Jobs __________-->
+
+    <!-- Refuel Power Armor -->
+
+    <JobDef>
+        <defName>RR_RefuelPowerArmor</defName>
+        <driverClass>FCP.Core.PowerArmor.JobDriver_RefuelPowerArmor</driverClass>
+        <reportString>Refueling TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <!-- Train Trait -->
+
+    <JobDef>
+        <defName>RR_TrainTrait</defName>
+        <driverClass>FCP.Core.PowerArmor.JobDriver_TrainTrait</driverClass>
+        <reportString>Training at TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <!-- AI Cast Ability At Target -->
+
+    <JobDef>
+        <defName>FCP_AICastAbilityAtTarget</defName>
+        <driverClass>FCP.Core.JobDriver_AICastAbilityAtTarget</driverClass>
+        <reportString>Casting ability at target.</reportString>
+        <casualInterruptible>false</casualInterruptible>
+        <collideWithPawns>true</collideWithPawns>
+    </JobDef>
+
+    <!-- Release Animal From Cage -->
+
+    <JobDef>
+        <defName>FCP_ReleaseAnimalFromCage</defName>
+        <driverClass>FCP.Core.RadiantQuests.JobDriver_ReleaseAnimalFromCage</driverClass>
+        <reportString>Releasing animal from cage.</reportString>
+    </JobDef>
+
+    <!-- Carry Animal To Cage -->
+
+    <JobDef>
+        <defName>FCP_CarryAnimalToCage</defName>
+        <driverClass>FCP.Core.RadiantQuests.JobDriver_CarryAnimalToCage</driverClass>
+        <reportString>Bringing animal to cage.</reportString>
+    </JobDef>
+
+    <!-- Transfer Animal Between Cages -->
+
+    <JobDef>
+        <defName>FCP_TransferAnimalBetweenCages</defName>
+        <driverClass>FCP.Core.RadiantQuests.JobDriver_TransferAnimalBetweenCages</driverClass>
+        <reportString>Transferring animal to another cage.</reportString>
+    </JobDef>
+
+    <!-- Refuel Animal Cage -->
+
+    <JobDef>
+        <defName>FCP_RefuelAnimalCage</defName>
+        <driverClass>FCP.Core.RadiantQuests.JobDriver_RefuelAnimalCage</driverClass>
+        <reportString>refueling cage.</reportString>
+    </JobDef>
+
+    <!-- Refuel Animal Cage (Atomic) -->
+
+    <JobDef>
+        <defName>FCP_RefuelAnimalCage_Atomic</defName>
+        <driverClass>FCP.Core.RadiantQuests.JobDriver_RefuelAnimalCage_Atomic</driverClass>
+        <reportString>refueling cage.</reportString>
+    </JobDef>
+
+    <!-- VATS Attack Hybrid -->
+
+    <JobDef>
+        <defName>FCP_VATS_AttackHybrid</defName>
+        <driverClass>FCP.Core.JobDriver_AttackHybrid</driverClass>
+        <reportString>attacking TargetA.</reportString>
+        <alwaysShowWeapon>true</alwaysShowWeapon>
+        <casualInterruptible>false</casualInterruptible>
+        <collideWithPawns>true</collideWithPawns>
+    </JobDef>
+
+    <!-- Reload Other Pawns -->
+
+    <JobDef>
+        <defName>BM_ReloadOtherPawns</defName>
+        <driverClass>FCP.Core.JobDriver_ReloadOtherPawns</driverClass>
+        <reportString>Reloading TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <!-- Store Power Armor -->
+
+    <JobDef>
+        <defName>FCP_StorePowerArmor</defName>
+        <driverClass>FCP.Core.PowerArmor.JobDriver_StorePowerArmor</driverClass>
+        <reportString>storing power armor at TargetA.</reportString>
+    </JobDef>
+
+    <!-- Equip Power Armor From Station -->
+
+    <JobDef>
+        <defName>FCP_EquipFromStation</defName>
+        <driverClass>FCP.Core.PowerArmor.JobDriver_EquipFromStation</driverClass>
+        <reportString>equipping power armor from TargetA.</reportString>
+    </JobDef>
+
+    <!-- Swap Power Armor -->
+
+    <JobDef>
+        <defName>FCP_SwapPowerArmor</defName>
+        <driverClass>FCP.Core.PowerArmor.JobDriver_SwapPowerArmor</driverClass>
+        <reportString>swapping power armor at TargetA.</reportString>
+    </JobDef>
+
+    <!-- Repair Power Armor -->
+
+    <JobDef>
+        <defName>RR_RepairPowerArmor</defName>
+        <driverClass>FCP.Core.PowerArmor.JobDriver_RepairPowerArmor</driverClass>
+        <reportString>repairing power armor at TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <!-- Strap to Power Line -->
+
+    <JobDef>
+        <defName>FCP_StrapToPowerLine</defName>
+        <driverClass>FCP.Core.Buildings.JobDriver_StrapToPowerLine</driverClass>
+        <reportString>strapping TargetA to power line.</reportString>
+    </JobDef>
+
+    <!-- Remove from Power Line -->
+
+    <JobDef>
+        <defName>FCP_RemoveFromPowerLine</defName>
+        <driverClass>FCP.Core.Buildings.JobDriver_RemoveFromPowerLine</driverClass>
+        <reportString>removing TargetA from power line.</reportString>
+    </JobDef>
+
+    <!-- Insert Holotape -->
+
+    <JobDef>
+        <defName>FCP_InsertHolotape</defName>
+        <driverClass>FCP.Core.JobDrivers.JobDriver_InsertHolotape</driverClass>
+        <reportString>inserting holotape into TargetB.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <!-- Read Holotape At Terminal -->
+
+    <JobDef>
+        <defName>FCP_ReadHolotapeAtTerminal</defName>
+        <driverClass>FCP.Core.JobDrivers.JobDriver_ReadHolotapeAtTerminal</driverClass>
+        <reportString>reading holotape at TargetA.</reportString>
+        <joyDuration>4000</joyDuration>
+        <joyMaxParticipants>1</joyMaxParticipants>
+        <joySkill>Intellectual</joySkill>
+        <joyXpPerTick>0.000001</joyXpPerTick>
+        <joyKind>Reading</joyKind>
+    </JobDef>
+
+    <!-- Link Pip-Boy To Terminal -->
+
+    <JobDef>
+        <defName>FCP_LinkPipboyToTerminal</defName>
+        <driverClass>FCP.Core.JobDrivers.JobDriver_LinkPipboyToTerminal</driverClass>
+        <reportString>syncing Pip-Boy with TargetA.</reportString>
+    </JobDef>
+
+    <!-- Load Holotape Into Pip-Boy -->
+
+    <JobDef>
+        <defName>FCP_LoadHolotapeIntoPipboy</defName>
+        <driverClass>FCP.Core.JobDrivers.JobDriver_LoadHolotapeIntoPipboy</driverClass>
+        <reportString>loading holotape into Pip-Boy.</reportString>
+    </JobDef>
+
+    <!-- Extract Holotape -->
+
+    <JobDef>
+        <defName>FCP_ExtractHolotape</defName>
+        <driverClass>FCP.Core.Buildings.JobDriver_ExtractHolotape</driverClass>
+        <reportString>extracting holotape from TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <!-- Hack Terminal -->
+
+    <JobDef>
+        <defName>FCP_HackTerminal</defName>
+        <driverClass>FCP.Core.Buildings.JobDriver_HackTerminal</driverClass>
+        <reportString>hacking TargetA.</reportString>
+        <playerInterruptible>true</playerInterruptible>
+    </JobDef>
+
+    <!-- Clear Weapon Jam -->
+
+    <JobDef>
+        <defName>FCP_Job_ClearWeaponJam</defName>
+        <driverClass>FCP.Core.WeaponCondition.JobDriver_ClearWeaponJam</driverClass>
+        <reportString>clearing weapon jam.</reportString>
+        <playerInterruptible>true</playerInterruptible>
+    </JobDef>
+
+    <!-- Jury Rig Weapon -->
+
+    <JobDef>
+        <defName>FCP_Job_JuryRigWeapon</defName>
+        <driverClass>FCP.Core.WeaponCondition.JobDriver_JuryRigWeapon</driverClass>
+        <reportString>jury-rigging TargetA.</reportString>
+        <playerInterruptible>true</playerInterruptible>
+    </JobDef>
+
+    <!-- Load Weapon To Bench -->
+
+    <JobDef>
+        <defName>FCP_Job_LoadWeaponToBench</defName>
+        <driverClass>FCP.Core.WeaponCondition.JobDriver_LoadWeaponToBench</driverClass>
+        <reportString>hauling TargetB to TargetA.</reportString>
+        <playerInterruptible>true</playerInterruptible>
+    </JobDef>
+
+    <!-- Install Turret Weapon -->
+
+    <JobDef>
+        <defName>FCP_Job_InstallTurretWeapon</defName>
+        <driverClass>FCP.Core.Turrets.JobDriver_InstallTurretWeapon</driverClass>
+        <reportString>installing TargetA into TargetB.</reportString>
+        <playerInterruptible>true</playerInterruptible>
+    </JobDef>
+
+    <!-- Load Apparel To Bench -->
+
+    <JobDef>
+        <defName>FCP_Job_LoadApparelToBench</defName>
+        <driverClass>FCP.Core.WeaponCondition.JobDriver_LoadApparelToBench</driverClass>
+        <reportString>hauling TargetB to TargetA.</reportString>
+        <playerInterruptible>true</playerInterruptible>
+    </JobDef>
+
+    <!-- Robot Dock -->
+
+    <JobDef>
+        <defName>FCP_RobotDock</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_RobotDock</driverClass>
+        <reportString>waiting at TargetA.</reportString>
+        <casualInterruptible>false</casualInterruptible>
+    </JobDef>
+
+    <!-- Upgrade Robot -->
+
+    <JobDef>
+        <defName>FCP_UpgradeRobot</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_UpgradeRobot</driverClass>
+        <reportString>upgrading TargetB at TargetA.</reportString>
+    </JobDef>
+
+    <!-- Control Robots -->
+
+    <JobDef>
+        <defName>FCP_ControlRobots</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_ControlRobots</driverClass>
+        <reportString>using TargetA.</reportString>
+    </JobDef>
+
+    <!-- Hack Robot -->
+
+    <JobDef>
+        <defName>FCP_HackRobot</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_HackRobot</driverClass>
+        <reportString>hacking TargetA.</reportString>
+    </JobDef>
+
+    <!-- Robot Power Down -->
+
+    <JobDef>
+        <defName>FCP_RobotPowerDown</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_RobotPowerDown</driverClass>
+        <reportString>powered down at TargetA.</reportString>
+        <casualInterruptible>false</casualInterruptible>
+    </JobDef>
+
+    <!-- Mr. Handy Cook -->
+
+    <JobDef>
+        <defName>FCP_MrHandyCook</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_MrHandyCook</driverClass>
+        <reportString>cooking at TargetA.</reportString>
+    </JobDef>
+
+    <!-- Load Liberty Prime Bomb -->
+
+    <JobDef>
+        <defName>FCP_LoadLibertyPrimeBomb</defName>
+        <driverClass>FCP.Core.Robotics.JobDriver_LoadLibertyPrimeBomb</driverClass>
+        <reportString>loading TargetB onto TargetA.</reportString>
+    </JobDef>
+
+    <!-- Radio -->
+
+    <JobDef>
+        <defName>FCP_RadioTuneStation</defName>
+        <driverClass>FCP.Core.Radio.JobDriver_RadioTuneStation</driverClass>
+        <reportString>tuning TargetA.</reportString>
+        <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+    </JobDef>
+
+    <JobDef>
+        <defName>FCP_RadioCallCaravan</defName>
+        <driverClass>FCP.Core.Radio.JobDriver_RadioCallCaravan</driverClass>
+        <reportString>calling a caravan on TargetA.</reportString>
+    </JobDef>
+
+    <JobDef>
+        <defName>FCP_RadioCallReinforcements</defName>
+        <driverClass>FCP.Core.Radio.JobDriver_RadioCallReinforcements</driverClass>
+        <reportString>calling for reinforcements on TargetA.</reportString>
+    </JobDef>
+
+    <JobDef>
+        <defName>FCP_RadioGatherIntel</defName>
+        <driverClass>FCP.Core.Radio.JobDriver_RadioGatherIntel</driverClass>
+        <reportString>gathering intel on TargetA.</reportString>
+    </JobDef>
+
+</Defs>

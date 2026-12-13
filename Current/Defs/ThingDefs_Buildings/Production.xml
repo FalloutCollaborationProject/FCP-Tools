@@ -1,0 +1,1066 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+    <!--__________ Production Buildings __________-->
+
+    <!--_____ CE _____-->
+
+    <!-- Ammo Press -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Ammo_Press</defName>
+        <label>ammo press</label>
+        <description>A workbench for making ammunition.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Ammo_Press/FCP_Ammo_Press</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(3,3)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <WoodLog>75</WoodLog>
+            <Steel>25</Steel>
+            <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <size>(3,2)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Ammo_Workbench</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!--_____ Armor and Apparel _____-->
+
+    <!-- Armor Workbench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Armor_Workbench</defName>
+        <label>armor workbench</label>
+        <description>A workbench for making armor.</description>
+        <thingClass>FCP.Core.WeaponCondition.Building_WorkTableComp</thingClass>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Armor_Workbench/FCP_Armor_Workbench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <WoodLog>75</WoodLog>
+            <Steel>50</Steel>
+        </costList>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_Refuelable">
+                <fuelConsumptionRate>80.0</fuelConsumptionRate>
+                <fuelCapacity>50.0</fuelCapacity>
+                <fuelFilter>
+                    <thingDefs>
+                        <li>WoodLog</li>
+                    </thingDefs>
+                </fuelFilter>
+                <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+                <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            </li>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+            <li Class="FCP.Core.WeaponCondition.CompProperties_ApparelBench" />
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Armor_Production</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!-- Tailor Workbench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Tailoring_Workbench</defName>
+        <label>tailoring workbench</label>
+        <description>A workbench for tailoring clothes by hand. Works at 50% of the speed of an electric tailoring bench.</description>        <!-- Description is the same as core's might want to change that -->
+        <thingClass>FCP.Core.WeaponCondition.Building_WorkTableComp</thingClass>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Tailoring_Workbench/FCP_Tailoring_Workbench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <WoodLog>75</WoodLog>
+            <Steel>25</Steel>
+            <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+            <WorkTableWorkSpeedFactor>0.5</WorkTableWorkSpeedFactor>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+            <li Class="FCP.Core.WeaponCondition.CompProperties_ApparelBench" />
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Apparel_Production</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!--_____ Chems _____-->
+
+    <!-- Chemistry Workbench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Chemistry_Workbench</defName>
+        <label>chemistry workbench</label>
+        <description>A workbench for making chems.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Chemistry_Workbench/FCP_Chemistry_Workbench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <Steel>150</Steel>
+        </costList>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Chem_Production</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!--_____ Weapons _____-->
+
+    <!-- Simple Weapons Workench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Simple_Weapons_Workbench</defName>
+        <label>simple weapons workbench</label>
+        <description>A simple weapons bench.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Simple_Weapons_Workbench/FCP_Simple_Weapons_Workbench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <WoodLog>75</WoodLog>
+            <Steel>25</Steel>
+            <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+            <WorkTableWorkSpeedFactor>0.5</WorkTableWorkSpeedFactor>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Gunsmithing</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!-- Complex Weapons Workbench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Complex_Weapons_Workbench</defName>
+        <label>complex weapons workbench</label>
+        <description>A workbench for making complex weapons.</description>
+        <thingClass>FCP.Core.WeaponCondition.Building_WorkTableComp</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Compex_Weapons_Workbench/FCP_Compex_Weapons_Workbench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <Steel>150</Steel>
+            <ComponentIndustrial>6</ComponentIndustrial>
+        </costList>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>3500</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+            <WorkTableWorkSpeedFactor>1.0</WorkTableWorkSpeedFactor>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+            <li Class="FCP.Core.WeaponCondition.CompProperties_WeaponBench" />
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Advanced_Gunsmithing</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!--_____ Cooking _____-->
+
+    <!-- Electric Cooking Station -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Cooking_Station_Electric</defName>
+        <label>electric cooking station</label>
+        <description>An electric cooking station.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Cooking_Station_Electric/FCP_Cooking_Station_Electric</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(1,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <Steel>150</Steel>
+        </costList>
+        <recipes>
+            <li>CookMealSimple</li>
+            <li>CookMealFine</li>
+            <li>CookMealFine_Veg</li>
+            <li>CookMealFine_Meat</li>
+            <li>CookMealLavish</li>
+            <li>CookMealLavish_Veg</li>
+            <li>CookMealLavish_Meat</li>
+            <li>CookMealSurvival</li>
+            <li>CookMealSimpleBulk</li>
+            <li>CookMealFineBulk</li>
+            <li>CookMealFineBulk_Veg</li>
+            <li>CookMealFineBulk_Meat</li>
+            <li>CookMealLavishBulk</li>
+            <li>CookMealLavishBulk_Veg</li>
+            <li>CookMealLavishBulk_Meat</li>
+            <li>CookMealSurvivalBulk</li>
+            <li>Make_Pemmican</li>
+            <li>Make_PemmicanBulk</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Make_BabyFood</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Make_BabyFoodBulk</li>
+        </recipes>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <size>(1,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Kitchen</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <shortCircuitInRain>true</shortCircuitInRain>
+                <basePowerConsumption>350</basePowerConsumption>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li Class="CompProperties_Breakdownable"/>
+            <li Class="CompProperties_HeatPusher">
+                <compClass>CompHeatPusherPowered</compClass>
+                <heatPerSecond>3</heatPerSecond>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Advanced_Food_Production</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!-- Fueled Cooking Station Complex -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Cooking_Station_Fueled_Complex</defName>
+        <label>fueled cooking station</label>
+        <description>A cooking station fueled with wood.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Cooking_Station_Fueled_Complex/FCP_Cooking_Station_Fueled_Complex</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(1,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <Steel>150</Steel>
+        </costList>
+        <recipes>
+            <li>CookMealSimple</li>
+            <li>CookMealFine</li>
+            <li>CookMealFine_Veg</li>
+            <li>CookMealFine_Meat</li>
+            <li>CookMealLavish</li>
+            <li>CookMealLavish_Veg</li>
+            <li>CookMealLavish_Meat</li>
+            <li>CookMealSurvival</li>
+            <li>CookMealSimpleBulk</li>
+            <li>CookMealFineBulk</li>
+            <li>CookMealFineBulk_Veg</li>
+            <li>CookMealFineBulk_Meat</li>
+            <li>CookMealLavishBulk</li>
+            <li>CookMealLavishBulk_Veg</li>
+            <li>CookMealLavishBulk_Meat</li>
+            <li>CookMealSurvivalBulk</li>
+            <li>Make_Pemmican</li>
+            <li>Make_PemmicanBulk</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Make_BabyFood</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Make_BabyFoodBulk</li>
+        </recipes>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <size>(1,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Kitchen</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_Refuelable">
+                <fuelConsumptionRate>160.0</fuelConsumptionRate>
+                <fuelCapacity>50.0</fuelCapacity>
+                <fuelFilter>
+                    <thingDefs>
+                        <li>WoodLog</li>
+                    </thingDefs>
+                </fuelFilter>
+                <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+                <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            </li>
+            <li Class="CompProperties_HeatPusher">
+                <compClass>CompHeatPusherPowered</compClass>
+                <heatPerSecond>3</heatPerSecond>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Food_Production</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!-- Fueled Cooking Station Simple -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Cooking_Station_Fueled_Simple</defName>
+        <label>fueled cooking station</label>
+        <description>A cooking station fueled with wood.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Cooking_Station_Fueled_Simple/FCP_Cooking_Station_Fueled_Simple</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>false</castEdgeShadows>
+        <staticSunShadowHeight>0.0</staticSunShadowHeight>
+        <costList>
+            <Steel>150</Steel>
+        </costList>
+        <recipes>
+            <li>CookMealSimple</li>
+            <li>CookMealFine</li>
+            <li>CookMealFine_Veg</li>
+            <li>CookMealFine_Meat</li>
+            <li>CookMealLavish</li>
+            <li>CookMealLavish_Veg</li>
+            <li>CookMealLavish_Meat</li>
+            <li>CookMealSurvival</li>
+            <li>CookMealSimpleBulk</li>
+            <li>CookMealFineBulk</li>
+            <li>CookMealFineBulk_Veg</li>
+            <li>CookMealFineBulk_Meat</li>
+            <li>CookMealLavishBulk</li>
+            <li>CookMealLavishBulk_Veg</li>
+            <li>CookMealLavishBulk_Meat</li>
+            <li>CookMealSurvivalBulk</li>
+            <li>Make_Pemmican</li>
+            <li>Make_PemmicanBulk</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Make_BabyFood</li>
+            <li MayRequire="Ludeon.RimWorld.Biotech">Make_BabyFoodBulk</li>
+        </recipes>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Kitchen</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_Refuelable">
+                <fuelConsumptionRate>160.0</fuelConsumptionRate>
+                <fuelCapacity>50.0</fuelCapacity>
+                <fuelFilter>
+                    <thingDefs>
+                        <li>WoodLog</li>
+                    </thingDefs>
+                </fuelFilter>
+                <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+                <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+            </li>
+            <li Class="CompProperties_HeatPusher">
+                <compClass>CompHeatPusherPowered</compClass>
+                <heatPerSecond>3</heatPerSecond>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Food_Production</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!--_____ Tools and Fabrication _____-->
+
+    <!-- Fabrication Workbench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Fabrication_Workbench</defName>
+        <label>fabrication workbench</label>
+        <description>A workbench equipped with advanced tools for producing technological marvels from simpler materials.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <altitudeLayer>Building</altitudeLayer>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <statBases>
+            <MaxHitPoints>300</MaxHitPoints>
+            <WorkToBuild>5000</WorkToBuild>
+            <Flammability>1.0</Flammability>
+        </statBases>
+        <minifiedDef />
+        <thingCategories Inherit="false" />
+        <size>(2,1)</size>
+        <costList>
+            <Steel>200</Steel>
+            <ComponentIndustrial>6</ComponentIndustrial>
+        </costList>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>150</basePowerConsumption>
+                <shortCircuitInRain>true</shortCircuitInRain>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li Class="CompProperties_Breakdownable"/>
+        </comps>
+        <recipes>
+            <li>Make_ComponentIndustrial</li>
+            <li>Make_ComponentSpacer</li>
+        </recipes>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Fabrication_Workbench/FCP_Fabrication_Workbench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <shaderType>CutoutComplex</shaderType>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <fillPercent>0.5</fillPercent>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <hasInteractionCell>true</hasInteractionCell>
+        <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+        <designationCategory>Production</designationCategory>
+        <uiOrder>2530</uiOrder>
+        <surfaceType>Item</surfaceType>
+        <designationHotKey>Misc12</designationHotKey>
+        <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Crafting_Stations</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!-- Repair Bench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Repair_Bench</defName>
+        <label>Repair bench</label>
+        <description>A repair bench.</description>
+        <thingClass>FCP.Core.WeaponCondition.Building_WorkTableComp</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Portable_Tool_Bench/FCP_Portable_Tool_Bench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(2,1)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <WoodLog>75</WoodLog>
+            <Steel>25</Steel>
+        </costList>
+        <drawerType>MapMeshAndRealTime</drawerType>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+            <WorkTableWorkSpeedFactor>0.5</WorkTableWorkSpeedFactor>
+        </statBases>
+        <size>(2,1)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+            <li Class="FCP.Core.WeaponCondition.CompProperties_WeaponBench" />
+            <li Class="FCP.Core.WeaponCondition.CompProperties_ApparelBench" />
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Crafting_Stations</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!-- Tool Bench -->
+
+    <ThingDef ParentName="BenchBase">
+        <defName>FCP_Production_Tool_Bench</defName>
+        <label>tool bench</label>
+        <description>A tool bench.</description>
+        <thingClass>Building_WorkTable</thingClass>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Tool_Bench/FCP_Tool_Bench</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>(3,2)</drawSize>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <castEdgeShadows>true</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <costList>
+            <Steel>75</Steel>
+            <ComponentIndustrial>2</ComponentIndustrial>
+        </costList>
+        <altitudeLayer>Building</altitudeLayer>
+        <fillPercent>0.5</fillPercent>
+        <useHitPoints>True</useHitPoints>
+        <statBases>
+            <WorkToBuild>2000</WorkToBuild>
+            <MaxHitPoints>180</MaxHitPoints>
+            <Flammability>1.0</Flammability>
+            <ResearchSpeedFactor>0.75</ResearchSpeedFactor>
+        </statBases>
+        <size>(3,2)</size>
+        <designationCategory>Production</designationCategory>
+        <passability>PassThroughOnly</passability>
+        <pathCost>50</pathCost>
+        <hasInteractionCell>True</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <surfaceType>Item</surfaceType>
+        <inspectorTabs>
+            <li>ITab_Bills</li>
+        </inspectorTabs>
+        <building>
+            <spawnedConceptLearnOpportunity>BillsTab</spawnedConceptLearnOpportunity>
+            <workTableRoomRole>Workshop</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <comps>
+            <li Class="CompProperties_AffectedByFacilities">
+                <linkableFacilities>
+                    <li>ToolCabinet</li>
+                </linkableFacilities>
+            </li>
+        </comps>
+        <placeWorkers>
+            <li>PlaceWorker_ShowFacilitiesConnections</li>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <researchPrerequisites>
+            <li>FCP_Research_Crafting_Stations</li>
+        </researchPrerequisites>
+    </ThingDef>
+
+    <!--__________ Pre-War Terminals __________-->
+
+    <!--_____ Terminal Base Definitions _____-->
+
+    <!-- Terminal Base -->
+
+    <ThingDef Name="TerminalBase" ParentName="BuildingBase" Abstract="True">
+        <thingClass>FCP.Core.Buildings.Building_Terminal</thingClass>
+        <castEdgeShadows>false</castEdgeShadows>
+        <passability>PassThroughOnly</passability>
+        <fillPercent>0.25</fillPercent>
+        <pathCost>30</pathCost>
+        <size>(1,1)</size>
+        <minifiedDef />
+        <clearBuildingArea>false</clearBuildingArea>
+        <building>
+            <isEdifice>false</isEdifice>
+            <workTableRoomRole>Laboratory</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <surfaceType>Item</surfaceType>
+        <hasInteractionCell>true</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <statBases>
+            <WorkToBuild>0</WorkToBuild>
+            <Flammability>0.5</Flammability>
+            <ResearchSpeedFactor>1.0</ResearchSpeedFactor>
+        </statBases>
+        <comps>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>50</basePowerConsumption>
+                <shortCircuitInRain>false</shortCircuitInRain>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li Class="FCP.Core.Buildings.CompProperties_HolotapeStorage"/>
+        </comps>
+        <tickerType>Rare</tickerType>
+    </ThingDef>
+
+    <!-- Table Terminal Base -->
+
+    <ThingDef Name="TableTerminalBase" ParentName="BenchBase" Abstract="True">
+        <thingClass>FCP.Core.Buildings.Building_Terminal</thingClass>
+        <castEdgeShadows>false</castEdgeShadows>
+        <staticSunShadowHeight>0.20</staticSunShadowHeight>
+        <altitudeLayer>ItemImportant</altitudeLayer>
+        <fillPercent>0</fillPercent>
+        <minifiedDef>MinifiedThing</minifiedDef>
+        <clearBuildingArea>false</clearBuildingArea>
+        <building>
+            <isEdifice>false</isEdifice>
+            <workTableRoomRole>Laboratory</workTableRoomRole>
+            <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+        </building>
+        <surfaceType>Item</surfaceType>
+        <hasInteractionCell>true</hasInteractionCell>
+        <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+        <statBases>
+            <Flammability>0.5</Flammability>
+            <ResearchSpeedFactor>1.0</ResearchSpeedFactor>
+            <Mass>20</Mass>
+        </statBases>
+        <placeWorkers>
+            <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+        </placeWorkers>
+        <comps>
+            <li Class="CompProperties_Power">
+                <compClass>CompPowerTrader</compClass>
+                <basePowerConsumption>100</basePowerConsumption>
+                <shortCircuitInRain>true</shortCircuitInRain>
+            </li>
+            <li Class="CompProperties_Flickable"/>
+            <li Class="FCP.Core.Buildings.CompProperties_HolotapeStorage"/>
+        </comps>
+        <tickerType>Rare</tickerType>
+        <tradeTags>
+            <li>FCP_WastelandTech</li>
+        </tradeTags>
+    </ThingDef>
+
+    <!--_____ Table Terminals _____-->
+
+    <!-- Old Table Terminal -->
+
+    <ThingDef ParentName="TableTerminalBase">
+        <defName>FCP_Production_Old_Table_Terminal</defName>
+        <label>Wasteland Terminal</label>
+        <description>A rebuilt computer terminal on a stand. Assembled from salvaged pre-war components and scrap electronics. Can store and read holotapes, and be used to research techprints.</description>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Terminals/FCP_Table_Mounted_Terminal/FCP_Old_Terminal_Table_Off</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <statBases>
+            <MaxHitPoints>150</MaxHitPoints>
+            <WorkToBuild>8000</WorkToBuild>
+            <Cleanliness>-2</Cleanliness>
+        </statBases>
+        <costList>
+            <Steel>80</Steel>
+            <ComponentIndustrial>4</ComponentIndustrial>
+        </costList>
+        <designationCategory>Production</designationCategory>
+        <researchPrerequisites>
+            <li>FCP_Research_Wasteland_Electronics</li>
+        </researchPrerequisites>
+        <comps>
+            <li Class="FCP.Core.Buildings.CompProperties_Terminal">
+                <poweredOnTexPath>Things/Building/Production/FCP_Terminals/FCP_Table_Mounted_Terminal/FCP_Old_Terminal_Table_On</poweredOnTexPath>
+                <poweredOffTexPath>Things/Building/Production/FCP_Terminals/FCP_Table_Mounted_Terminal/FCP_Old_Terminal_Table_Off</poweredOffTexPath>
+                <canExtractHolotape>false</canExtractHolotape>
+            </li>
+            <li Class="FCP.Core.Robotics.CompProperties_RobotController" MayRequire="Rick.FCP.Robotics"/>
+        </comps>
+    </ThingDef>
+
+    <!-- Clean Table Terminal -->
+
+    <ThingDef ParentName="TableTerminalBase">
+        <defName>FCP_Production_Clean_Table_Terminal</defName>
+        <label>Advanced Terminal</label>
+        <description>A carefully constructed computer terminal built to pre-war specifications. Features improved components and cleaner assembly. Can store and read holotapes, and be used to research techprints.</description>
+        <graphicData>
+            <texPath>Things/Building/Production/FCP_Terminals/FCP_Table_Mounted_Terminal/FCP_Clean_Terminal_Table_Off</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <damageData>
+                <cornerTL>Damage/Corner</cornerTL>
+                <cornerTR>Damage/Corner</cornerTR>
+                <cornerBL>Damage/Corner</cornerBL>
+                <cornerBR>Damage/Corner</cornerBR>
+            </damageData>
+        </graphicData>
+        <statBases>
+            <MaxHitPoints>200</MaxHitPoints>
+            <WorkToBuild>12000</WorkToBuild>
+            <Cleanliness>0</Cleanliness>
+        </statBases>
+        <costList>
+            <Steel>100</Steel>
+            <ComponentIndustrial>6</ComponentIndustrial>
+            <ComponentSpacer>1</ComponentSpacer>
+        </costList>
+        <designationCategory>Production</designationCategory>
+        <researchPrerequisites>
+            <li>FCP_Research_Radiation_King_Electronics</li>
+        </researchPrerequisites>
+        <comps>
+            <li Class="FCP.Core.Buildings.CompProperties_Terminal">
+                <poweredOnTexPath>Things/Building/Production/FCP_Terminals/FCP_Table_Mounted_Terminal/FCP_Clean_Terminal_Table_On</poweredOnTexPath>
+                <poweredOffTexPath>Things/Building/Production/FCP_Terminals/FCP_Table_Mounted_Terminal/FCP_Clean_Terminal_Table_Off</poweredOffTexPath>
+                <canExtractHolotape>false</canExtractHolotape>
+            </li>
+            <li Class="FCP.Core.Robotics.CompProperties_RobotController" MayRequire="Rick.FCP.Robotics"/>
+        </comps>
+    </ThingDef>
+
+</Defs>

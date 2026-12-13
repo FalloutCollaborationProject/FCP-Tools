@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <MapGeneratorDef>
+        <defName>FCPBlank</defName>
+        <label>BoS bunker</label>
+        <isUnderground>true</isUnderground>
+        <disableCallAid>true</disableCallAid>
+        <pocketMapProperties>
+            <biome>Underground</biome>
+            <temperature>15</temperature>
+            <canBeCleaned>true</canBeCleaned>
+        </pocketMapProperties>
+        <genSteps>
+            <li>PresettableMapEntrance</li>
+        </genSteps>
+    </MapGeneratorDef>
+
+</Defs>

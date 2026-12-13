@@ -27,9 +27,9 @@ public static class CharacterDefinitionUtils
     {
         foreach (CharacterBaseDefinition definition in definitions)
         {
-            if (!definition.AppliesPostGeneration) 
+            if (!definition.AppliesPostGeneration)
                 continue;
-            
+
             definition.ApplyToPawn(pawn);
         }
     }
