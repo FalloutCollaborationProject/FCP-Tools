@@ -12,7 +12,8 @@
         <expandingIcon>true</expandingIcon>
         <expandingIconTexture>World/WorldObjects/Expanding/TravelingTransportPods</expandingIconTexture>
         <expandingIconPriority>60</expandingIconPriority>
-        <expandMore>true</expandMore>
+        <expandMore>false</expandMore>
+        <expandingIconDrawSize>0.7</expandingIconDrawSize>
 
         <neverMultiSelect>true</neverMultiSelect>
     </WorldObjectDef>

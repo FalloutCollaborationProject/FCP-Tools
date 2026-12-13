@@ -1,4 +1,5 @@
 using System.Text;
+using RimWorld.Planet;
 using UnityEngine;
 
 namespace FCP.Core;
@@ -27,6 +28,9 @@ public abstract class AirshipState : IExposable
     }
 
     public virtual void AppendDebugInspectString(StringBuilder builder) { }
+
+    [CanBeNull]
+    internal virtual WorldObject Dock => null;
 
     public abstract Vector3 DrawPosition { get; }
     public virtual void Tick(int delta) { }

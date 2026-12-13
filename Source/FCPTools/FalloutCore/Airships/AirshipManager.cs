@@ -6,7 +6,7 @@ namespace FCP.Core;
 public class AirshipManager : WorldComponent
 {
     private readonly List<Airship> activeAirships = [];
-    public IReadOnlyList<Airship> Airships => activeAirships;
+    public IReadOnlyList<Airship> AllAirships => activeAirships;
 
     public AirshipManager(World world) : base(world)
     {

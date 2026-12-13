@@ -16,7 +16,12 @@ public partial class Airship : WorldObject
     public bool IsIdle => currentState is IdleState or null;
     internal Vector3 TileCenter => Tile.Valid && Find.WorldGrid.InBounds(Tile) ? Find.WorldGrid.GetTileCenter(Tile) : Vector3.zero;
     public Vector3 TargetDrawPos => currentState?.DrawPosition ?? TileCenter;
-    public override Vector3 DrawPos => tweener?.TweenedPos ?? TargetDrawPos;
+    [CanBeNull]
+    internal WorldObject Dock => currentState?.Dock;
+
+    public override Vector3 DrawPos => Dock is { } dock && WorldRendererUtility.WorldSelected
+        ? AirshipDockLayout.Position(this, dock)
+        : tweener?.TweenedPos ?? TargetDrawPos;
 
     public override string GetInspectString()
     {

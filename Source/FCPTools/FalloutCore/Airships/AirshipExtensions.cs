@@ -20,7 +20,6 @@ public static class AirshipExtensions
 
     extension(Find)
     {
-        [CanBeNull]
-        public static AirshipManager Airships => Find.World?.Airships;
+        public static AirshipManager Airships => Find.World.Airships;
     }
 }

@@ -32,8 +32,10 @@ public class IdleState : AirshipState
     public override void AppendDebugInspectString(StringBuilder builder)
         => builder.AppendLine($"[DEV] Tile: {airship?.Tile} | Dock ID: {dockedAt?.ID.ToString() ?? "None"}");
 
-    public override Vector3 DrawPosition
-        => dockedAt is { Destroyed: false } and not Airship ? dockedAt.DrawPos : airship.TileCenter;
+    internal override WorldObject Dock
+        => dockedAt is { Destroyed: false } and not Airship ? dockedAt : null;
+
+    public override Vector3 DrawPosition => Dock?.DrawPos ?? airship.TileCenter;
 
     public override void ExposeData()
     {

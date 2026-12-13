@@ -54,8 +54,10 @@ public class AtStopState : AirshipState
             builder.AppendLine($"[DEV] Arrival tick: {arrivedTick} | Dwell: {ElapsedTicks}/{route.GetDwellTicks(currentStop)} ticks");
     }
 
-    public override Vector3 DrawPosition
-        => currentStop is { Destroyed: false } and not Airship ? currentStop.DrawPos : airship.TileCenter;
+    internal override WorldObject Dock
+        => currentStop is { Destroyed: false } and not Airship ? currentStop : null;
+
+    public override Vector3 DrawPosition => Dock?.DrawPos ?? airship.TileCenter;
 
     public override void Tick(int delta)
     {
