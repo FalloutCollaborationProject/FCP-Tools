@@ -593,4 +593,7 @@
 	<FCP_ScenPart_TerminalStartDialog>Opening transmission</FCP_ScenPart_TerminalStartDialog>
 	<FCP_TerminalLetter_Continue>Continue</FCP_TerminalLetter_Continue>
 
+	<!-- Research Items -->
+	<FCP_ResearchAlreadyKnown>{0} is already known</FCP_ResearchAlreadyKnown>
+
 </LanguageData>
