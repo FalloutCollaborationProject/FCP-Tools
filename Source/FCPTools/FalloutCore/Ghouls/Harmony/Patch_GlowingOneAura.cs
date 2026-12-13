@@ -4,6 +4,7 @@ using UnityEngine;
 namespace FCP.Core.Ghouls;
 
 // This runs after both cached and uncached map draws, before the renderer clears its results.
+[StaticConstructorOnStartup]
 [HarmonyPatch(typeof(PawnRenderer), "SetSilhouetteData")]
 internal static class Patch_GlowingOneAura
 {
