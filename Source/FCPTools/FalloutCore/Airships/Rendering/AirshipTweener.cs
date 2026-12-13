@@ -2,19 +2,11 @@ using UnityEngine;
 
 namespace FCP.Core;
 
-// Based on Caravan_Tweener
-public class AirshipTweener
+internal sealed class AirshipTweener(Airship airship)
 {
-    private readonly Airship airship;
-
     private const float SpringTightness = 0.09f;
 
-    public Vector3 TweenedPos { get; private set; } = Vector3.zero;
-
-    public AirshipTweener(Airship airship)
-    {
-        this.airship = airship;
-    }
+    public Vector3 TweenedPos { get; private set; }
 
     public void Tick(int delta)
     {

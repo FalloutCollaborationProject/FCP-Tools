@@ -19,14 +19,6 @@ public class TradeRoute : AirshipRoute
     public override int GetDwellTicks(WorldObject stop)
         => stop == tradeTarget ? GenDate.TicksPerHour * 8 : GenDate.TicksPerHour * 2;
 
-    public override void OnArriveAtStop(Airship airship, WorldObject stop)
-    {
-        if (stop == tradeTarget)
-        {
-            // TODO: trigger trade interaction (future work)
-        }
-    }
-
     public override void ExposeData()
     {
         base.ExposeData();

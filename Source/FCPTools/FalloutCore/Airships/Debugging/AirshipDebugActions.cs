@@ -51,70 +51,41 @@ public static class AirshipDebugActions
         if (!TrySpawnBoSAirship(1, out var airship, out var settlements))
             return;
 
-        FCPLog.Message($"Airship spawned idle at {settlements.First().Label}");
-        Messages.Message($"Airship spawned idle at {settlements.First().Label}", airship, MessageTypeDefOf.NeutralEvent);
+        NotifySpawned(airship, $"Airship spawned idle at {settlements[0].Label}", letter: false);
     }
 
     [DebugAction(CategoryName, "Spawn Airship (Route)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
-    private static List<DebugActionNode> SpawnAirshipWithRoute()
-    {
-        return
-        [
-            new DebugActionNode("Patrol Route", DebugActionType.Action)
-            {
-                action = () =>
-                {
-                    if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
-                        return;
+    private static List<DebugActionNode> SpawnAirshipWithRoute() =>
+    [
+        RouteAction("Patrol", stops => new PatrolRoute(stops)),
+        RouteAction("Trade", stops => new TradeRoute(stops[^1])),
+        RouteAction("Direct", _ => new DirectRoute())
+    ];
 
-                    var route = new PatrolRoute(settlements);
-                    BuildLegs(route, settlements);
-                    airship.TryAssignRoute(route);
-                    NotifySpawned(airship, "patrol");
-                }
-            },
-            new DebugActionNode("Trade Route", DebugActionType.Action)
+    private static DebugActionNode RouteAction(string name, Func<List<WorldObject>, AirshipRoute> createRoute)
+        => new($"{name} Route", DebugActionType.Action)
+        {
+            action = () =>
             {
-                action = () =>
-                {
-                    if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
-                        return;
+                if (!TrySpawnBoSAirship(2, out var airship, out var stops))
+                    return;
 
-                    WorldObject tradeTarget = settlements.Last();
-                    var route = new TradeRoute(tradeTarget);
-                    BuildLegs(route, settlements);
-                    airship.TryAssignRoute(route);
-                    NotifySpawned(airship, "trade");
-                }
-            },
-            new DebugActionNode("Direct Route", DebugActionType.Action)
-            {
-                action = () =>
-                {
-                    if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
-                        return;
+                AirshipRoute route = createRoute(stops);
+                for (int i = 1; i < stops.Count; i++)
+                    route.AddLeg(stops[i - 1], stops[i]);
 
-                    var route = new DirectRoute();
-                    BuildLegs(route, settlements);
-                    airship.TryAssignRoute(route);
-                    NotifySpawned(airship, "direct");
-                }
+                if (airship.TryAssignRoute(route))
+                    NotifySpawned(airship, $"Airship spawned with {name.ToLowerInvariant()} route", letter: true);
+                else
+                    Messages.Message("Route assignment failed. Airship is idle.", airship, MessageTypeDefOf.RejectInput);
             }
-        ];
-    }
+        };
 
-    private static void BuildLegs(AirshipRoute route, List<WorldObject> stops)
+    private static void NotifySpawned(Airship airship, string message, bool letter)
     {
-        for (int i = 0; i < stops.Count - 1; i++)
-            route.AddLeg(stops[i], stops[i + 1]);
-    }
-
-    private static void NotifySpawned(Airship airship, string routeType)
-    {
-        string msg = $"Airship spawned with {routeType} route";
-        FCPLog.Message(msg);
-        ChoiceLetter letter = LetterMaker.MakeLetter("Airship", msg, LetterDefOf.NeutralEvent, airship);
-        Find.LetterStack.ReceiveLetter(letter);
-        Messages.Message(msg, airship, MessageTypeDefOf.NeutralEvent);
+        FCPLog.Message(message);
+        if (letter)
+            Find.LetterStack.ReceiveLetter(LetterMaker.MakeLetter("Airship", message, LetterDefOf.NeutralEvent, airship));
+        Messages.Message(message, airship, MessageTypeDefOf.NeutralEvent);
     }
 }
