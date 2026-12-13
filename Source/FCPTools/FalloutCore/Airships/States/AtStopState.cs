@@ -31,7 +31,7 @@ public class AtStopState : AirshipState
     public override Vector3 GetDrawPosition()
     {
         // TODO Offset slightly from settlement center
-        return currentStop?.DrawPos ?? Find.WorldGrid.NorthPolePos;
+        return currentStop is { Destroyed: false } and not Airship ? currentStop.DrawPos : airship.TileCenter;
     }
 
     public override void Tick(int delta)

@@ -12,7 +12,8 @@ public class Airship : WorldObject
 
     public AirshipRoute Route => route;
     public bool IsIdle => currentState is IdleState or null;
-    public Vector3 TargetPos => currentState?.GetDrawPosition() ?? Find.WorldGrid.NorthPolePos;
+    internal Vector3 TileCenter => Tile.Valid && Find.WorldGrid.InBounds(Tile) ? Find.WorldGrid.GetTileCenter(Tile) : Vector3.zero;
+    public Vector3 TargetPos => currentState?.GetDrawPosition() ?? TileCenter;
     public override Vector3 DrawPos => tweener?.TweenedPos ?? TargetPos;
 
     public void TransitionToState(AirshipState newState)
@@ -109,7 +110,7 @@ public class Airship : WorldObject
         if (route == null)
         {
             var newRoute = new DirectRoute();
-            newRoute.AddLeg(Find.WorldObjects.WorldObjectAt<WorldObject>(Tile) ?? destination, destination);
+            newRoute.AddLeg(this, destination);
             route = newRoute;
         }
         else

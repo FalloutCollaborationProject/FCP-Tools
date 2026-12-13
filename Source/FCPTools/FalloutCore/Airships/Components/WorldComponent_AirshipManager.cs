@@ -86,7 +86,7 @@ public class WorldComponent_AirshipManager : WorldComponent
         if (airship == null)
             return false;
 
-        route.AddLeg(Find.WorldObjects.WorldObjectAt<WorldObject>(airship.Tile) ?? destination, destination);
+        route.AddLeg(airship, destination);
         airship.AssignRoute(route);
         return true;
     }

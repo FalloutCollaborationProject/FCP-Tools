@@ -13,7 +13,7 @@ public class IdleState : AirshipState
     public override void OnEnter()
     {
         dockedAt = airship.Route?.LastStop
-                   ?? Find.WorldObjects.WorldObjectAt<WorldObject>(airship.Tile);
+                   ?? Find.WorldObjects.SettlementAt(airship.Tile);
 
         if (dockedAt != null)
             airship.Tile = dockedAt.Tile;
@@ -30,7 +30,7 @@ public class IdleState : AirshipState
 
     public override Vector3 GetDrawPosition()
     {
-        return dockedAt?.DrawPos ?? Find.WorldGrid.NorthPolePos;
+        return dockedAt is { Destroyed: false } and not Airship ? dockedAt.DrawPos : airship.TileCenter;
     }
 
     public override void Tick(int delta)
