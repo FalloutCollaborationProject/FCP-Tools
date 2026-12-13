@@ -1,6 +1,6 @@
 namespace FCP.Core.Ghouls;
 
-public class Gene_Ghoul_GlowingOne : Gene
+public class Gene_Ghoul_GlowingOne : Gene, IGhoulGene
 {
     private int tickCounter;
     private int lastDischargeTick = -1;
@@ -60,10 +60,7 @@ public class Gene_Ghoul_GlowingOne : Gene
             if (target == null || target == pawn || target.Dead)
                 continue;
 
-            bool isGhoul = target.genes?.GetFirstGeneOfType<Gene_GhoulBody>() != null;
-            bool isGlowingOne = target.genes?.GetFirstGeneOfType<Gene_Ghoul_GlowingOne>() != null;
-
-            if (isGhoul || isGlowingOne)
+            if (target.IsGhoul())
             {
                 Hediff_Injury injury = target.health.hediffSet.hediffs.OfType<Hediff_Injury>().FirstOrDefault(h => h.CanHealNaturally());
                 if (injury != null)

@@ -81,15 +81,3 @@ public class HediffComp_GhoulTransformation : HediffComp
         Scribe_Values.Look(ref hasRolled, "hasRolled", false);
     }
 }
-
-public static class GhoulExtensions
-{
-    public static bool IsGhoul(this Pawn pawn)
-    {
-        if (pawn?.genes?.Xenotype == null) return false;
-
-        string name = pawn.genes.Xenotype.defName;
-        return name == "FCP_Xenotype_Ghoul" || name == "FCP_Xenotype_Ghoul_Feral" ||
-               name == "FCP_Xenotype_Ghoul_GlowingOne" || name == "FCP_Xenotype_Ghoul_GlowingOne_Feral";
-    }
-}

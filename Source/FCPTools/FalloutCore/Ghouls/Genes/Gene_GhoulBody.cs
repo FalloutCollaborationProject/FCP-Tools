@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace FCP.Core.Ghouls;
 
-public class Gene_GhoulBody : Gene
+public class Gene_GhoulBody : Gene, IGhoulGene
 {
     private Graphic cachedGraphic;
     private string cachedBodyType;
