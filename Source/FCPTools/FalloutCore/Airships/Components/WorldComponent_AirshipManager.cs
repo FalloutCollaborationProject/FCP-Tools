@@ -43,15 +43,19 @@ public class WorldComponent_AirshipManager : WorldComponent
         activeAirships.Remove(airship);
     }
 
-    /// <summary>Returns the closest airship to a tile for a given faction.</summary>
-    public Airship FindNearest(int tile, Faction faction)
+    /// <summary>Returns the closest idle airship to a tile for a given faction.</summary>
+    public Airship FindNearest(PlanetTile tile, Faction faction)
     {
+        if (!tile.Valid || !Find.WorldGrid.InBounds(tile))
+            return null;
+
         Airship nearest = null;
         float bestDist = float.MaxValue;
 
         foreach (Airship airship in activeAirships)
         {
-            if (airship.Faction != faction)
+            if (airship.Faction != faction || !airship.IsIdle || !airship.Tile.Valid
+                || airship.Tile.Layer != tile.Layer || !Find.WorldGrid.InBounds(airship.Tile))
                 continue;
 
             float dist = Find.WorldGrid.ApproxDistanceInTiles(airship.Tile, tile);
@@ -65,7 +69,7 @@ public class WorldComponent_AirshipManager : WorldComponent
         return nearest;
     }
 
-    /// <summary>Returns an idle or at-stop airship for a given faction.</summary>
+    /// <summary>Returns an idle airship for a given faction.</summary>
     public Airship FindAvailable(Faction faction)
     {
         foreach (Airship airship in activeAirships)
@@ -82,12 +86,15 @@ public class WorldComponent_AirshipManager : WorldComponent
     /// </summary>
     public bool RequestAirship(WorldObject destination, Faction faction, AirshipRoute route)
     {
-        Airship airship = FindAvailable(faction) ?? FindNearest(destination.Tile, faction);
+        if (route == null || route.HasNextLeg() || destination == null || faction == null
+            || !AirshipRoute.ValidDestination(destination, destination.Tile))
+            return false;
+
+        Airship airship = FindNearest(destination.Tile, faction);
         if (airship == null)
             return false;
 
         route.AddLeg(airship, destination);
-        airship.AssignRoute(route);
-        return true;
+        return airship.TryAssignRoute(route);
     }
 }
