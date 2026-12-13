@@ -26,13 +26,17 @@ public class Airship : WorldObject
     /// <summary>
     /// Assign a new route to the airship and start travelling.
     /// </summary>
-    public void AssignRoute(AirshipRoute newRoute)
+    public void AssignRoute(AirshipRoute newRoute) => TryAssignRoute(newRoute);
+
+    public bool TryAssignRoute(AirshipRoute newRoute)
     {
+        if (!IsIdle || newRoute == null || !newRoute.CanStart(Tile))
+            return false;
+
         route = newRoute;
         route.StartRoute();
-
-        if (route.HasNextLeg())
-            TransitionToState(new TravellingState(this));
+        TransitionToState(new TravellingState(this));
+        return true;
     }
 
     public override void SpawnSetup()
@@ -105,30 +109,28 @@ public class Airship : WorldObject
         }
     }
 
-    public void AppendDestination(WorldObject destination)
+    public void AppendDestination(WorldObject destination) => TryAppendDestination(destination);
+
+    public bool TryAppendDestination(WorldObject destination)
     {
+        if (!AirshipRoute.ValidDestination(destination, Tile))
+            return false;
+
         if (route == null)
         {
-            var newRoute = new DirectRoute();
-            newRoute.AddLeg(this, destination);
-            route = newRoute;
-        }
-        else
-        {
-            route.AppendLeg(destination);
+            var direct = new DirectRoute();
+            direct.AddLeg(this, destination);
+            return TryAssignRoute(direct);
         }
 
-        if (currentState is IdleState or null)
-        {
+        if (!route.TryAppendLeg(destination))
+            return false;
+
+        if (route.CurrentLeg == null)
             route.StartRoute();
+        if (IsIdle)
             TransitionToState(new TravellingState(this));
-        }
-        else if (currentState is AtStopState && route.CurrentLeg == null)
-        {
-            // Appended a leg while docked at the last stop — populate currentLeg so
-            // the dwell timer (or Depart Now) can find it.
-            route.StartRoute();
-        }
+        return true;
     }
 
     public override IEnumerable<Gizmo> GetGizmos()
@@ -186,8 +188,7 @@ public class Airship : WorldObject
                     {
                         if (target.WorldObject is Settlement settlement)
                         {
-                            AppendDestination(settlement);
-                            return true;
+                            return TryAppendDestination(settlement);
                         }
                         Messages.Message("Must select a settlement.", MessageTypeDefOf.RejectInput, historical: false);
                         return false;

@@ -32,17 +32,35 @@ public abstract class AirshipRoute : IExposable
     public void AddLeg(WorldObject from, WorldObject to) => legs.Enqueue(new RouteLeg(from, to));
 
     /// <summary>Append a new leg to the end of the queue.</summary>
-    public void AppendLeg(WorldObject to)
+    internal static bool ValidDestination(WorldObject stop, PlanetTile origin)
+        => stop is { Destroyed: false, Spawned: true } and not Airship
+           && origin.Valid && stop.Tile.Valid && stop.Tile.Layer == origin.Layer
+           && Find.WorldGrid.InBounds(origin) && Find.WorldGrid.InBounds(stop.Tile);
+
+    internal bool CanStart(PlanetTile origin)
     {
-        WorldObject from = legs.Any() ? legs.Last().toObject
-                         : currentLeg?.toObject
-                         ?? lastStop;
-        if (from == null)
+        if (currentLeg != null || legs.Count == 0)
+            return false;
+
+        foreach (RouteLeg leg in legs)
         {
-            FCPLog.Warning("AppendLeg: no known 'from' position, cannot append leg");
-            return;
+            if (leg?.fromObject == null || leg.FromTile != origin || !ValidDestination(leg.toObject, origin))
+                return false;
+            origin = leg.ToTile;
         }
-        legs.Enqueue(new RouteLeg(from, to));
+        return true;
+    }
+
+    public void AppendLeg(WorldObject to) => TryAppendLeg(to);
+
+    internal bool TryAppendLeg(WorldObject to)
+    {
+        WorldObject from = legs.Count > 0 ? legs.Last().toObject : currentLeg?.toObject ?? lastStop;
+        if (from == null || !ValidDestination(to, from.Tile))
+            return false;
+
+        AddLeg(from, to);
+        return true;
     }
 
     public void StartRoute()
