@@ -43,7 +43,7 @@ public class TravellingState : AirshipState
         
         travelProgress = 1f;
         FCPLog.Verbose($"Airship arrived at {airship.Route.CurrentLeg?.toObject?.Label ?? "Unknown"}");
-        airship.TransitionToState(new AtStopState(airship));
+        airship.Arrive();
     }
 
     private float GetTravelStepPerTick()

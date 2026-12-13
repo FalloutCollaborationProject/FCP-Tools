@@ -40,27 +40,7 @@ public class AtStopState : AirshipState
         if (GenTicks.TicksGame < arrivedTick + dwellTicks)
             return;
 
-        if (airship.Route.HasNextLeg())
-        {
-            FCPLog.Verbose("Airship departing settlement");
-            airship.TransitionToState(new TravellingState(airship));
-        }
-        else if (airship.Route.ShouldLoop)
-        {
-            FCPLog.Verbose("Airship route looping");
-            airship.Route.OnRouteComplete(airship);
-
-            // After OnRouteComplete, the route may have rebuilt legs
-            if (airship.Route.HasNextLeg())
-                airship.TransitionToState(new TravellingState(airship));
-            else
-                airship.TransitionToState(new IdleState(airship));
-        }
-        else
-        {
-            FCPLog.Verbose("Airship route complete, going idle");
-            airship.TransitionToState(new IdleState(airship));
-        }
+        airship.Depart();
     }
 
     public override void ExposeData()

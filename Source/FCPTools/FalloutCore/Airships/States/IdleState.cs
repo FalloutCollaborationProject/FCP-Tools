@@ -18,7 +18,6 @@ public class IdleState : AirshipState
         if (dockedAt != null)
             airship.Tile = dockedAt.Tile;
 
-        airship.Route?.OnRouteComplete(airship);
 
         FCPLog.Verbose($"Airship idle at {dockedAt?.Label ?? "Unknown"}");
     }

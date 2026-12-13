@@ -16,7 +16,30 @@ public class Airship : WorldObject
     public Vector3 TargetPos => currentState?.GetDrawPosition() ?? TileCenter;
     public override Vector3 DrawPos => tweener?.TweenedPos ?? TargetPos;
 
-    public void TransitionToState(AirshipState newState)
+    internal void Arrive()
+    {
+        if (currentState is TravellingState)
+            TransitionToState(new AtStopState(this));
+    }
+
+    internal void Depart()
+    {
+        if (currentState is not AtStopState)
+            return;
+
+        if (!route.HasNextLeg())
+            route.OnRouteComplete(this);
+
+        TransitionToState(route.HasNextLeg() ? new TravellingState(this) : new IdleState(this));
+    }
+
+    internal void CancelRoute()
+    {
+        route = null;
+        TransitionToState(new IdleState(this));
+    }
+
+    private void TransitionToState(AirshipState newState)
     {
         currentState?.OnExit();
         currentState = newState;
@@ -149,7 +172,7 @@ public class Airship : WorldObject
                 defaultDesc = "Force-complete the current travel leg immediately.",
                 action = () =>
                 {
-                    TransitionToState(new AtStopState(this));
+                    Arrive();
                     tweener?.ResetToTarget();
                 }
             };
@@ -165,10 +188,7 @@ public class Airship : WorldObject
                 defaultDesc = "Skip dwell time and immediately depart the current stop.",
                 action = () =>
                 {
-                    if (route != null && route.HasNextLeg())
-                        TransitionToState(new TravellingState(this));
-                    else
-                        TransitionToState(new IdleState(this));
+                    Depart();
                     tweener?.ResetToTarget();
                 }
             };
