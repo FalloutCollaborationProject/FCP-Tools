@@ -18,8 +18,26 @@ public class Airship : WorldObject
 
     internal void Arrive()
     {
-        if (currentState is TravellingState)
+        if (currentState is TravellingState && ValidateJourney())
             TransitionToState(new AtStopState(this));
+    }
+
+    private bool ValidateJourney()
+    {
+        if (currentState is not TravellingState travel)
+            return true;
+
+        if (AirshipRoute.ValidDestination(route?.CurrentLeg?.toObject, Tile))
+            return true;
+
+        if (route is { ShouldLoop: true } && !route.EnsureDestination(Tile))
+            route.OnRouteComplete(this);
+
+        if (route?.EnsureDestination(Tile) == true)
+            travel.Redirect(travel.GetDrawPosition());
+        else
+            CancelRoute();
+        return false;
     }
 
     internal void Depart()
@@ -27,10 +45,10 @@ public class Airship : WorldObject
         if (currentState is not AtStopState)
             return;
 
-        if (!route.HasNextLeg())
+        if (!route.EnsureDestination(Tile))
             route.OnRouteComplete(this);
 
-        TransitionToState(route.HasNextLeg() ? new TravellingState(this) : new IdleState(this));
+        TransitionToState(route.EnsureDestination(Tile) ? new TravellingState(this) : new IdleState(this));
     }
 
     internal void CancelRoute()
@@ -83,7 +101,11 @@ public class Airship : WorldObject
     protected override void TickInterval(int delta)
     {
         base.TickInterval(delta);
-        currentState?.Tick(delta);
+        // The first tick after loading runs with world object references resolved.
+        if (currentState is AtStopState && route == null)
+            CancelRoute();
+        else if (ValidateJourney())
+            currentState?.Tick(delta);
         tweener?.TweenerTickInterval(delta);
     }
 
@@ -96,7 +118,7 @@ public class Airship : WorldObject
         Vector3 prev = DrawPos;
 
         // Line to current leg destination
-        if (route.CurrentLeg?.toObject != null)
+        if (AirshipRoute.ValidDestination(route.CurrentLeg?.toObject, Tile))
         {
             Vector3 next = Find.WorldGrid.GetTileCenter(route.CurrentLeg.ToTile);
             DrawWorldArc(prev, next);
@@ -106,6 +128,8 @@ public class Airship : WorldObject
         // Lines between remaining stops
         foreach (RouteLeg leg in route.RemainingLegs)
         {
+            if (!AirshipRoute.ValidDestination(leg?.toObject, Tile))
+                continue;
             Vector3 next = Find.WorldGrid.GetTileCenter(leg.ToTile);
             DrawWorldArc(prev, next);
             prev = next;
@@ -139,7 +163,7 @@ public class Airship : WorldObject
         if (!AirshipRoute.ValidDestination(destination, Tile))
             return false;
 
-        if (route == null)
+        if (route == null || IsIdle && !AirshipRoute.ValidDestination(route.LastStop, Tile))
         {
             var direct = new DirectRoute();
             direct.AddLeg(this, destination);

@@ -36,6 +36,12 @@ public class AtStopState : AirshipState
 
     public override void Tick(int delta)
     {
+        if (!AirshipRoute.ValidDestination(currentStop, airship.Tile))
+        {
+            airship.Depart();
+            return;
+        }
+
         int dwellTicks = airship.Route.GetDwellTicks(currentStop);
         if (GenTicks.TicksGame < arrivedTick + dwellTicks)
             return;

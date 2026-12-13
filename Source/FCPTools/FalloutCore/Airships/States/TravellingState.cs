@@ -16,9 +16,15 @@ public class TravellingState : AirshipState
 
     public override void OnEnter()
     {
+        // WorldObject.Tile retains the departure tile until arrival, including across saves.
+        Redirect(airship.TileCenter);
+    }
+
+    internal void Redirect(Vector3 origin)
+    {
         AirshipRoute route = airship.Route;
         
-        startPos = Find.WorldGrid.GetTileCenter(route.CurrentLeg.FromTile);
+        startPos = origin;
         endPos = Find.WorldGrid.GetTileCenter(route.CurrentLeg.ToTile);
         travelProgress = 0f;
         

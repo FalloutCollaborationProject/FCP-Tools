@@ -55,11 +55,21 @@ public abstract class AirshipRoute : IExposable
 
     internal bool TryAppendLeg(WorldObject to)
     {
-        WorldObject from = legs.Count > 0 ? legs.Last().toObject : currentLeg?.toObject ?? lastStop;
+        WorldObject from = legs.Count > 0 ? legs.Last()?.toObject : currentLeg?.toObject ?? lastStop;
         if (from == null || !ValidDestination(to, from.Tile))
             return false;
 
         AddLeg(from, to);
+        return true;
+    }
+
+    internal bool EnsureDestination(PlanetTile origin)
+    {
+        while (!ValidDestination(currentLeg?.toObject, origin))
+        {
+            if (!legs.TryDequeue(out currentLeg))
+                return false;
+        }
         return true;
     }
 
@@ -102,19 +112,22 @@ public class RouteLeg : IExposable
     public WorldObject fromObject;
     public WorldObject toObject;
 
-    public PlanetTile FromTile => fromObject.Tile;
+    private PlanetTile departureTile = PlanetTile.Invalid;
+    public PlanetTile FromTile => departureTile.Valid ? departureTile : fromObject?.Tile ?? PlanetTile.Invalid;
     public PlanetTile ToTile => toObject.Tile;
 
     public RouteLeg() { } // For loading
 
     public RouteLeg(WorldObject from, WorldObject to)
     {
+        departureTile = from.Tile;
         fromObject = from;
         toObject = to;
     }
 
     public void ExposeData()
     {
+        Scribe_Values.Look(ref departureTile, "departureTile", PlanetTile.Invalid);
         Scribe_References.Look(ref fromObject, "from");
         Scribe_References.Look(ref toObject, "to");
     }

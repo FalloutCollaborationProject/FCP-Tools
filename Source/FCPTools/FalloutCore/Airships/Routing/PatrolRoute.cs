@@ -22,11 +22,14 @@ public class PatrolRoute : AirshipRoute
 
     public override void OnRouteComplete(Airship airship)
     {
+        patrolStops.RemoveAll(stop => !ValidDestination(stop, airship.Tile));
         if (patrolStops.Count < 2)
             return;
 
         // Reverse the stops and rebuild legs
         patrolStops.Reverse();
+        if (patrolStops[0].Tile != airship.Tile || airship.Route.LastStop != patrolStops[0])
+            AddLeg(airship, patrolStops[0]);
         for (int i = 0; i < patrolStops.Count - 1; i++)
             AddLeg(patrolStops[i], patrolStops[i + 1]);
 
