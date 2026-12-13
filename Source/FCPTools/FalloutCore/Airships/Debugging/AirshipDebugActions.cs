@@ -8,31 +8,47 @@ public static class AirshipDebugActions
 {
     private const string CategoryName = "FCP: Airships";
 
-    private static (Airship airship, List<WorldObject> settlements) SpawnBoSAirship()
+    private static bool TrySpawnBoSAirship(int requiredStops, out Airship airship, out List<WorldObject> settlements)
     {
-        var airship = (Airship)WorldObjectMaker.MakeWorldObject(FCPAirshipDefOf.FCP_BOS_Airship);
+        airship = null;
+        settlements = [];
+        var group = DefDatabase<FactionGroupDef>.GetNamedSilentFail("FCP_Factions_BoS");
+        Faction faction = group?.leadingFaction == null
+            ? null
+            : Find.FactionManager.FirstFactionOfDef(group.leadingFaction);
+        if (faction == null || group.factions == null)
+        {
+            Messages.Message("No Brotherhood of Steel faction is available.", MessageTypeDefOf.RejectInput, false);
+            return false;
+        }
 
-        // Todo DefOf
-        FactionGroupDef bosFactions = DefDatabase<FactionGroupDef>.GetNamed("FCP_Factions_BoS");
-        Faction bosFaction = Find.FactionManager.FirstFactionOfDef(bosFactions.leadingFaction);
-        airship.SetFaction(bosFaction);
-
-        List<WorldObject> settlements = Find.WorldObjects.Settlements
-            .Where(s => bosFactions.factions.Contains(s.Faction.def))
+        settlements = Find.WorldObjects.Settlements
+            .Where(s => s.Faction != null && group.factions.Contains(s.Faction.def)
+                        && AirshipRoute.ValidDestination(s, s.Tile) && s.Tile.Layer == Find.WorldGrid.Surface)
             .TakeRandomDistinct(4)
             .Cast<WorldObject>()
             .ToList();
 
+        if (settlements.Count < requiredStops)
+        {
+            Messages.Message($"Brotherhood surface settlements required: {requiredStops}. Found: {settlements.Count}.",
+                MessageTypeDefOf.RejectInput, false);
+            return false;
+        }
+
+        airship = (Airship)WorldObjectMaker.MakeWorldObject(FCPAirshipDefOf.FCP_BOS_Airship);
+        airship.SetFaction(faction);
         airship.Tile = settlements.First().Tile;
         Find.WorldObjects.Add(airship);
 
-        return (airship, settlements);
+        return true;
     }
 
     [DebugAction(CategoryName, "Spawn Airship (Idle)", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void SpawnAirshipIdle()
     {
-        (Airship airship, List<WorldObject> settlements) = SpawnBoSAirship();
+        if (!TrySpawnBoSAirship(1, out var airship, out var settlements))
+            return;
 
         FCPLog.Message($"Airship spawned idle at {settlements.First().Label}");
         Messages.Message($"Airship spawned idle at {settlements.First().Label}", airship, MessageTypeDefOf.NeutralEvent);
@@ -47,7 +63,8 @@ public static class AirshipDebugActions
             {
                 action = () =>
                 {
-                    (Airship airship, List<WorldObject> settlements) = SpawnBoSAirship();
+                    if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
+                        return;
                     
                     var route = new PatrolRoute(settlements);
                     BuildLegs(route, settlements);
@@ -59,7 +76,8 @@ public static class AirshipDebugActions
             {
                 action = () =>
                 {
-                    (Airship airship, List<WorldObject> settlements) = SpawnBoSAirship();
+                    if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
+                        return;
                     
                     WorldObject tradeTarget = settlements.Last();
                     var route = new TradeRoute(tradeTarget);
@@ -72,7 +90,8 @@ public static class AirshipDebugActions
             {
                 action = () =>
                 {
-                    (Airship airship, List<WorldObject> settlements) = SpawnBoSAirship();
+                    if (!TrySpawnBoSAirship(2, out var airship, out var settlements))
+                        return;
                     
                     var route = new DirectRoute();
                     BuildLegs(route, settlements);
