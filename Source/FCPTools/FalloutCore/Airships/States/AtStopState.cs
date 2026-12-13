@@ -1,3 +1,4 @@
+using System.Text;
 using RimWorld.Planet;
 using UnityEngine;
 
@@ -26,6 +27,31 @@ public class AtStopState : AirshipState
     public override void OnExit()
     {
         currentStop = null;
+    }
+
+    private int ElapsedTicks => Math.Max(0, GenTicks.TicksGame - arrivedTick);
+
+    public override void AppendInspectString(StringBuilder builder)
+    {
+        builder.AppendLine("FCP_Airship_Docked".Translate());
+        base.AppendInspectString(builder);
+        if (airship?.Route is not { } route || !AirshipRoute.ValidDestination(currentStop, airship.Tile))
+            return;
+
+        builder.AppendLine("FCP_Airship_DockedAt".Translate(currentStop.LabelCap));
+        var next = route.PreviewNextStop(airship.Tile);
+        if (next != null)
+            builder.AppendLine("FCP_Airship_Next".Translate(next.LabelCap));
+
+        int remaining = Math.Max(0, route.GetDwellTicks(currentStop) - ElapsedTicks);
+        string key = next == null ? "FCP_Airship_Remaining" : "FCP_Airship_Departure";
+        builder.AppendLine(key.Translate(remaining.ToStringTicksToPeriod()));
+    }
+
+    public override void AppendDebugInspectString(StringBuilder builder)
+    {
+        if (airship?.Route is { } route && AirshipRoute.ValidDestination(currentStop, airship.Tile))
+            builder.AppendLine($"[DEV] Arrival tick: {arrivedTick} | Dwell: {ElapsedTicks}/{route.GetDwellTicks(currentStop)} ticks");
     }
 
     public override Vector3 DrawPosition

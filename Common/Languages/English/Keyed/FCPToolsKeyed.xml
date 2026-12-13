@@ -593,4 +593,19 @@
 	<FCP_ScenPart_TerminalStartDialog>Opening transmission</FCP_ScenPart_TerminalStartDialog>
 	<FCP_TerminalLetter_Continue>Continue</FCP_TerminalLetter_Continue>
 
+	<!-- Airships -->
+	<FCP_Airship_Idle>Status: Idle</FCP_Airship_Idle>
+	<FCP_Airship_Travelling>Status: Travelling</FCP_Airship_Travelling>
+	<FCP_Airship_Docked>Status: Docked</FCP_Airship_Docked>
+	<FCP_Airship_Direct>Direct</FCP_Airship_Direct>
+	<FCP_Airship_Trade>Trade</FCP_Airship_Trade>
+	<FCP_Airship_Patrol>Patrol</FCP_Airship_Patrol>
+	<FCP_Airship_Route>Route: {0}</FCP_Airship_Route>
+	<FCP_Airship_DockedAt>Docked at: {0}</FCP_Airship_DockedAt>
+	<FCP_Airship_Destination>Destination: {0}</FCP_Airship_Destination>
+	<FCP_Airship_Next>Next destination: {0}</FCP_Airship_Next>
+	<FCP_Airship_Progress>Progress: {0}</FCP_Airship_Progress>
+	<FCP_Airship_Arrival>Arrives in: {0}</FCP_Airship_Arrival>
+	<FCP_Airship_Departure>Departs in: {0}</FCP_Airship_Departure>
+	<FCP_Airship_Remaining>Stop ends in: {0}</FCP_Airship_Remaining>
 </LanguageData>

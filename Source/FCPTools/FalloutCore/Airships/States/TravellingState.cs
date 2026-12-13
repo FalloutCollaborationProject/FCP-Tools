@@ -1,3 +1,4 @@
+using System.Text;
 using UnityEngine;
 
 namespace FCP.Core;
@@ -10,7 +11,7 @@ public class TravellingState : AirshipState
     private float progressPerTick;
     private const float TravelSpeed = 0.00025f;
 
-    public float TravelProgress => travelProgress;
+    public float TravelProgress => Mathf.Clamp01(travelProgress);
 
     public TravellingState() { } // For loading
     public TravellingState(Airship airship) : base(airship) { }
@@ -37,6 +38,33 @@ public class TravellingState : AirshipState
     public override void OnExit()
     {
         travelProgress = 1f;
+    }
+
+    private int RemainingTicks => Mathf.CeilToInt((1f - TravelProgress) / progressPerTick);
+
+    public override void AppendInspectString(StringBuilder builder)
+    {
+        builder.AppendLine("FCP_Airship_Travelling".Translate());
+        base.AppendInspectString(builder);
+        var destination = airship?.Route?.CurrentLeg?.Destination;
+        if (destination == null || !AirshipRoute.ValidDestination(destination, airship.Tile))
+            return;
+
+        builder.AppendLine("FCP_Airship_Destination".Translate(destination.LabelCap));
+        builder.AppendLine("FCP_Airship_Progress".Translate(TravelProgress.ToStringPercent("F0")));
+        if (progressPerTick > 0f)
+            builder.AppendLine("FCP_Airship_Arrival".Translate(RemainingTicks.ToStringTicksToPeriod()));
+    }
+
+    public override void AppendDebugInspectString(StringBuilder builder)
+    {
+        var leg = airship?.Route?.CurrentLeg;
+        if (leg == null || !AirshipRoute.ValidDestination(leg.Destination, airship.Tile))
+            return;
+
+        builder.AppendLine($"[DEV] Tile: {airship.Tile} → {leg.ToTile}");
+        if (progressPerTick > 0f)
+            builder.AppendLine($"[DEV] Progress: {TravelProgress * 100f:F3}% ({RemainingTicks} ticks remaining)");
     }
 
     public override Vector3 DrawPosition

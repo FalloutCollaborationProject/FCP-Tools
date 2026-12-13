@@ -1,3 +1,4 @@
+using System.Text;
 using RimWorld.Planet;
 using UnityEngine;
 
@@ -20,6 +21,16 @@ public class IdleState : AirshipState
 
         FCPLog.Verbose($"Airship idle at {dockedAt?.Label ?? "Unknown"}");
     }
+
+    public override void AppendInspectString(StringBuilder builder)
+    {
+        builder.AppendLine("FCP_Airship_Idle".Translate());
+        if (airship != null && AirshipRoute.ValidDestination(dockedAt, airship.Tile))
+            builder.AppendLine("FCP_Airship_DockedAt".Translate(dockedAt.LabelCap));
+    }
+
+    public override void AppendDebugInspectString(StringBuilder builder)
+        => builder.AppendLine($"[DEV] Tile: {airship?.Tile} | Dock ID: {dockedAt?.ID.ToString() ?? "None"}");
 
     public override Vector3 DrawPosition
         => dockedAt is { Destroyed: false } and not Airship ? dockedAt.DrawPos : airship.TileCenter;

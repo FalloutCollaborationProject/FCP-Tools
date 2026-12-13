@@ -16,6 +16,21 @@ public abstract class AirshipRoute : IExposable
     [CanBeNull]
     public WorldObject LastStop => lastStop;
 
+    public abstract string DisplayLabel { get; }
+
+    [CanBeNull]
+    public virtual WorldObject PreviewNextStop(PlanetTile origin)
+    {
+        if (ValidDestination(currentLeg?.Destination, origin))
+            return currentLeg.Destination;
+
+        foreach (RouteLeg leg in legs)
+            if (ValidDestination(leg?.Destination, origin))
+                return leg.Destination;
+
+        return null;
+    }
+
     public bool HasActiveLeg => currentLeg != null;
     public bool HasRemainingLegs => legs.Count > 0;
     public IReadOnlyCollection<RouteLeg> RemainingLegs => legs;

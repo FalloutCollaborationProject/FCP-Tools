@@ -7,5 +7,7 @@ namespace FCP.Core;
 /// </summary>
 public class DirectRoute : AirshipRoute
 {
+    public override string DisplayLabel => "FCP_Airship_Direct".Translate();
+
     public override int GetDwellTicks(WorldObject stop) => GenDate.TicksPerHour * 5;
 }

@@ -1,3 +1,4 @@
+using System.Text;
 using UnityEngine;
 
 namespace FCP.Core;
@@ -18,6 +19,14 @@ public abstract class AirshipState : IExposable
     {
         this.airship = airship;
     }
+
+    public virtual void AppendInspectString(StringBuilder builder)
+    {
+        if (airship?.Route is { } route)
+            builder.AppendLine("FCP_Airship_Route".Translate(route.DisplayLabel));
+    }
+
+    public virtual void AppendDebugInspectString(StringBuilder builder) { }
 
     public abstract Vector3 DrawPosition { get; }
     public virtual void Tick(int delta) { }

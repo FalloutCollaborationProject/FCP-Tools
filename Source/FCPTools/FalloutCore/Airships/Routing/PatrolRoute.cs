@@ -16,7 +16,28 @@ public class PatrolRoute : AirshipRoute
         patrolStops = [.. stops];
     }
 
+    public override string DisplayLabel => "FCP_Airship_Patrol".Translate();
+
     public override int GetDwellTicks(WorldObject stop) => GenDate.TicksPerHour * 3;
+
+    public override WorldObject PreviewNextStop(PlanetTile origin)
+    {
+        if (base.PreviewNextStop(origin) is { } next)
+            return next;
+
+        // Mirror the turnaround without reversing the saved patrol or creating legs.
+        WorldObject end = null;
+        for (int i = patrolStops.Count - 1; i >= 0; i--)
+        {
+            WorldObject stop = patrolStops[i];
+            if (!ValidDestination(stop, origin))
+                continue;
+            if (end != null)
+                return end == LastStop && end.Tile == origin ? stop : end;
+            end = stop;
+        }
+        return null;
+    }
 
     public override void OnRouteComplete(Airship airship)
     {

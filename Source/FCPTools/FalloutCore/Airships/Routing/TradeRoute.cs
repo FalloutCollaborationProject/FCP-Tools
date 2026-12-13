@@ -16,6 +16,8 @@ public class TradeRoute : AirshipRoute
         this.tradeTarget = tradeTarget;
     }
 
+    public override string DisplayLabel => "FCP_Airship_Trade".Translate();
+
     public override int GetDwellTicks(WorldObject stop)
         => stop == tradeTarget ? GenDate.TicksPerHour * 8 : GenDate.TicksPerHour * 2;
 

@@ -1,3 +1,4 @@
+using System.Text;
 using RimWorld.Planet;
 using UnityEngine;
 
@@ -16,6 +17,30 @@ public partial class Airship : WorldObject
     internal Vector3 TileCenter => Tile.Valid && Find.WorldGrid.InBounds(Tile) ? Find.WorldGrid.GetTileCenter(Tile) : Vector3.zero;
     public Vector3 TargetDrawPos => currentState?.DrawPosition ?? TileCenter;
     public override Vector3 DrawPos => tweener?.TweenedPos ?? TargetDrawPos;
+
+    public override string GetInspectString()
+    {
+        var builder = new StringBuilder();
+        string inherited = base.GetInspectString();
+        if (!string.IsNullOrWhiteSpace(inherited))
+            builder.AppendLine(inherited.TrimEnd());
+
+        if (currentState == null)
+            builder.AppendLine("FCP_Airship_Idle".Translate());
+        else
+            currentState.AppendInspectString(builder);
+
+        if (Verse.DebugSettings.godMode)
+        {
+            builder.AppendLine($"[DEV] State: {currentState?.GetType().Name ?? "None"}");
+            string loop = route?.ShouldLoop == true ? " (looping)" : "";
+            builder.AppendLine($"[DEV] Route: {route?.GetType().Name ?? "None"}{loop}");
+            builder.AppendLine($"[DEV] Queued legs: {route?.RemainingLegs.Count ?? 0}");
+            currentState?.AppendDebugInspectString(builder);
+        }
+
+        return builder.ToString().TrimEnd();
+    }
 
     internal void Arrive()
     {
