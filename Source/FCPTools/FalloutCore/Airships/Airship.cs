@@ -137,9 +137,62 @@ public partial class Airship : WorldObject
         tweener?.Tick(delta);
     }
 
+    [CanBeNull]
+    private WorldObject SelectionTarget
+    {
+        get
+        {
+            if (currentState is not TravellingState)
+                return Dock is { Spawned: true, SelectableNow: true } dock ? dock : null;
+
+            var destination = route?.CurrentLeg?.Destination;
+            return AirshipRoute.ValidDestination(destination, Tile) && destination.SelectableNow ? destination : null;
+        }
+    }
+
+    public override IEnumerable<Gizmo> GetGizmos()
+    {
+        foreach (Gizmo gizmo in base.GetGizmos())
+            yield return gizmo;
+
+        if (SelectionTarget is { } target)
+        {
+            yield return new Command_Action
+            {
+                defaultLabel = "FCP_Airship_SelectTarget".Translate(target.LabelCap),
+                defaultDesc = currentState is TravellingState
+                    ? "FCP_Airship_SelectDestinationDesc".Translate(target.LabelCap)
+                    : "FCP_Airship_SelectDockDesc".Translate(target.LabelCap),
+                icon = target.ExpandingIcon,
+                defaultIconColor = target.ExpandingIconColor,
+                groupKey = target.ID,
+                action = () =>
+                {
+                    if (SelectionTarget != target)
+                        return;
+
+                    Find.WorldSelector.ClearSelection();
+                    Find.WorldSelector.Select(target);
+                }
+            };
+        }
+
+        if (Verse.DebugSettings.godMode)
+            foreach (Gizmo gizmo in GetDebugGizmos())
+                yield return gizmo;
+    }
+
     public override void DrawExtraSelectionOverlays()
     {
         base.DrawExtraSelectionOverlays();
+
+        if (Dock is { Spawned: true } dock)
+        {
+            Vector3 from = DrawPos;
+            Vector3 to = dock.DrawPos;
+            // Lift the line above the globe just like the route overlay.
+            GenDraw.DrawWorldLineBetween(from + from.normalized * 0.08f, to + to.normalized * 0.08f, 0.5f);
+        }
 
         if (route != null)
             AirshipRouteDrawer.Draw(route, DrawPos, Tile);

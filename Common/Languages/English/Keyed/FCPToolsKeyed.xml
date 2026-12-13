@@ -594,6 +594,9 @@
 	<FCP_TerminalLetter_Continue>Continue</FCP_TerminalLetter_Continue>
 
 	<!-- Airships -->
+	<FCP_Airship_SelectTarget>Select {0}</FCP_Airship_SelectTarget>
+	<FCP_Airship_SelectDockDesc>Select {0}, where this airship is docked.</FCP_Airship_SelectDockDesc>
+	<FCP_Airship_SelectDestinationDesc>Select {0}, this airship's current destination.</FCP_Airship_SelectDestinationDesc>
 	<FCP_Airship_Idle>Status: Idle</FCP_Airship_Idle>
 	<FCP_Airship_Travelling>Status: Travelling</FCP_Airship_Travelling>
 	<FCP_Airship_Docked>Status: Docked</FCP_Airship_Docked>

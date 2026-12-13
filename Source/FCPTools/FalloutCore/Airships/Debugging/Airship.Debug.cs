@@ -4,14 +4,8 @@ namespace FCP.Core;
 
 public partial class Airship
 {
-    public override IEnumerable<Gizmo> GetGizmos()
+    private IEnumerable<Gizmo> GetDebugGizmos()
     {
-        foreach (Gizmo g in base.GetGizmos())
-            yield return g;
-
-        if (!Verse.DebugSettings.godMode)
-            yield break;
-
         // Arrive Now
         {
             var cmd = new Command_Action
