@@ -19,7 +19,8 @@ public class AirshipTweener
     public void TweenerTickInterval(int delta)
     {
         Vector3 target = airship.TargetPos;
-        TweenedPos += (target - TweenedPos) * SpringTightness;
+        float factor = delta == 1 ? SpringTightness : 1f - MathF.Pow(1f - SpringTightness, delta);
+        TweenedPos += (target - TweenedPos) * factor;
     }
 
     public void ResetToTarget()
