@@ -3,22 +3,18 @@ using RimWorld.Planet;
 namespace FCP.Core;
 
 [PublicAPI]
-public class WorldComponent_AirshipManager : WorldComponent
+public class AirshipManager : WorldComponent
 {
-    public static WorldComponent_AirshipManager Instance { get; private set; }
-
     private readonly List<Airship> activeAirships = [];
     public IReadOnlyList<Airship> Airships => activeAirships;
 
-    public WorldComponent_AirshipManager(World world) : base(world)
+    public AirshipManager(World world) : base(world)
     {
-        Instance = this;
     }
 
     public override void FinalizeInit(bool fromLoad)
     {
         base.FinalizeInit(fromLoad);
-        Instance = this;
         RebuildRegistry();
     }
 
@@ -32,18 +28,19 @@ public class WorldComponent_AirshipManager : WorldComponent
         }
     }
 
-    public void Register(Airship airship)
+    internal void Register(Airship airship)
     {
         if (!activeAirships.Contains(airship))
             activeAirships.Add(airship);
     }
 
-    public void Deregister(Airship airship)
+    internal void Deregister(Airship airship)
     {
         activeAirships.Remove(airship);
     }
 
     /// <summary>Returns the closest idle airship to a tile for a given faction.</summary>
+    [Pure, CanBeNull]
     public Airship FindNearest(PlanetTile tile, Faction faction)
     {
         if (!tile.Valid || !Find.WorldGrid.InBounds(tile))
@@ -70,6 +67,7 @@ public class WorldComponent_AirshipManager : WorldComponent
     }
 
     /// <summary>Returns an idle airship for a given faction.</summary>
+    [Pure, CanBeNull]
     public Airship FindAvailable(Faction faction)
     {
         foreach (Airship airship in activeAirships)

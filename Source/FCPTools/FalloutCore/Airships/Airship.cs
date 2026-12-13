@@ -10,6 +10,7 @@ public class Airship : WorldObject
     private AirshipRoute route;
     private AirshipTweener tweener;
 
+    [CanBeNull]
     public AirshipRoute Route => route;
     public bool IsIdle => currentState is IdleState or null;
     internal Vector3 TileCenter => Tile.Valid && Find.WorldGrid.InBounds(Tile) ? Find.WorldGrid.GetTileCenter(Tile) : Vector3.zero;
@@ -89,13 +90,13 @@ public class Airship : WorldObject
             TransitionToState(new IdleState(this));
 
         tweener.ResetToTarget();
-        WorldComponent_AirshipManager.Instance?.Register(this);
+        Find.Airships?.Register(this);
     }
 
     public override void PostRemove()
     {
         base.PostRemove();
-        WorldComponent_AirshipManager.Instance?.Deregister(this);
+        Find.Airships?.Deregister(this);
     }
 
     protected override void TickInterval(int delta)

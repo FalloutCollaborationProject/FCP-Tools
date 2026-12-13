@@ -4,6 +4,7 @@ using RimWorld.Planet;
 
 namespace FCP.Core;
 
+[UsedImplicitly(ImplicitUseTargetFlags.Members)]
 public static class AirshipDebugActions
 {
     private const string CategoryName = "FCP: Airships";

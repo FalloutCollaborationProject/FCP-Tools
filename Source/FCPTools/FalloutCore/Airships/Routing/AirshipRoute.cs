@@ -11,7 +11,9 @@ public abstract class AirshipRoute : IExposable
     private RouteLeg currentLeg;
     private WorldObject lastStop;
 
+    [CanBeNull]
     public RouteLeg CurrentLeg => currentLeg;
+    [CanBeNull]
     public WorldObject LastStop => lastStop;
 
     public bool HasNextLeg() => currentLeg != null || legs.Count > 0;
@@ -31,8 +33,8 @@ public abstract class AirshipRoute : IExposable
 
     public void AddLeg(WorldObject from, WorldObject to) => legs.Enqueue(new RouteLeg(from, to));
 
-    /// <summary>Append a new leg to the end of the queue.</summary>
-    internal static bool ValidDestination(WorldObject stop, PlanetTile origin)
+    [Pure, ContractAnnotation("stop:null => false")]
+    internal static bool ValidDestination([CanBeNull] WorldObject stop, PlanetTile origin)
         => stop is { Destroyed: false, Spawned: true } and not Airship
            && origin.Valid && stop.Tile.Valid && stop.Tile.Layer == origin.Layer
            && Find.WorldGrid.InBounds(origin) && Find.WorldGrid.InBounds(stop.Tile);
