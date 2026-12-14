@@ -19,28 +19,30 @@ public static class PawnRenderNodeWorker_AppendDrawRequests_Patch
 {
     public static bool Prefix(PawnRenderNode node, PawnDrawParms parms, List<PawnGraphicDrawRequest> requests)
     {
-        if ((node is PawnRenderNode_Head || node.parent is PawnRenderNode_Head) && parms.pawn.apparel.AnyApparel)
+        Pawn_ApparelTracker pawnApparel = parms.pawn.apparel;
+
+        if (pawnApparel == null || !pawnApparel.AnyApparel)
+            return true;
+
+        bool isHead = node is PawnRenderNode_Head 
+                      || node.parent is PawnRenderNode_Head;
+
+        bool isBody = node is PawnRenderNode_Body 
+                      || node.parent is PawnRenderNode_Body;
+
+        if (!isHead && !isBody)
+            return true;
+
+        foreach (Apparel worn in pawnApparel.WornApparel)
         {
-            foreach (var apparel in parms.pawn.apparel.WornApparel)
+            if ((isHead && worn.def.ShouldHideHead()) ||
+                (isBody && worn.def.ShouldHideBody()))
             {
-                if (apparel.def.ShouldHideHead())
-                {
-                    requests.Add(new PawnGraphicDrawRequest(node));
-                    return false;
-                }
+                requests.Add(new PawnGraphicDrawRequest(node));
+                return false;
             }
         }
-        if ((node is PawnRenderNode_Body || node.parent is PawnRenderNode_Body) && parms.pawn.apparel.AnyApparel)
-        {
-            foreach (var apparel in parms.pawn.apparel.WornApparel)
-            {
-                if (apparel.def.ShouldHideBody())
-                {
-                    requests.Add(new PawnGraphicDrawRequest(node));
-                    return false;
-                }
-            }
-        }
+
         return true;
     }
 }
@@ -52,14 +54,15 @@ public static class PawnRenderNodeWorker_Apparel_Head_CanDrawNow_Patch
     public static void Prefix(PawnDrawParms parms, out bool __state)
     {
         __state = Prefs.HatsOnlyOnMap;
-        if (parms.pawn.apparel.AnyApparel)
+        if (!parms.pawn.apparel.AnyApparel) 
+            return;
+        
+        Apparel headgear = parms.pawn.apparel.WornApparel
+            .FirstOrDefault(x => x.def.ShouldHideHead());
+        
+        if (headgear != null)
         {
-            Apparel headgear = parms.pawn.apparel.WornApparel
-                .FirstOrDefault(x => x.def.ShouldHideHead());
-            if (headgear != null)
-            {
-                Prefs.HatsOnlyOnMap = false;
-            }
+            Prefs.HatsOnlyOnMap = false;
         }
     }
 
