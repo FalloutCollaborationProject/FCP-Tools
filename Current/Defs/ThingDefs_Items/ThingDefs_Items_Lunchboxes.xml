@@ -1148,6 +1148,14 @@
                         <countRange>1</countRange>
                     </li>
                     <li MayRequire="Rick.FCP.EnergyWeapons">
+                        <thingDef>FCP_Gun_Wattz_Laser</thingDef>
+                        <countRange>1</countRange>
+                    </li>
+                    <li MayRequire="Rick.FCP.EnergyWeapons">
+                        <thingDef>FCP_Gun_Wattz_Laser_Auto</thingDef>
+                        <countRange>1</countRange>
+                    </li>
+                    <li MayRequire="Rick.FCP.EnergyWeapons">
                         <thingDef>FCP_Gun_Tri_Beam_Laser_Rifle</thingDef>
                         <countRange>1</countRange>
                     </li>
