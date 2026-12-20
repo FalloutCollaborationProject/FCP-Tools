@@ -1,6 +1,7 @@
 #version 450
 
 layout(location = 0) in vec2 vUv;
+layout(location = 1) flat in float vBeamWidth;
 layout(location = 0) out vec4 outColor;
 
 layout(set = 2, binding = 0) uniform MaterialUniforms
@@ -39,10 +40,20 @@ void main()
 
     float intensity = 1.0 + flicker * sin(time * 87.0 + phase);
 
-    float ends = smoothstep(0.0, min(0.055, 0.45 * lengthTiles), min(along, lengthTiles - along));
+    // The Assaultron quad is 6.4 tiles wide. Taper the corona farther back
+    // than the hot core so the center still reaches the point of impact.
+    float heavy = smoothstep(3.5, 6.0, vBeamWidth);
+    float edge = min(along, lengthTiles - along);
+    float ends = smoothstep(0.0, min(mix(0.055, 0.32, heavy), 0.45 * lengthTiles), edge);
+    float corona = smoothstep(0.0, min(1.65, 0.45 * lengthTiles), edge);
+    float taper = mix(1.0, corona, heavy);
     vec3 light = coreColor * core
-               + beamColor * (inner + glowStrength * halo) * (1.0 + 1.2 * pulse);
-    light += pulseColor * pulse * exp(-12.0 * d * d);
+               + beamColor * (inner * sqrt(taper) + glowStrength * halo * taper) * (1.0 + 1.2 * pulse);
+    light += pulseColor * pulse * exp(-12.0 * d * d) * taper;
+
+    // Rise over three game ticks and start dimming immediately on impact.
     float fade = 1.0 - smoothstep(1.0, 6.0, u._Beam.w);
+    float heavyFade = smoothstep(0.0, 0.05, time) * (1.0 - smoothstep(0.0, 6.0, u._Beam.w));
+    fade = mix(fade, heavyFade * heavyFade, heavy);
     outColor = vec4(light * intensity * ends * fade, 1.0);
 }

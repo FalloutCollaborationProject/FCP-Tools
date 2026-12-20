@@ -8,9 +8,11 @@ layout(set = 0, binding = 0) uniform VertexUniforms
 } uVertex;
 
 layout(location = 0) out vec2 vUv;
+layout(location = 1) flat out float vBeamWidth;
 
 void main()
 {
     gl_Position = uVertex.ViewProj * push.modelMatrix * vec4(inPosition, 1.0);
+    vBeamWidth = length(push.modelMatrix[0].xyz);
     vUv = inPosition.xz + 0.5;
 }
