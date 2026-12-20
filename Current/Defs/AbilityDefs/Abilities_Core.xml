@@ -55,7 +55,7 @@
         <defName>FCP_Ability_Burner</defName>
         <label>Fire Breath</label>
         <description>Firey breath</description>
-        <iconPath>UI/Abilities/Burner</iconPath>
+        <iconPath>UI/Abilities/FireSpew</iconPath>
         <aiCanUse>true</aiCanUse>
         <ai_IsIncendiary>true</ai_IsIncendiary>
         <warmupStartSound>FireSpew_Warmup</warmupStartSound>
