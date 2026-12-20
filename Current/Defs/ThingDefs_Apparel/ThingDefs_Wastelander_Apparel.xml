@@ -142,16 +142,18 @@
             <WorkToMake>9200</WorkToMake>
             <Mass>5.0</Mass>
             <MarketValue>350</MarketValue>
-            <ArmorRating_Sharp>0.40</ArmorRating_Sharp>
-            <ArmorRating_Blunt>0.20</ArmorRating_Blunt>
-            <ArmorRating_Heat>0.30</ArmorRating_Heat>
-            <Insulation_Cold>5</Insulation_Cold>
-            <Insulation_Heat>3</Insulation_Heat>
+            <ArmorRating_Sharp>0.95</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0.40</ArmorRating_Blunt>
+            <ArmorRating_Heat>0.35</ArmorRating_Heat>
+            <Insulation_Cold>8</Insulation_Cold>
+            <Insulation_Heat>6</Insulation_Heat>
             <EquipDelay>1.2</EquipDelay>
         </statBases>
         <apparel>
             <bodyPartGroups>
+                <li>Neck</li>
                 <li>Torso</li>
+                <li>Shoulders</li>
             </bodyPartGroups>
             <layers>
                 <li>Middle</li>
