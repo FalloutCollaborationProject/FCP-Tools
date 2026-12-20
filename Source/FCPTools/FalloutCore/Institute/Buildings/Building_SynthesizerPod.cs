@@ -57,7 +57,6 @@ public class Building_SynthesizerPod : Building, ISuspendableThingHolder
                 {
                     // Gestation already finished; only the programming update is interrupted.
                     innerContainer.TryDrop(pawn, Position, Map, ThingPlaceMode.Near, out _);
-                    pawn.apparel?.DestroyAll(DestroyMode.Vanish);
                     pawn.Drawer.renderer.SetAllGraphicsDirty();
                 }
                 else
@@ -326,7 +325,6 @@ public class Building_SynthesizerPod : Building, ISuspendableThingHolder
 
         innerContainer.Remove(pawn);
         GenSpawn.Spawn(pawn, InteractionCell, Map);
-        pawn.apparel.DestroyAll(DestroyMode.Vanish);
         pawn.mindState.nextApparelOptimizeTick = Find.TickManager.TicksGame + 60000;
         pawn.Drawer.renderer.SetAllGraphicsDirty();
 
