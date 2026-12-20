@@ -36,6 +36,21 @@ public class FCPDefOf
     public static ThingDef FCP_VATS_Zoomer;
     public static ShaderTypeDef FCP_VATSZoom;
     public static ShaderTypeDef FCP_GlowingOneAura;
+    public static ShaderTypeDef FCP_LaserBeam;
+
+    [DefAlias("FCP_LaserBeam")]
+    public static ShaderDef FCP_LaserBeamProgram;
+
+    public static ThingDef FCP_Beam_Laser;
+    public static ThingDef FCP_Beam_Laser_S;
+    public static ThingDef FCP_Beam_Laser_Advanced;
+    public static ThingDef FCP_Beam_Laser_Assaultron;
+    public static ThingDef FCP_Beam_MF_Breeder;
+    public static ThingDef FCP_Beam_Gatling_Laser;
+
+    [MayRequire("Rick.FCP.Robotics")]
+    public static ThingDef FCP_Beam_Laser_LibertyPrime;
+
     public static EffecterDef FCP_VATSLegendaryEffect_Explosive_Explosion;
 
     public static KeyBindingDef FCP_VatsKeyBinding;

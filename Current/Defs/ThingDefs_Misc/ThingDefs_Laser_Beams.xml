@@ -33,7 +33,6 @@
                 <damageThingsAcrossBeamLine>false</damageThingsAcrossBeamLine>
                 <lockOnTarget>false</lockOnTarget>
                 <textureScrollOffsetPerTick>(0, -0.5)</textureScrollOffsetPerTick>
-                <fleckChancePerTick>1.0</fleckChancePerTick>
                 <groundFleckDef>Fleck_BeamBurn</groundFleckDef>
                 <explosionSpeed>0</explosionSpeed>
                 <explosionRadius>0</explosionRadius>
@@ -71,7 +70,6 @@
                 <damageThingsAcrossBeamLine>false</damageThingsAcrossBeamLine>
                 <lockOnTarget>false</lockOnTarget>
                 <textureScrollOffsetPerTick>(0, -0.6)</textureScrollOffsetPerTick>
-                <fleckChancePerTick>1.0</fleckChancePerTick>
                 <groundFleckDef>Fleck_BeamBurn</groundFleckDef>
                 <explosionSpeed>0</explosionSpeed>
                 <explosionRadius>0</explosionRadius>
@@ -109,7 +107,6 @@
                 <damageThingsAcrossBeamLine>false</damageThingsAcrossBeamLine>
                 <lockOnTarget>false</lockOnTarget>
                 <textureScrollOffsetPerTick>(0, -0.7)</textureScrollOffsetPerTick>
-                <fleckChancePerTick>1.0</fleckChancePerTick>
                 <groundFleckDef>Fleck_BeamBurn</groundFleckDef>
                 <explosionSpeed>0</explosionSpeed>
                 <explosionRadius>0</explosionRadius>
@@ -147,7 +144,6 @@
                 <damageThingsAcrossBeamLine>false</damageThingsAcrossBeamLine>
                 <lockOnTarget>false</lockOnTarget>
                 <textureScrollOffsetPerTick>(0, -0.8)</textureScrollOffsetPerTick>
-                <fleckChancePerTick>1.0</fleckChancePerTick>
                 <groundFleckDef>Fleck_BeamBurn</groundFleckDef>
                 <explosionSpeed>0</explosionSpeed>
                 <explosionRadius>0</explosionRadius>
@@ -185,7 +181,6 @@
                 <damageThingsAcrossBeamLine>false</damageThingsAcrossBeamLine>
                 <lockOnTarget>false</lockOnTarget>
                 <textureScrollOffsetPerTick>(0, -0.4)</textureScrollOffsetPerTick>
-                <fleckChancePerTick>1.0</fleckChancePerTick>
                 <groundFleckDef>Fleck_BeamBurn</groundFleckDef>
                 <explosionSpeed>0</explosionSpeed>
                 <explosionRadius>0</explosionRadius>
@@ -223,7 +218,6 @@
                 <damageThingsAcrossBeamLine>false</damageThingsAcrossBeamLine>
                 <lockOnTarget>false</lockOnTarget>
                 <textureScrollOffsetPerTick>(0, -0.6)</textureScrollOffsetPerTick>
-                <fleckChancePerTick>1.0</fleckChancePerTick>
                 <groundFleckDef>Fleck_BeamBurn</groundFleckDef>
                 <explosionSpeed>0</explosionSpeed>
                 <explosionRadius>0</explosionRadius>
