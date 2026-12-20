@@ -151,12 +151,9 @@
         </statBases>
         <apparel>
             <bodyPartGroups>
-                <li>Neck</li>
                 <li>Torso</li>
-                <li>Shoulders</li>
             </bodyPartGroups>
             <layers>
-                <li>Shell</li>
                 <li>Middle</li>
             </layers>
             <defaultOutfitTags>
@@ -166,6 +163,96 @@
         <comps>
             <li Class="FCP.Core.CompProperties_LabelColored">
                 <rarity>Common</rarity>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- Combat Armor Sturdy -->
+
+    <ThingDef Name="FCP_Apparel_Combat_Armor_Sturdy_Base_Craftable" ParentName="FCP_Armor_Machineable_Base" Abstract="True">
+        <smeltable>false</smeltable>
+        <recipeMaker>
+            <workSkill>Crafting</workSkill>
+            <skillRequirements>
+                <Crafting>2</Crafting>
+            </skillRequirements>
+        </recipeMaker>
+        <costList>
+            <FCP_Apparel_Combat_Armor_Sturdy>1</FCP_Apparel_Combat_Armor_Sturdy>
+        </costList>
+        <statBases>
+            <MaxHitPoints>250</MaxHitPoints>
+            <WorkToMake>9200</WorkToMake>
+            <Mass>5.0</Mass>
+            <MarketValue>650</MarketValue>
+            <ArmorRating_Sharp>1.10</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0.48</ArmorRating_Blunt>
+            <ArmorRating_Heat>0.45</ArmorRating_Heat>
+            <Insulation_Cold>10</Insulation_Cold>
+            <Insulation_Heat>8</Insulation_Heat>
+            <EquipDelay>1.2</EquipDelay>
+        </statBases>
+        <apparel>
+            <bodyPartGroups>
+                <li>Neck</li>
+                <li>Torso</li>
+                <li>Shoulders</li>
+            </bodyPartGroups>
+            <layers>
+                <li>Middle</li>
+            </layers>
+            <defaultOutfitTags>
+                <li>FCP_Combat_Armors</li>
+            </defaultOutfitTags>
+        </apparel>
+        <comps>
+            <li Class="FCP.Core.CompProperties_LabelColored">
+                <rarity>Rare</rarity>
+            </li>
+        </comps>
+    </ThingDef>
+
+    <!-- Combat Armor Heavy -->
+
+    <ThingDef Name="FCP_Apparel_Combat_Armor_Heavy_Base_Craftable" ParentName="FCP_Armor_Machineable_Base" Abstract="True">
+        <smeltable>false</smeltable>
+        <recipeMaker>
+            <workSkill>Crafting</workSkill>
+            <skillRequirements>
+                <Crafting>2</Crafting>
+            </skillRequirements>
+        </recipeMaker>
+        <costList>
+            <FCP_Apparel_Combat_Armor_Heavy>1</FCP_Apparel_Combat_Armor_Heavy>
+        </costList>
+        <statBases>
+            <MaxHitPoints>250</MaxHitPoints>
+            <WorkToMake>9200</WorkToMake>
+            <Mass>5.0</Mass>
+            <MarketValue>1050</MarketValue>
+            <ArmorRating_Sharp>1.25</ArmorRating_Sharp>
+            <ArmorRating_Blunt>0.60</ArmorRating_Blunt>
+            <ArmorRating_Heat>0.55</ArmorRating_Heat>
+            <Insulation_Cold>12</Insulation_Cold>
+            <Insulation_Heat>10</Insulation_Heat>
+            <EquipDelay>1.2</EquipDelay>
+        </statBases>
+        <apparel>
+            <bodyPartGroups>
+                <li>Neck</li>
+                <li>Torso</li>
+                <li>Shoulders</li>
+            </bodyPartGroups>
+            <layers>
+                <li>Middle</li>
+            </layers>
+            <defaultOutfitTags>
+                <li>FCP_Combat_Armors</li>
+            </defaultOutfitTags>
+        </apparel>
+        <comps>
+            <li Class="FCP.Core.CompProperties_LabelColored">
+                <rarity>Rare</rarity>
             </li>
         </comps>
     </ThingDef>

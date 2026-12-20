@@ -348,9 +348,8 @@ public class Building_SynthesizerPod : Building, ISuspendableThingHolder
 
     private static Pawn GenerateSynthPawn(SynthTierDef tier)
     {
-        PawnGenerationRequest request = new(tier.pawnKindDef, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true);
+        PawnGenerationRequest request = new(tier.pawnKindDef, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, forceNoGear: true);
         Pawn pawn = PawnGenerator.GeneratePawn(request);
-        pawn.apparel.DestroyAll(DestroyMode.Vanish);
 
         if (tier.bodyOverrideHediff != null && !pawn.health.hediffSet.HasHediff(tier.bodyOverrideHediff))
             pawn.health.AddHediff(tier.bodyOverrideHediff);
