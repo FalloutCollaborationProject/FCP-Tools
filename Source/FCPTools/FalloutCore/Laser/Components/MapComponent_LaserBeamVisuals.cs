@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 namespace FCP.Core.Laser;
@@ -5,19 +6,44 @@ namespace FCP.Core.Laser;
 [UsedImplicitly]
 public sealed class MapComponent_LaserBeamVisuals(Map map) : MapComponent(map)
 {
+    private static readonly int BeamId = Shader.PropertyToID("_Beam");
+    private static readonly int GreenBeamId = Shader.PropertyToID("_GreenBeam");
+
     private readonly record struct BeamTrail(
-        Vector3 Start, Vector3 End, int Launch, int Id, int Impact, float Width, bool Green);
+        Matrix4x4 Matrix, IntVec3 EndCell, float Length, int Launch, int Id, int Impact, bool Green);
 
     private readonly List<BeamTrail> trails = new List<BeamTrail>();
     private MaterialPropertyBlock properties;
 
     public void Remember(Vector3 start, Vector3 end, int launch, int id, float width, bool green)
-        => trails.Add(new BeamTrail(start, end, launch, id, Find.TickManager.TicksGame, width, green));
+    {
+        Vector3 delta = (end - start).Yto0();
+        float length = delta.magnitude;
+        if (length <= 0f)
+            return;
+
+        Vector3 center = (start + end) * 0.5f + Vector3.up;
+        var matrix = Matrix4x4.TRS(center, Quaternion.LookRotation(delta), new Vector3(width, 1f, length));
+        trails.Add(new BeamTrail(matrix, end.ToIntVec3(), length, launch, id, Find.TickManager.TicksGame, green));
+    }
 
     public override void MapComponentTick()
     {
-        while (trails.Count > 0 && Find.TickManager.TicksGame - trails[0].Impact >= 6)
-            trails.RemoveAt(0);
+        if (trails.Count == 0)
+            return;
+
+        // Impacts are appended in tick order, so expired trails form a single prefix.
+        int expired = CountExpired(CollectionsMarshal.AsSpan(trails), Find.TickManager.TicksGame);
+        if (expired > 0)
+            trails.RemoveRange(0, expired);
+    }
+
+    private static int CountExpired(ReadOnlySpan<BeamTrail> span, int tick)
+    {
+        int expired = 0;
+        while (expired < span.Length && tick - span[expired].Impact >= 6)
+            expired++;
+        return expired;
     }
 
     public override void MapComponentDraw()
@@ -25,18 +51,14 @@ public sealed class MapComponent_LaserBeamVisuals(Map map) : MapComponent(map)
         if (trails.Count == 0 || LaserProjectile.BeamMaterial.Value is not { } material)
             return;
 
-        foreach (BeamTrail trail in trails)
+        int tick = Find.TickManager.TicksGame;
+        foreach (ref readonly BeamTrail trail in CollectionsMarshal.AsSpan(trails))
         {
-            if (trail.End.ToIntVec3().Fogged(map))
+            if (trail.EndCell.Fogged(map))
                 continue;
 
-            Vector3 delta = (trail.End - trail.Start).Yto0();
-            if (delta.sqrMagnitude <= 0f)
-                continue;
-
-            Vector3 center = (trail.Start + trail.End) * 0.5f + Vector3.up;
-            DrawBeam(center, Quaternion.LookRotation(delta), delta.magnitude, material,
-                trail.Launch, trail.Id, trail.Width, trail.Green, Find.TickManager.TicksGame - trail.Impact);
+            DrawBeamMesh(trail.Matrix, trail.Length, material, tick - trail.Launch, trail.Id,
+                trail.Green, tick - trail.Impact);
         }
     }
 
@@ -47,10 +69,15 @@ public sealed class MapComponent_LaserBeamVisuals(Map map) : MapComponent(map)
             return;
 
         var matrix = Matrix4x4.TRS(pos, rotation, new Vector3(width, 1f, length));
-        float seconds = (Find.TickManager.TicksGame - launch) / 60f;
+        DrawBeamMesh(in matrix, length, material, Find.TickManager.TicksGame - launch, id, green, impactAge);
+    }
+
+    private void DrawBeamMesh(in Matrix4x4 matrix, float length, Material material, int age, int id,
+        bool green, int impactAge)
+    {
         properties ??= new MaterialPropertyBlock();
-        properties.SetVector("_Beam", new Vector4(length, seconds, id % 1024, impactAge));
-        properties.SetFloat("_GreenBeam", green ? 1f : 0f);
+        properties.SetVector(BeamId, new Vector4(length, age / 60f, id % 1024, impactAge));
+        properties.SetFloat(GreenBeamId, green ? 1f : 0f);
         Graphics.DrawMesh(MeshPool.plane10, matrix, material, 0, null, 0, properties);
     }
 }
