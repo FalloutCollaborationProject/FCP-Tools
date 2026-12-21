@@ -3,6 +3,24 @@
 
     <!--__________ Sounds __________-->
 
+    <SoundDef>
+        <defName>FCP_Sound_InstituteRelay</defName>
+        <context>MapOnly</context>
+        <maxSimultaneous>1</maxSimultaneous>
+        <subSounds>
+            <li>
+                <grains>
+                    <li Class="AudioGrain_Clip">
+                        <clipPath>InstituteRelay</clipPath>
+                    </li>
+                </grains>
+                <volumeRange>400</volumeRange>
+                <distRange>45~120</distRange>
+                <pitchRange>1</pitchRange>
+            </li>
+        </subSounds>
+    </SoundDef>
+
     <!--_____ Lunchbox _____-->
 
     <!-- Interact -->

@@ -3,6 +3,9 @@
 [DefOf]
 public class FCPDefOf
 {
+    public static EffecterDef FCP_InstituteRelayArrival;
+    public static EffecterDef FCP_InstituteRelayDeparture;
+
     [MayRequire("Rick.FCP.Legion")]
     public static FactionDef FCP_Faction_Caesars_Legion;
 

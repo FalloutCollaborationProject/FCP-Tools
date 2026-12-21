@@ -8,7 +8,7 @@ public static class SynthReplacementUtility
 
     public static void TryReplaceReturningPawns(List<Pawn> pawns, Map map)
     {
-        if (pawns.NullOrEmpty() || map == null || !map.IsPlayerHome)
+        if (pawns.NullOrEmpty() || map is not { IsPlayerHome: true })
             return;
 
         foreach (Pawn pawn in pawns)
