@@ -34,7 +34,25 @@ public class CharacterDef : Def
                 yield return "has an invalid animal companion";
         }
 
-        if (faction == null && roles.OfType<CharacterRole_FactionLeader>().Any())
-            yield return "has a faction leader role without a faction";
+        if (roles.OfType<CharacterRole_FactionLeader>().Any())
+        {
+            if (faction == null)
+                yield return "has a faction leader role without a faction";
+            if (AgeRisk() is { } risk)
+                yield return risk;
+        }
+    }
+
+    internal string AgeRisk()
+    {
+        if (pawnKind?.race?.race is not { } race || !pawnKind.allowOldAgeInjuries)
+            return null;
+
+        var age = definitions.OfType<CharacterStoryDefinition>().LastOrDefault(story => story.age.HasValue)?.age;
+        if (age > race.lifeExpectancy)
+            return $"{defName} has biological age {age} above life expectancy {race.lifeExpectancy}. " +
+                   $"Consider setting <allowOldAgeInjuries>false</allowOldAgeInjuries> on {pawnKind.defName}.";
+
+        return null;
     }
 }
