@@ -1,3 +1,4 @@
+using System.Reflection;
 using HarmonyLib;
 
 namespace FCP.Core;
@@ -48,43 +49,30 @@ public static class PawnRenderNodeWorker_AppendDrawRequests_Patch
 }
 
 [UsedImplicitly]
-[HarmonyPatch(typeof(PawnRenderNodeWorker_Apparel_Head), "CanDrawNow")]
-public static class PawnRenderNodeWorker_Apparel_Head_CanDrawNow_Patch
+[HarmonyPatch]
+public static class PawnRenderNodeWorker_Apparel_Head_Patch
 {
-    public static void Prefix(PawnDrawParms parms, out bool __state)
+    public static IEnumerable<MethodBase> TargetMethods()
     {
-        __state = Prefs.HatsOnlyOnMap;
-        if (!parms.pawn.apparel.AnyApparel) 
-            return;
-        
-        Apparel headgear = parms.pawn.apparel.WornApparel
-            .FirstOrDefault(x => x.def.ShouldHideHead());
-        
-        if (headgear != null)
-        {
-            Prefs.HatsOnlyOnMap = false;
-        }
+        yield return AccessTools.Method(typeof(PawnRenderNodeWorker_Apparel_Head), nameof(PawnRenderNodeWorker_Apparel_Head.CanDrawNow));
+        yield return AccessTools.Method(typeof(PawnRenderNodeWorker_Apparel_Head), nameof(PawnRenderNodeWorker_Apparel_Head.HeadgearVisible));
     }
 
-    public static void Postfix(bool __state)
-    {
-        Prefs.HatsOnlyOnMap = __state;
-    }
-}
-
-[UsedImplicitly]
-[HarmonyPatch(typeof(PawnRenderNodeWorker_Apparel_Head), "HeadgearVisible")]
-public static class PawnRenderNodeWorker_Apparel_Head_HeadgearVisible_Patch
-{
-    // Head-hiding apparel must show in portraits even when "hats only on map" is on.
+    // Both methods independently check the preference when drawing portraits.
     [HarmonyInfix(typeof(Prefs), nameof(Prefs.HatsOnlyOnMap), InnerTargetKind.Getter)]
     [HarmonyPostfix]
     public static void HatsOnlyOnMap_Postfix(ref bool __result, [HarmonyOuter] PawnDrawParms parms)
     {
-        if (__result && parms.pawn.apparel.AnyApparel
-            && parms.pawn.apparel.WornApparel.Any(x => x.def.ShouldHideHead()))
+        if (!__result || parms.pawn.apparel is not { AnyApparel: true } apparel)
+            return;
+
+        foreach (Apparel worn in apparel.WornApparel)
         {
-            __result = false;
+            if (worn.def.ShouldHideHead())
+            {
+                __result = false;
+                return;
+            }
         }
     }
 }
