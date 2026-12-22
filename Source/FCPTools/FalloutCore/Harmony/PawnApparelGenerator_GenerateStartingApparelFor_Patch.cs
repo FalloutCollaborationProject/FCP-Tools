@@ -27,6 +27,25 @@ public static class PawnApparelGenerator_GenerateStartingApparelFor_Patch
         allApparelPairs.RemoveAll(x => removedPairs.Contains(x));
     }
 
+    public static void Postfix(Pawn pawn)
+    {
+        List<ThingDef> allowed = pawn.genes?.Xenotype?.GetModExtension<XenotypeGearExtension>()?.allowedApparel;
+        if (allowed.NullOrEmpty() || pawn.apparel == null)
+            return;
+
+        foreach (ThingDef def in allowed.InRandomOrder())
+        {
+            if (!def.apparel.CorrectGenderForWearing(pawn.gender) || !ApparelUtility.HasPartsToWear(pawn, def))
+                continue;
+            if (pawn.apparel.WornApparel.Any(a => !ApparelUtility.CanWearTogether(def, a.def, pawn.RaceProps.body)))
+                continue;
+
+            Apparel apparel = (Apparel)ThingMaker.MakeThing(def, GenStuff.RandomStuffByCommonalityFor(def));
+            PawnGenerator.PostProcessGeneratedGear(apparel, pawn);
+            pawn.apparel.Wear(apparel, false);
+        }
+    }
+
     public static void Finalizer()
     {
         if (removedPairs.Count == 0)

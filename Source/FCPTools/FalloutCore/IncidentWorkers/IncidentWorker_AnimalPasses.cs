@@ -73,7 +73,7 @@ public class IncidentWorker_AnimalPasses : IncidentWorker
             }
         }
 
-        SendStandardLetter(def.letterLabel.Translate(), def.letterText.Translate(),
+        SendStandardLetter(def.letterLabel, def.letterText,
             baseLetterDef: LetterDefOf.PositiveEvent, 
             parms: parms, 
             lookTargets: generatedPawn);

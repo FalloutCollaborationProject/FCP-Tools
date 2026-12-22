@@ -65,6 +65,9 @@ namespace FCP.Core.Robotics
 
     public static class RobotUtility
     {
+        private const float GuardEngageRadius = 15f;
+        private static readonly IntRange GuardWaitTicks = new IntRange(120, 240);
+
         private static readonly List<IRobotTierProvider> Providers = new List<IRobotTierProvider>
         {
             new EyebotTierProvider(),
@@ -141,6 +144,65 @@ namespace FCP.Core.Robotics
         {
             Area restrictedArea = pawn.GetComp<CompRobotAreaRestriction>()?.RestrictedArea;
             return restrictedArea != null ? restrictedArea[cell] : pawn.Map.areaManager.Home[cell];
+        }
+
+        public static bool IsGuardTarget(Pawn pawn, IntVec3 cell)
+        {
+            return IsWithinGuardArea(pawn, cell) || cell.InHorDistOf(pawn.Position, GuardEngageRadius);
+        }
+
+        public static bool IsGuardTarget(Pawn pawn, IntVec3 cell, IntVec3 guardedCell)
+        {
+            return cell.InHorDistOf(guardedCell, GuardEngageRadius) || cell.InHorDistOf(pawn.Position, GuardEngageRadius);
+        }
+
+        public static Job FollowJob(IntVec3 cell)
+        {
+            Job job = JobMaker.MakeJob(JobDefOf.Goto, cell);
+            job.expiryInterval = 120;
+            job.checkOverrideOnExpire = true;
+            return job;
+        }
+
+        public static Job GuardWaitJob()
+        {
+            return JobMaker.MakeJob(JobDefOf.Wait_Combat, GuardWaitTicks.RandomInRange, true);
+        }
+
+        public static Job GuardAreaJob(Pawn pawn)
+        {
+            Area area = pawn.GetComp<CompRobotAreaRestriction>()?.RestrictedArea ?? pawn.Map.areaManager.Home;
+            if (area.TrueCount == 0)
+            {
+                return null;
+            }
+
+            if (!area[pawn.Position])
+            {
+                IntVec3 closest = IntVec3.Invalid;
+                int closestDist = int.MaxValue;
+                foreach (IntVec3 cell in area.ActiveCells)
+                {
+                    int dist = (cell - pawn.Position).LengthHorizontalSquared;
+                    if (dist < closestDist && cell.Standable(pawn.Map))
+                    {
+                        closest = cell;
+                        closestDist = dist;
+                    }
+                }
+                return closest.IsValid ? FollowJob(closest) : null;
+            }
+
+            pawn.mindState.nextMoveOrderIsWait = !pawn.mindState.nextMoveOrderIsWait;
+            if (!pawn.mindState.nextMoveOrderIsWait)
+            {
+                IntVec3 dest = RCellFinder.RandomWanderDestFor(pawn, pawn.Position, 8f, (p, c, root) => area[c], Danger.Deadly);
+                if (dest.IsValid && dest != pawn.Position)
+                {
+                    return JobMaker.MakeJob(JobDefOf.GotoWander, dest);
+                }
+            }
+            return GuardWaitJob();
         }
 
         public static Job TryMakeFallBackJob(Pawn pawn)

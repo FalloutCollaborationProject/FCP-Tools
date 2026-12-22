@@ -7,7 +7,6 @@ namespace FCP.Core.Robotics
     public class JobGiver_SecuritronMode : JobGiver_AIFightEnemy
     {
         private const float FollowRadius = 6f;
-        private const float GuardEngageRadius = 15f;
 
         protected override Job TryGiveJob(Pawn pawn)
         {
@@ -61,9 +60,9 @@ namespace FCP.Core.Robotics
                 }
                 if (!pawn.Position.InHorDistOf(modeComp.GuardedPawn.Position, FollowRadius))
                 {
-                    return JobMaker.MakeJob(JobDefOf.Goto, modeComp.GuardedPawn.Position);
+                    return RobotUtility.FollowJob(modeComp.GuardedPawn.Position);
                 }
-                return null;
+                return RobotUtility.GuardWaitJob();
             }
 
             if (modeComp.Mode == SecuritronMode.GuardPoint && modeComp.GuardedPoint.IsValid)
@@ -75,12 +74,12 @@ namespace FCP.Core.Robotics
                 }
                 if (!pawn.Position.InHorDistOf(modeComp.GuardedPoint, FollowRadius))
                 {
-                    return JobMaker.MakeJob(JobDefOf.Goto, modeComp.GuardedPoint);
+                    return RobotUtility.FollowJob(modeComp.GuardedPoint);
                 }
-                return null;
+                return RobotUtility.GuardWaitJob();
             }
 
-            return base.TryGiveJob(pawn);
+            return base.TryGiveJob(pawn) ?? RobotUtility.GuardAreaJob(pawn);
         }
 
         protected override bool ExtraTargetValidator(Pawn pawn, Thing target)
@@ -93,15 +92,15 @@ namespace FCP.Core.Robotics
             CompSecuritronMode modeComp = pawn.GetComp<CompSecuritronMode>();
             if (modeComp?.Mode == SecuritronMode.GuardPawn && modeComp.GuardedPawn != null)
             {
-                return target.Position.InHorDistOf(modeComp.GuardedPawn.Position, GuardEngageRadius);
+                return RobotUtility.IsGuardTarget(pawn, target.Position, modeComp.GuardedPawn.Position);
             }
 
             if (modeComp?.Mode == SecuritronMode.GuardPoint && modeComp.GuardedPoint.IsValid)
             {
-                return target.Position.InHorDistOf(modeComp.GuardedPoint, GuardEngageRadius);
+                return RobotUtility.IsGuardTarget(pawn, target.Position, modeComp.GuardedPoint);
             }
 
-            return RobotUtility.IsWithinGuardArea(pawn, target.Position);
+            return RobotUtility.IsGuardTarget(pawn, target.Position);
         }
 
         protected override bool TryFindShootingPosition(Pawn pawn, out IntVec3 dest, Verb verbToUse = null)

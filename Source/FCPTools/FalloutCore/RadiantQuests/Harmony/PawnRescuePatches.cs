@@ -10,24 +10,20 @@ public static class FloatMenuOptionProvider_OfferHelp_GetSingleOptionFor_Patch
     public static bool Prefix(FloatMenuOptionProvider_OfferHelp __instance, Pawn clickedPawn, 
         FloatMenuContext context, ref FloatMenuOption __result)
     {
-        if (clickedPawn.Dead)
+        if (clickedPawn.Dead || !clickedPawn.IsPrisoner || clickedPawn.IsPrisonerOfColony || clickedPawn.mindState.WillJoinColonyIfRescued)
         {
+            return true;
+        }
+        TaggedString taggedString = "FreePrisoner".Translate();
+        if (!context.FirstSelectedPawn.CanReach(clickedPawn, PathEndMode.Touch, Danger.Deadly))
+        {
+            __result = new FloatMenuOption(taggedString + ": " + "NoPath".Translate(), null);
             return false;
         }
-        if (clickedPawn.IsPrisoner && !clickedPawn.IsPrisonerOfColony)
+        __result = FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(taggedString, delegate
         {
-            TaggedString taggedString = (clickedPawn.IsPrisoner ? "FreePrisoner".Translate() : "OfferHelp".Translate());
-            if (!context.FirstSelectedPawn.CanReach(clickedPawn, PathEndMode.Touch, Danger.Deadly))
-            {
-                __result = new FloatMenuOption(taggedString + ": " + "NoPath".Translate(), null);
-                return false;
-            }
-            __result = FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(taggedString, delegate
-            {
-                context.FirstSelectedPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.OfferHelp, clickedPawn), JobTag.Misc);
-            }, MenuOptionPriority.RescueOrCapture, null, clickedPawn), context.FirstSelectedPawn, clickedPawn);
-            return false;
-        }
+            context.FirstSelectedPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(JobDefOf.OfferHelp, clickedPawn), JobTag.Misc);
+        }, MenuOptionPriority.RescueOrCapture, null, clickedPawn), context.FirstSelectedPawn, clickedPawn);
         return false;
     }
 }
@@ -41,18 +37,21 @@ public static class JobDriver_OfferHelpPatch
     }
     private static IEnumerable<Toil> Postfix(IEnumerable<Toil> toils, JobDriver_OfferHelp __instance)
     {
+        Pawn other = __instance.job.GetTarget(TargetIndex.A).Pawn;
+        if (other == null || !other.IsPrisoner || other.IsPrisonerOfColony || other.mindState.WillJoinColonyIfRescued)
+        {
+            foreach (Toil toil in toils)
+                yield return toil;
+            yield break;
+        }
 
         __instance.globalFailConditions.Clear();
         __instance.FailOnDespawnedOrNull(TargetIndex.A);
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
         yield return Toils_General.DoAtomic(delegate
         {
-            FCPLog.Verbose(__instance.OtherPawn.NameFullColored);
-            FCPLog.Verbose(__instance.pawn.NameFullColored);
-            FCPLog.Verbose(__instance.OtherPawn.mindState.WillJoinColonyIfRescued);
             if (__instance.OtherPawn.mindState.WillJoinColonyIfRescued || GameComponent_PawnRescue.Instance.IsWillingToJoin(__instance.OtherPawn))
             {
-                FCPLog.Verbose("Joining colony");
                 InteractionWorker_RecruitAttempt.DoRecruit(__instance.pawn, __instance.OtherPawn, useAudiovisualEffects: false);
                 if (__instance.OtherPawn.needs != null && __instance.OtherPawn.needs.mood != null)
                 {
@@ -66,10 +65,7 @@ public static class JobDriver_OfferHelpPatch
             else
             {
                 __instance.OtherPawn.guest.SetGuestStatus(null);
-
-                //__instance.OtherPawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(DefDatabase<JobDef>.GetNamedSilentFail("Job"), __instance.OtherPawn), JobTag.Escaping, false);
             }
-
         });
     }
 }

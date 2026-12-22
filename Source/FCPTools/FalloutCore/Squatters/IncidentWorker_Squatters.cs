@@ -31,8 +31,8 @@ public class IncidentWorker_Squatters : IncidentWorker
         }
 
         ChoiceLetter_Squatters letter = (ChoiceLetter_Squatters)LetterMaker.MakeLetter(
-            def.letterLabel.Translate(),
-            def.letterText.Translate(squatters.Count),
+            def.letterLabel,
+            def.letterText,
             FCPDefOf.FCP_Letter_Squatters,
             new LookTargets(squatters));
         letter.squatters = squatters;

@@ -7,7 +7,6 @@ namespace FCP.Core.Robotics
     public class JobGiver_MrHandyMode : JobGiver_AIFightEnemy
     {
         private const float FollowRadius = 6f;
-        private const float GuardEngageRadius = 15f;
 
         protected override Job TryGiveJob(Pawn pawn)
         {
@@ -56,7 +55,7 @@ namespace FCP.Core.Robotics
             switch (modeComp.Mode)
             {
                 case MrHandyMode.Guard:
-                    return base.TryGiveJob(pawn);
+                    return base.TryGiveJob(pawn) ?? RobotUtility.GuardAreaJob(pawn);
                 case MrHandyMode.GuardPawn:
                     return TryGuardPawn(pawn, modeComp);
                 case MrHandyMode.Cook:
@@ -91,9 +90,9 @@ namespace FCP.Core.Robotics
             }
             if (!pawn.Position.InHorDistOf(modeComp.GuardedPawn.Position, FollowRadius))
             {
-                return JobMaker.MakeJob(JobDefOf.Goto, modeComp.GuardedPawn.Position);
+                return RobotUtility.FollowJob(modeComp.GuardedPawn.Position);
             }
-            return null;
+            return RobotUtility.GuardWaitJob();
         }
 
         protected override bool ExtraTargetValidator(Pawn pawn, Thing target)
@@ -106,10 +105,10 @@ namespace FCP.Core.Robotics
             CompMrHandyMode modeComp = pawn.GetComp<CompMrHandyMode>();
             if (modeComp?.Mode == MrHandyMode.GuardPawn && modeComp.GuardedPawn != null)
             {
-                return target.Position.InHorDistOf(modeComp.GuardedPawn.Position, GuardEngageRadius);
+                return RobotUtility.IsGuardTarget(pawn, target.Position, modeComp.GuardedPawn.Position);
             }
 
-            return RobotUtility.IsWithinGuardArea(pawn, target.Position);
+            return RobotUtility.IsGuardTarget(pawn, target.Position);
         }
 
         protected override bool TryFindShootingPosition(Pawn pawn, out IntVec3 dest, Verb verbToUse = null)

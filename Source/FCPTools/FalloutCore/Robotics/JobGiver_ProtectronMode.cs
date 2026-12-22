@@ -53,7 +53,7 @@ namespace FCP.Core.Robotics
             {
                 case ProtectronMode.Guard:
                     return CompProtectronLoadout.HasHand(pawn, HediffDefOf_Protectron.FCP_Hediff_Protectron_Hand_Gun)
-                        ? base.TryGiveJob(pawn)
+                        ? base.TryGiveJob(pawn) ?? RobotUtility.GuardAreaJob(pawn)
                         : null;
                 case ProtectronMode.Construct:
                     bool hasConstructHead = CompProtectronLoadout.HasHead(pawn, HediffDefOf_Protectron.FCP_Hediff_Protectron_Head_Construct);
@@ -80,7 +80,7 @@ namespace FCP.Core.Robotics
             {
                 return false;
             }
-            return RobotUtility.IsWithinGuardArea(pawn, target.Position);
+            return RobotUtility.IsGuardTarget(pawn, target.Position);
         }
 
         protected override bool TryFindShootingPosition(Pawn pawn, out IntVec3 dest, Verb verbToUse = null)

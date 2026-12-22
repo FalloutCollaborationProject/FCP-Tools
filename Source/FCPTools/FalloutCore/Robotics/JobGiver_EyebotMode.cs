@@ -58,7 +58,7 @@ namespace FCP.Core.Robotics
 
             return modeComp.Mode switch
             {
-                EyebotMode.Defend => base.TryGiveJob(pawn),
+                EyebotMode.Defend => base.TryGiveJob(pawn) ?? RobotUtility.GuardAreaJob(pawn),
                 EyebotMode.Scavenge => TryScavenge(pawn),
                 EyebotMode.Explore => TryExplore(pawn),
                 EyebotMode.Music => TryMusic(pawn),
@@ -72,7 +72,7 @@ namespace FCP.Core.Robotics
             {
                 return false;
             }
-            return RobotUtility.IsWithinGuardArea(pawn, target.Position);
+            return RobotUtility.IsGuardTarget(pawn, target.Position);
         }
 
         protected override bool TryFindShootingPosition(Pawn pawn, out IntVec3 dest, Verb verbToUse = null)
