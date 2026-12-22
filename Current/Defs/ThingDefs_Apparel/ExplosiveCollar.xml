@@ -34,6 +34,7 @@
             <SlaveSuppressionOffset>0.10</SlaveSuppressionOffset>
         </equippedStatOffsets>
         <apparel>
+            <scoreOffset>-10</scoreOffset>
             <bodyPartGroups>
                 <li>Neck</li>
             </bodyPartGroups>
