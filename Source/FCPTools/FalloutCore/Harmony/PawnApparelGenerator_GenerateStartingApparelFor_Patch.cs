@@ -35,7 +35,7 @@ public static class PawnApparelGenerator_GenerateStartingApparelFor_Patch
 
         foreach (ThingDef def in allowed.InRandomOrder())
         {
-            if (!def.apparel.CorrectGenderForWearing(pawn.gender) || !ApparelUtility.HasPartsToWear(pawn, def))
+            if (def.IsUniqueItemAndCreatedAlready() || !def.apparel.PawnCanWear(pawn) || !ApparelUtility.HasPartsToWear(pawn, def))
                 continue;
             if (pawn.apparel.WornApparel.Any(a => !ApparelUtility.CanWearTogether(def, a.def, pawn.RaceProps.body)))
                 continue;

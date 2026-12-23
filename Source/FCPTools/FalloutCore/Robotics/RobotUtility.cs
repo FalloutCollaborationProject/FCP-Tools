@@ -1,17 +1,13 @@
-using System.Collections.Generic;
-using System.Linq;
-using RimWorld;
 using UnityEngine;
-using Verse;
 using Verse.AI;
 
 namespace FCP.Core.Robotics
 {
     public interface IRobotTierProvider
     {
-        bool IsThisRace(Pawn pawn);
-        PawnKindDef GetNextTier(PawnKindDef current);
-        void UpgradeTo(Pawn robot, PawnKindDef nextTier);
+        public bool IsThisRace(Pawn pawn);
+        public PawnKindDef GetNextTier(PawnKindDef current);
+        public void UpgradeTo(Pawn robot, PawnKindDef nextTier);
     }
 
     public class EyebotTierProvider : IRobotTierProvider
@@ -184,7 +180,7 @@ namespace FCP.Core.Robotics
                 foreach (IntVec3 cell in area.ActiveCells)
                 {
                     int dist = (cell - pawn.Position).LengthHorizontalSquared;
-                    if (dist < closestDist && cell.Standable(pawn.Map))
+                    if (dist < closestDist && cell.Standable(pawn.Map) && pawn.CanReach(cell, PathEndMode.OnCell, Danger.Deadly))
                     {
                         closest = cell;
                         closestDist = dist;
