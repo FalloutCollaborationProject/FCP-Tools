@@ -1,48 +1,46 @@
-using RimWorld;
 using RimWorld.QuestGen;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Policy;
-using System.Text;
-using System.Threading.Tasks;
-using Verse;
-using static RimWorld.QuestGen.QuestNode_GetSitePartDefsByTagsAndFaction;
-using static System.Collections.Specialized.BitVector32;
 
-namespace FCP.Core.RadiantQuests
+namespace FCP.Core.RadiantQuests;
+
+public class QuestNode_GetFactionFromList : QuestNode
 {
-    public class QuestNode_GetFactionFromList : QuestNode
+    [NoTranslate]
+    public SlateRef<string> storeAs;
+
+    public SlateRef<IEnumerable<FactionDef>> factionDefs;
+    public SlateRef<bool> mustBeNonHostile = true;
+
+    protected override bool TestRunInt(Slate slate)
     {
-        [NoTranslate]
-        public SlateRef<string> storeAs;
+        if (factionDefs == null) return false;
+        
+        IEnumerable<FactionDef> defs;
+        if (!factionDefs.TryGetValue(slate, out defs) || defs == null) return false;
+        
+        var allFactions = Find.FactionManager.GetFactions().Where(c => defs.Contains(c.def)).ToList();
+        
+        bool checkHostile = mustBeNonHostile.GetValue(slate);
+        var validFactions = checkHostile ? allFactions.Where(f => !f.HostileTo(Faction.OfPlayer)).ToList() : allFactions;
+        
+        return validFactions.Any();
+    }
 
-        public SlateRef<IEnumerable<FactionDef>> factionDefs;
+    protected override void RunInt()
+    {
+        SetVars(QuestGen.slate);
+    }
 
-        protected override bool TestRunInt(Slate slate)
+    private void SetVars(Slate slate)
+    {
+        var allFactions = Find.FactionManager.GetFactions()
+            .Where(c => factionDefs.GetValue(slate).Contains(c.def));
+        
+        bool checkHostile = mustBeNonHostile.GetValue(slate);
+        var validFactions = checkHostile ? allFactions.Where(f => !f.HostileTo(Faction.OfPlayer)) : allFactions;
+        
+        if (validFactions.TryRandomElement(out Faction faction))
         {
-            if (Find.FactionManager.GetFactions().Any(c => factionDefs.GetValue(slate).Any(x => x.defName == c.def.defName)))
-            {
-                Log.Message("factions exist");
-                SetVars(slate);
-                return true;
-            }
-            Log.Message("factions dont exist");
-            return false;
-        }
-
-        protected override void RunInt()
-        {
-            SetVars(QuestGen.slate);
-        }
-
-        private void SetVars(Slate slate)
-        {
-            Find.FactionManager.GetFactions().Where(c => factionDefs.GetValue(slate).Any(x => x.defName == c.def.defName)).TryRandomElement(out Faction faction);
-            Log.Message(faction.def.label);
             slate.Set(storeAs.GetValue(slate), faction);
         }
     }
-
 }
-

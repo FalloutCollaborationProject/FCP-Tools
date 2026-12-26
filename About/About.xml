@@ -9,7 +9,7 @@
     <description>The Fallout Collaboration Project Presents: FCP Tools! The core mod of the FCP.</description>
     <url>https://github.com/FalloutCollaborationProject/FCP-Tools</url>
     <supportedVersions>
-        <li>1.6</li>
+        <li>1.7</li>
     </supportedVersions>
     <modDependencies>
         <li>
@@ -25,6 +25,10 @@
             <displayName>Biotech</displayName>
         </li>
         <li>
+            <packageId>ludeon.rimworld.odyssey</packageId>
+            <displayName>Odyssey</displayName>
+        </li>
+        <li>
             <packageId>brrainz.harmony</packageId>
             <displayName>Harmony</displayName>
             <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
@@ -37,7 +41,7 @@
         <li>Ludeon.RimWorld.Ideology</li>
         <li>Ludeon.RimWorld.Biotech</li>
         <li>Ludeon.RimWorld.Anomaly</li>
+        <li>Ludeon.RimWorld.Odyssey</li>
         <li>brrainz.harmony</li>
     </loadAfter>
-
 </ModMetaData>

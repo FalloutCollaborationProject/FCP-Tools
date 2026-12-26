@@ -1,4 +1,4 @@
-﻿using FCP.Core.VATS;
+using FCP.Core.VATS;
 
 namespace FCP.Core;
 
@@ -30,15 +30,14 @@ public class VATS_GameComponent(Game game) : GameComponent
         SlowMoCauser = null;
     }
 
-    public override void ExposeData()
+    public override void FinalizeInit()
     {
-        ActiveAttacks ??= new Dictionary<Pawn, VATSAction>();
-        Scribe_Collections.Look(ref ActiveAttacks, "ActiveAttacks", LookMode.Reference, LookMode.Reference);
+        ActiveAttacks.Clear();
+        ResetSlowMo();
     }
 
     public override void GameComponentTick()
     {
-        // Safety barrier to prevent getting stuck in slowmo
         if (SlowMoCauser == null || SlowMoCauser.Destroyed || (SlowMoStarted > 0 && SlowMoStarted + 600 < Current.Game.tickManager.TicksGame))
         {
             ResetSlowMo();

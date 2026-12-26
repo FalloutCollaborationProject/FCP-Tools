@@ -139,7 +139,7 @@ public static class DebugActionsUniqueCharactersSpawning
             options.Add(new DebugMenuOption(def.defName, DebugMenuOptionMode.Tool, () =>
             {
                 IntVec3 cell = UI.MouseCell();
-                Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(def);
+                Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(def);
                 GenSpawn.Spawn(pawn, cell, Find.CurrentMap);
             }));
         }
@@ -163,7 +163,7 @@ public static class DebugActionsUniqueCharactersSpawning
             charOptions.Add(new DebugMenuOption(def.defName, DebugMenuOptionMode.Tool, delegate
             {
                 IntVec3 cell = UI.MouseCell();
-                Pawn pawn = UniqueCharactersTracker.Instance.GetOrGenPawn(def);
+                Pawn pawn = Find.UniqueCharacters.GetOrGenPawn(def);
                 GenSpawn.Spawn(pawn, cell, Find.CurrentMap);
             }));
         }
@@ -174,7 +174,7 @@ public static class DebugActionsUniqueCharactersSpawning
     [DebugAction(CategoryName, "Generate All Characters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.PlayingOnMap)]
     private static void GenerateAllCharacters()
     {
-        var tracker = UniqueCharactersTracker.Instance;
+        var tracker = Find.UniqueCharacters;
         var allDefs = DefDatabase<CharacterDef>.AllDefsListForReading;
 
         int generated = 0;

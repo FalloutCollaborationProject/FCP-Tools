@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Defs>
+
+    <!--__________ Shaders __________-->
+
+    <!--
+        V.A.T.S. Zoom lens. Magnifies the scene behind the quad.
+        Queue 3174 is after the map visuals and before fog of war (3175); the scene grab is
+        taken at the same queue so the lens magnifies everything drawn up to that point.
+    -->
+    <ShaderDef>
+        <defName>FCP_VATSZoom</defName>
+        <shaderProgram>
+            <vertexShaderFileName>FCP_VATSZoom.vert.glsl</vertexShaderFileName>
+            <fragmentShaderFileName>FCP_VATSZoom.frag.glsl</fragmentShaderFileName>
+            <useTexture>false</useTexture>
+            <flipTextureST>false</flipTextureST>
+            <transparent>true</transparent>
+            <depthTest>false</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <blendMode>Alpha</blendMode>
+            <renderQueue>3174</renderQueue>
+            <sceneGrab>
+                <name>FCP_VATSZoom</name>
+                <queue>3174</queue>
+            </sceneGrab>
+            <textureWrapOverrides>
+                <li>
+                    <key>_Mask</key>
+                    <value>Clamp</value>
+                </li>
+            </textureWrapOverrides>
+        </shaderProgram>
+    </ShaderDef>
+
+    <ShaderTypeDef>
+        <defName>FCP_VATSZoom</defName>
+        <shaderPath>FCP_VATSZoom</shaderPath>
+    </ShaderTypeDef>
+
+
+    <ShaderDef>
+        <defName>FCP_GlowingOneAura</defName>
+        <shaderProgram>
+            <vertexShaderFileName>FCP_GlowingOneAura.vert.glsl</vertexShaderFileName>
+            <fragmentShaderFileName>FCP_GlowingOneAura.frag.glsl</fragmentShaderFileName>
+            <useTexture>false</useTexture>
+            <transparent>true</transparent>
+            <depthTest>false</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <blendMode>Additive</blendMode>
+            <renderQueue>3151</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+
+    <ShaderTypeDef>
+        <defName>FCP_GlowingOneAura</defName>
+        <shaderPath>FCP_GlowingOneAura</shaderPath>
+    </ShaderTypeDef>
+
+    <ShaderDef>
+        <defName>FCP_LaserBeam</defName>
+        <shaderProgram>
+            <vertexShaderFileName>FCP_LaserBeam.vert.glsl</vertexShaderFileName>
+            <fragmentShaderFileName>FCP_LaserBeam.frag.glsl</fragmentShaderFileName>
+            <useTexture>false</useTexture>
+            <transparent>true</transparent>
+            <depthTest>true</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <blendMode>Additive</blendMode>
+            <renderQueue>3151</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+
+    <ShaderTypeDef>
+        <defName>FCP_LaserBeam</defName>
+        <shaderPath>FCP_LaserBeam</shaderPath>
+    </ShaderTypeDef>
+</Defs>

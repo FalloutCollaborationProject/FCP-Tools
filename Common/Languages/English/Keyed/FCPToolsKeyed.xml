@@ -1,32 +1,298 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
+	<!-- Tools -->
+
 	<FCP_Settings_Category>FCP Tools</FCP_Settings_Category>
+	<FCP_Settings.Info>Info</FCP_Settings.Info>
+	<FCP_Settings.Info.tt>An explanation of what this mod changes and adds, written for players rather than modders.</FCP_Settings.Info.tt>
 	<FCP_Settings.General>General</FCP_Settings.General>
 	<FCP_Settings.General.tt>Options that affect the whole mod or don't fit anywhere else.</FCP_Settings.General.tt>
+	<FCP_Settings.Scenarios>Scenarios</FCP_Settings.Scenarios>
+	<FCP_Settings.Scenarios.tt>Options that affect new-game scenarios, like starting already enlisted with a faction.</FCP_Settings.Scenarios.tt>
+	<FCP_Settings_Institute>Institute</FCP_Settings_Institute>
+	<FCP_Settings_Institute_tt>Options for the Institute's synth replacement incident and relocation offer. Requires the Institute mod.</FCP_Settings_Institute_tt>
+
+	<!-- Info Tab -->
+
+	<FCP_Settings_Info_Intro>Some of the changes and information about what the FCP does.</FCP_Settings_Info_Intro>
+
+	<FCP_Settings_Info_Group_Combat.Title>Combat &amp; Weapons</FCP_Settings_Info_Group_Combat.Title>
+	<FCP_Settings_Info_VATS.Title>VATS (Targeted Combat)</FCP_Settings_Info_VATS.Title>
+	<FCP_Settings_Info_VATS.Desc>Certain weapons give you a VATS button mid-fight that lets you line up shots against a specific body part, like a leg or an arm, instead of leaving it all to RimWorld's usual hit roll.</FCP_Settings_Info_VATS.Desc>
+	<FCP_Settings_Info_WeaponCondition.Title>Weapon Jamming &amp; Condition</FCP_Settings_Info_WeaponCondition.Title>
+	<FCP_Settings_Info_WeaponCondition.Desc>Guns wear down the more they're used and can jam at the worst possible moment, so a colonist has to clear it before firing again. Bring a backup or keep gear maintained. Tune or turn this off in the General tab if it's not your thing.</FCP_Settings_Info_WeaponCondition.Desc>
+	<FCP_Settings_Info_WeaponRepair.Title>Repairing Weapons</FCP_Settings_Info_WeaponRepair.Title>
+	<FCP_Settings_Info_WeaponRepair.Desc>A worn-down or jammed weapon isn't stuck that way. Load it onto a Repair Bench and queue the repair job, and a colonist works it back up to full condition. There's also a rougher field repair option for patching a weapon up on the spot without a bench.</FCP_Settings_Info_WeaponRepair.Desc>
+	<FCP_Settings_Info_ItemRarity.Title>Item Rarity Tiers</FCP_Settings_Info_ItemRarity.Title>
+	<FCP_Settings_Info_ItemRarity.Desc>A handful of items carry a rarity tier, shown as a colored name in the inspect panel. White is Common, blue is Rare, gold is Unique. Not limited to weapons.</FCP_Settings_Info_ItemRarity.Desc>
+	<FCP_Settings_Info_Legendary.Title>Legendary Weapons</FCP_Settings_Info_Legendary.Title>
+	<FCP_Settings_Info_Legendary.Desc>Some weapons roll a legendary prefix on top of their normal stats, giving them an actual combat perk instead of just bigger numbers. Basically Fallout 4's legendary system.</FCP_Settings_Info_Legendary.Desc>
+	<FCP_Settings_Info_HeavyWeapons.Title>Heavy Weapons</FCP_Settings_Info_HeavyWeapons.Title>
+	<FCP_Settings_Info_HeavyWeapons.Desc>Miniguns and other belt-fed heavy weapons don't take ammo or need reloading, they fire like any other gun with a warmup and cooldown between shots. The backpack you see on a pawn carrying one is just a visual, not a fuel source. The real restriction is power armor: these weapons won't equip on a pawn who isn't already wearing a suit.</FCP_Settings_Info_HeavyWeapons.Desc>
+	<FCP_Settings_Info_Homing.Title>Homing &amp; Explosive Projectiles</FCP_Settings_Info_Homing.Title>
+	<FCP_Settings_Info_Homing.Desc>Rockets, grenades, and some energy weapons don't act like a normal RimWorld bullet. A few track their target, others scatter shrapnel or leave scorch marks where they land.</FCP_Settings_Info_Homing.Desc>
+	<FCP_Settings_Info_LaserWeapons.Title>Beam Weapons</FCP_Settings_Info_LaserWeapons.Title>
+	<FCP_Settings_Info_LaserWeapons.Desc>Some energy weapons fire an actual sweeping beam instead of a single shot. It can track a moving target and damages everything it crosses, not just the first thing it hits, with its own droning hum while it fires.</FCP_Settings_Info_LaserWeapons.Desc>
+	<FCP_Settings_Info_Grenades.Title>Grenades</FCP_Settings_Info_Grenades.Title>
+	<FCP_Settings_Info_Grenades.Desc>Grenades work as a real equipped weapon with a stack instead of vanilla's separate throw button. Throw one and it's gone, with the next one from the stack or your inventory automatically swapped in. Turn it off in the General tab to go back to normal RimWorld grenade behavior.</FCP_Settings_Info_Grenades.Desc>
+
+	<FCP_Settings_Info_Group_PowerArmor.Title>Power Armor &amp; Robots</FCP_Settings_Info_Group_PowerArmor.Title>
+	<FCP_Settings_Info_PowerArmor.Title>Power Armor Frames &amp; Stations</FCP_Settings_Info_PowerArmor.Title>
+	<FCP_Settings_Info_PowerArmor.Desc>Power armor isn't one suit you throw on. It's a frame you climb into at a power armor station, and other armor pieces attach to it, with a fusion core needed to actually run it. Before a colonist can wear one at all they need Power Armor Training, which comes from a training pod you get through a quest, not from the frame itself. A handful of heavy weapons, like miniguns and the K9000 Cyberdog Gun, won't equip unless power armor is already worn. Wearing it blocks most work that needs bare hands or real attention: growing, smithing, cooking, art, tailoring, crafting, research, doctoring, and animal handling are all off the table while suited up. It also locks a pawn out of sleeping outright, and if something forces them into bed anyway, they'll strip the suit off first rather than sleep in it. The frame's hydraulics mean a pawn missing one or both legs moves at full speed while wearing it, same as anyone else, but that stops the moment the fusion core runs dry: an empty suit goes dead weight and drags both moving and manipulation down hard until it's refueled.</FCP_Settings_Info_PowerArmor.Desc>
+	<FCP_Settings_Info_Robotics.Title>Robotic Companions</FCP_Settings_Info_Robotics.Title>
+	<FCP_Settings_Info_Robotics.Desc>Protectrons, Mister Handies, and other robots can join the colony and work or fight alongside everyone else. They're never drafted: select one to give it a standing order directly, or use a robot terminal to manage every robot on the map at once. Mid-fight, Focus Target locks a robot onto one enemy until it's dead or gone, and Fall Back pulls it out of the fight and back to its charging spot, both overriding whatever standing order it's on. A hostile robot found in the wild can be hacked once its fuel runs dry, but only by a colonist with the Robotics Expert trait or high enough Intellectual skill to bluff through it. Upgrading one just means calling it to a robot workbench; once it's docked, any free colonist with crafting work enabled finishes the job automatically. Basically animals that happen to be made of scrap metal instead of fur.</FCP_Settings_Info_Robotics.Desc>
+	<FCP_Settings_Info_Cyberdogs.Title>Cyberdog Surgery</FCP_Settings_Info_Cyberdogs.Title>
+	<FCP_Settings_Info_Cyberdogs.Desc>A bench surgery lets you rebuild a tamed dog around a salvaged cyberdog chassis instead of just training it normally. It comes out with a metal look, better armor, and more pain tolerance, but loses a bit of speed and dodge. Its personality and bond with its owner stay the same.</FCP_Settings_Info_Cyberdogs.Desc>
+
+	<FCP_Settings_Info_Group_Mutation.Title>Mutation &amp; Transformation</FCP_Settings_Info_Group_Mutation.Title>
+	<FCP_Settings_Info_Ghoulification.Title>Ghoulification</FCP_Settings_Info_Ghoulification.Title>
+	<FCP_Settings_Info_Ghoulification.Desc>Take on enough radiation and a colonist can turn ghoul instead of just getting sick or dying outright. They come out rad-resistant, with the usual ghoul trade-offs that come with it.</FCP_Settings_Info_Ghoulification.Desc>
+	<FCP_Settings_Info_Gooification.Title>Gooification</FCP_Settings_Info_Gooification.Title>
+	<FCP_Settings_Info_Gooification.Desc>Land the wrong (or right) energy weapon kill and the target can go straight to a puddle of goo instead of leaving a corpse behind. Same as a critical laser or plasma hit in the games.</FCP_Settings_Info_Gooification.Desc>
+	<FCP_Settings_Info_SuperMutants.Title>Super Mutant Vats</FCP_Settings_Info_SuperMutants.Title>
+	<FCP_Settings_Info_SuperMutants.Desc>Build an FEV vat, feed it radioactive waste and an FEV sample, and dunk a colonist in. Wait it out and they come out a super mutant, if they come out at all. There's a real risk of death, and a smaller chance the vat produces a rampaging Behemoth instead of a usable recruit. Mutants who get hooked on Stealth Boys can mutate further into a Nightkin.</FCP_Settings_Info_SuperMutants.Desc>
+	<FCP_Settings_Info_Mutations.Title>Radiation Mutations</FCP_Settings_Info_Mutations.Title>
+	<FCP_Settings_Info_Mutations.Desc>Some pawns carry mutation genes born from radiation exposure. One shocks anyone who hits them in melee, another can inflict radiation sickness right back on an attacker, and others change how much a pawn needs to eat meat versus plants or buff them in specific situations.</FCP_Settings_Info_Mutations.Desc>
+	<FCP_Settings_Info_Xenotypes.Title>Ghoul &amp; Super Mutant Xenotypes</FCP_Settings_Info_Xenotypes.Title>
+	<FCP_Settings_Info_Xenotypes.Desc>If you'd rather not wait for it to happen in-game, Ghoul, Feral Ghoul, Glowing One, Super Mutant, and Nightkin are all available as xenotypes at character creation. Same genes as the vat and radiation systems, just chosen upfront instead of earned. FEV monsters like Centaurs and Behemoths only recognize certain super mutant strains as friendly, so which xenotype a mutant pawn has actually matters around them.</FCP_Settings_Info_Xenotypes.Desc>
+	<FCP_Settings_Info_Synths.Title>Institute Synths</FCP_Settings_Info_Synths.Title>
+	<FCP_Settings_Info_Synths.Desc>The Institute can gestate synths in a Synthesizer Pod: Gen 1 units that are obviously mechanical, Gen 2 units built to pass as human at a glance, and Gen 3 units that are indistinguishable from a real person without cutting them open. There's also a small, low chance that a colonist who's been away on a caravan trip, a trip to a different map, or a Rank expedition comes back quietly swapped for a Gen 3 infiltrator instead. Nothing shows up on their health tab either way; the only way to find out for certain is to butcher the body and see what falls out.</FCP_Settings_Info_Synths.Desc>
+
+	<FCP_Settings_Info_Group_Survival.Title>Survival &amp; Health</FCP_Settings_Info_Group_Survival.Title>
+	<FCP_Settings_Info_AutoStim.Title>Auto-Stims</FCP_Settings_Info_AutoStim.Title>
+	<FCP_Settings_Info_AutoStim.Desc>Colonists carrying stimpacks will jab themselves the moment they're badly hurt, so you're not micromanaging every injury mid-fight. Turn it off in the General tab if you'd rather handle it by hand.</FCP_Settings_Info_AutoStim.Desc>
+	<FCP_Settings_Info_Radiation.Title>Radiation Hazards</FCP_Settings_Info_Radiation.Title>
+	<FCP_Settings_Info_Radiation.Desc>Certain zones, weapons, and events dose colonists with radiation that builds up over time. Ignore it long enough and health problems start stacking, or depending on your luck, it tips over into ghoulification instead.</FCP_Settings_Info_Radiation.Desc>
+
+	<FCP_Settings_Info_Group_Settlements.Title>Settlements, Trade &amp; Travel</FCP_Settings_Info_Group_Settlements.Title>
+	<FCP_Settings_Info_NamedSettlements.Title>Named Settlements &amp; Faction Trading</FCP_Settings_Info_NamedSettlements.Title>
+	<FCP_Settings_Info_NamedSettlements.Desc>Major factions can generate at their actual lore locations, like Shady Sands for the NCR or Lost Hills for the Brotherhood, complete with named shops stocked to match, instead of generic random settlements. Turn it off in the General tab for plain vanilla settlement generation instead.</FCP_Settings_Info_NamedSettlements.Desc>
+	<FCP_Settings_Info_FactionCurrencies.Title>Faction Currencies</FCP_Settings_Info_FactionCurrencies.Title>
+	<FCP_Settings_Info_FactionCurrencies.Desc>Some factions don't deal in silver or Caps. NCR settlements and Desert Rangers price things in NCR Dollars, the Legion uses its own Denarius, the Brotherhood pays in Scrip, and the old United States, the Enclave, and the PRC each have their own currency too. Trade with them and that's what shows up in the deal.</FCP_Settings_Info_FactionCurrencies.Desc>
+	<FCP_Settings_Info_FactionBehavior.Title>Faction Behavior &amp; Leadership</FCP_Settings_Info_FactionBehavior.Title>
+	<FCP_Settings_Info_FactionBehavior.Desc>Some factions are boxed into raiding you only from certain biomes, so don't expect a desert raider gang to show up at an arctic base. Lose a faction leader and a specific named replacement steps up instead of a random pawn. A few factions carry their own grim habits too, like Legion raiders harvesting ears off the humanlikes they kill.</FCP_Settings_Info_FactionBehavior.Desc>
+	<FCP_Settings_Info_HiddenFactions.Title>Hidden Factions</FCP_Settings_Info_HiddenFactions.Title>
+	<FCP_Settings_Info_HiddenFactions.Desc>Not everything with a faction behind it shows up in your faction list. Feral ghouls, mirelurks, and molerats are each grouped under their own hidden faction, since that's how the game handles a mob of mindless hostiles without cluttering your diplomacy screen. Wandering caravan traders work the same way, including ones carrying named characters like Crow or Doc Hoff: real traders you can deal with, just not factions you'll ever negotiate with directly.</FCP_Settings_Info_HiddenFactions.Desc>
+	<FCP_Settings_Info_Vertibird.Title>Vertibird &amp; Shuttle Arrivals</FCP_Settings_Info_Vertibird.Title>
+	<FCP_Settings_Info_Vertibird.Desc>Some factions arrive by air instead of walking in from the map edge. You'll actually see the Vertibird or shuttle land and take off again.</FCP_Settings_Info_Vertibird.Desc>
+	<FCP_Settings_Info_VertibirdConstruction.Title>Building Your Own Vertibird</FCP_Settings_Info_VertibirdConstruction.Title>
+	<FCP_Settings_Info_VertibirdConstruction.Desc>With the right research, and the Odyssey DLC content it needs, you can build a Vertibird out of steel, components, and a salvaged engine. Fuel it up and it works as your own passenger shuttle.</FCP_Settings_Info_VertibirdConstruction.Desc>
+	<FCP_Settings_Info_VertibirdCrash.Title>Vertibird Crash Sites</FCP_Settings_Info_VertibirdCrash.Title>
+	<FCP_Settings_Info_VertibirdCrash.Desc>Downed Vertibirds turn up on the map with survivors to rescue or salvage to pick over. RimWorld's crashed-ship event, reskinned and reused.</FCP_Settings_Info_VertibirdCrash.Desc>
+	<FCP_Settings_Info_FactionOutposts.Title>Faction Outposts</FCP_Settings_Info_FactionOutposts.Title>
+	<FCP_Settings_Info_FactionOutposts.Desc>Factions aren't limited to their main settlement. Smaller outposts can pop up on the map over the course of a game, giving you more chances to run into them or trade.</FCP_Settings_Info_FactionOutposts.Desc>
+	<FCP_Settings_Info_Radio.Title>Radio Stations</FCP_Settings_Info_Radio.Title>
+	<FCP_Settings_Info_Radio.Desc>A working radio picks up in-world stations broadcasting Fallout-style chatter and music. Pure flavor, but a nice one.</FCP_Settings_Info_Radio.Desc>
+
+	<FCP_Settings_Info_Group_Story.Title>Story &amp; Characters</FCP_Settings_Info_Group_Story.Title>
+	<FCP_Settings_Info_Institute.Title>The Institute</FCP_Settings_Info_Institute.Title>
+	<FCP_Settings_Info_Institute.Desc>A hidden, high-tech faction operating beneath the surface, more interested in the Commonwealth as a research subject than a place to live. Comes with its own leadership, backstories for its rank-and-file scientists and security, and a synth production chain (see Institute Synths above). It can also make a one-time offer to permanently relocate one of your colonists underground in exchange for a shipment of goods and improved standing, no obligation attached.</FCP_Settings_Info_Institute.Desc>
+	<FCP_Settings_Info_Group_Enlistment.Title>Enlistment</FCP_Settings_Info_Group_Enlistment.Title>
+	<FCP_Settings_Info_Enlistment.Title>Enlisting With a Faction</FCP_Settings_Info_Enlistment.Title>
+	<FCP_Settings_Info_Enlistment.Desc>Send a caravan to a faction's settlement and open its terminal from the caravan's buttons to enlist. Most factions want a certain amount of goodwill first, and you can't join a faction that is at war with one you already serve. Enlisting raises your standing with that faction and puts your colonists on its rank track if it has one, but its enemies take notice and their goodwill with you drops sharply. You can switch individual factions' enlistment off in the Enlist tab of these settings.</FCP_Settings_Info_Enlistment.Desc>
+	<FCP_Settings_Info_EnlistTerminal.Title>The Faction Terminal</FCP_Settings_Info_EnlistTerminal.Title>
+	<FCP_Settings_Info_EnlistTerminal.Desc>Most of what enlisting gives you is run through the terminal, which only opens while a caravan is at one of the faction's settlements. Overview shows your standing, Missions holds the bounty board, Trade &amp; Supply covers pay, provisions and storage, Work Detail sets the caravan's extra duties, and Command lists transport the faction can send you. A tab only shows up when the faction actually offers what's in it.</FCP_Settings_Info_EnlistTerminal.Desc>
+	<FCP_Settings_Info_EnlistPay.Title>Salary, Provisions &amp; Storage</FCP_Settings_Info_EnlistPay.Title>
+	<FCP_Settings_Info_EnlistPay.Desc>Pay builds up on a fixed schedule whether or not anyone is there to collect it, and the next caravan to reach the terminal picks up every payday it missed. Provisions are free supply packages that restock over time. Storage lets you leave items with the faction and collect them on a later visit.</FCP_Settings_Info_EnlistPay.Desc>
+	<FCP_Settings_Info_EnlistMissions.Title>Missions</FCP_Settings_Info_EnlistMissions.Title>
+	<FCP_Settings_Info_EnlistMissions.Desc>The Missions tab lists bounties the faction wants done. Accepting one costs nothing, and the reward is paid once the job is finished.</FCP_Settings_Info_EnlistMissions.Desc>
+	<FCP_Settings_Info_EnlistWorkDetail.Title>Work Details &amp; Extra Duties</FCP_Settings_Info_EnlistWorkDetail.Title>
+	<FCP_Settings_Info_EnlistWorkDetail.Desc>While a caravan waits at the settlement, you can put it on a work detail from the Work Detail tab. Colonists in the caravan pick up skill experience every waking hour, and most details also pay some currency per hour. The work tires colonists out faster than resting would. Medical details tend the caravan's wounds now and then, clear heatstroke and hypothermia, and help colonists fight off disease quicker. The detail ends as soon as the caravan moves on.</FCP_Settings_Info_EnlistWorkDetail.Desc>
+	<FCP_Settings_Info_EnlistServices.Title>Prisoners, Transport &amp; Reinforcements</FCP_Settings_Info_EnlistServices.Title>
+	<FCP_Settings_Info_EnlistServices.Desc>Many factions take prisoners off your hands at the terminal, and handing over hostile pawns this way doesn't upset colonists who dislike slavery. Some will fly the caravan to a place you pick by drop pod or Vertibird, for a fee. Once you're enlisted, drafted colonists get a button to call the faction's soldiers in as reinforcements. Each call costs goodwill and has to wait out a cooldown before the next.</FCP_Settings_Info_EnlistServices.Desc>
+	<FCP_Settings_Info_EnlistLeaving.Title>Resigning &amp; Being Discharged</FCP_Settings_Info_EnlistLeaving.Title>
+	<FCP_Settings_Info_EnlistLeaving.Desc>You can resign from the terminal at any time, though the faction won't be happy about it and your goodwill takes a hit. If relations ever fall to open hostility, the faction discharges you on its own and sends a letter saying so. Rank progress is kept either way, and its perks come back if you enlist again later.</FCP_Settings_Info_EnlistLeaving.Desc>
+	<FCP_Settings_Info_UniqueCharacters.Title>Unique Named Characters</FCP_Settings_Info_UniqueCharacters.Title>
+	<FCP_Settings_Info_UniqueCharacters.Desc>Named characters pulled straight from Fallout lore can turn up in the world with their own backstory, and some can be recruited, rather than every pawn being a random roll.</FCP_Settings_Info_UniqueCharacters.Desc>
+	<FCP_Settings_Info_UniqueItems.Title>Collectible Loot &amp; Caps</FCP_Settings_Info_UniqueItems.Title>
+	<FCP_Settings_Info_UniqueItems.Desc>Vault-Tec lunchboxes are one-shot loot boxes. Crack one open and it's gone, but it rolls you Collectors Cards and, rarely, something better. Those cards are consumable too, and cash out for Bottle Caps or faction gear. Caps work as an actual tradeable currency alongside silver, not just a reskinned number.</FCP_Settings_Info_UniqueItems.Desc>
+	<FCP_Settings_Info_CustomTraits.Title>Conditional &amp; Rivalry Traits</FCP_Settings_Info_CustomTraits.Title>
+	<FCP_Settings_Info_CustomTraits.Desc>A few traits only kick in under specific conditions. Solar Powered needs sunlight and open sky, Rooted needs the pawn standing still, and you can check whether one's currently active from the pawn's info. A couple of traits cause friction on their own too, since Atom's faithful and the Congregation that opposes them don't get along.</FCP_Settings_Info_CustomTraits.Desc>
+	<FCP_Settings_Info_FactionIdeology.Title>Faction Ideologies</FCP_Settings_Info_FactionIdeology.Title>
+	<FCP_Settings_Info_FactionIdeology.Desc>Several factions come with their own custom ideoligion rather than a reskinned vanilla belief. Children of Atom worship radiation itself and treat Glowing Ones as living saints, and other factions carry their own precepts and deity naming to match.</FCP_Settings_Info_FactionIdeology.Desc>
+	<FCP_Settings_Info_CustomQuests.Title>Custom Radiant Quests</FCP_Settings_Info_CustomQuests.Title>
+	<FCP_Settings_Info_CustomQuests.Desc>Beyond the usual text-swapped fetch quest, there are original questlines. Defending or rescuing survivors at a Vertibird crash site, recovering captured animals, talking a robot or unique character into joining you, running supply deliveries for a faction you're enlisted with.</FCP_Settings_Info_CustomQuests.Desc>
+	<FCP_Settings_Info_Gauntlet.Title>Large-Scale Ambush Events</FCP_Settings_Info_Gauntlet.Title>
+	<FCP_Settings_Info_Gauntlet.Desc>A handful of events throw a long, sustained wave of enemies at you instead of one raid and done. Treat it like a siege you need to prep for, not something you improvise through.</FCP_Settings_Info_Gauntlet.Desc>
+	<FCP_Settings_Info_GOATExam.Title>The G.O.A.T. Exam</FCP_Settings_Info_GOATExam.Title>
+	<FCP_Settings_Info_GOATExam.Desc>Scenarios that include it put every starting colonist through a Vault 101-style aptitude test at game start. Whichever skill their answers lean toward the hardest gets a passion bump and a shot of experience, and the result also rolls a themed personality trait tied to that skill and quietly drops the passion on some other skill they already had, so it's a real tradeoff and not just a free stat boost.</FCP_Settings_Info_GOATExam.Desc>
+
+	<FCP_Settings_Info_Group_Ranks.Title>Ranks &amp; Chain of Command</FCP_Settings_Info_Group_Ranks.Title>
+	<FCP_Settings_Info_RankOverview.Title>Faction Rank Tracks</FCP_Settings_Info_RankOverview.Title>
+	<FCP_Settings_Info_RankOverview.Desc>Some factions run their own chain of command, among them the Brotherhood of Steel, Caesar's Legion, the NCR, the Enclave and the Children of Atom. Enlist with one and every free colonist in your colony is enrolled at the bottom of its rank track, and colonists who join later can be enrolled from the ranks tab. Ranks tie into Royalty titles and Ideology roles where those DLCs are active, so a promotion can also hand out an official title or an ideoligion role. The ranks button at the bottom of the screen is where you manage all of it.</FCP_Settings_Info_RankOverview.Desc>
+	<FCP_Settings_Info_RankPromotion.Title>Promotion &amp; Branching Paths</FCP_Settings_Info_RankPromotion.Title>
+	<FCP_Settings_Info_RankPromotion.Desc>Each rank lists what it takes to move up. That can mean days served in the current rank, skill levels, a number of squires trained, or missions completed. Once a colonist meets every requirement, a track with only one next rank promotes them on its own. A track that forks, like an officer path splitting from a scholarly or religious one, waits for you to pick the direction in the Personnel tab. Many ranks give a lasting bonus, and the highest ones can grant an aura that helps nearby members. Falling out of good standing with the faction suspends those perks until you're back in its favor, but the progress itself is never wiped.</FCP_Settings_Info_RankPromotion.Desc>
+	<FCP_Settings_Info_RankTraining.Title>Training, Drilling &amp; Mentors</FCP_Settings_Info_RankTraining.Title>
+	<FCP_Settings_Info_RankTraining.Desc>You can assign a senior colonist as a junior's mentor in the ranks tab. Out of the box they won't train together on their own, since the No mentor training option in the General tab is on. Turn that off and juniors will leave other work to train under their mentor once a day and sometimes spend their free time watching them work, gaining skill experience either way. Drills and study sessions are always up to you. A colonist on a combat path gets a drill button and one on a scholarly path gets a study button, usable once a day, and both colonists stop to put in a session together.</FCP_Settings_Info_RankTraining.Desc>
+	<FCP_Settings_Info_RankDiscipline.Title>Inspections &amp; Punishment Detail</FCP_Settings_Info_RankDiscipline.Title>
+	<FCP_Settings_Info_RankDiscipline.Desc>Officers and NCOs on a combat rank can inspect a lower-ranked colonist's weapon and armor condition. Well-kept gear earns a commendation, neglected gear earns a reprimand, and either way the inspected colonist draws their weapon and stands for it. The same officers can sentence a subordinate to a stretch of manual labor as punishment instead, which sours their mood but leaves their rank untouched. Both only apply to colonists actually on a combat-flavored rank, never a scholarly or administrative one.</FCP_Settings_Info_RankDiscipline.Desc>
+	<FCP_Settings_Info_RankCommand.Title>Rally &amp; Fall In</FCP_Settings_Info_RankCommand.Title>
+	<FCP_Settings_Info_RankCommand.Desc>The top rank of a track can Rally every combat-ranked member of the faction on the map with a burst of speed and combat effectiveness, or call Fall In to march everyone into formation behind them, up to four ranks deep, holding there until Dismissed. Both are gizmos on the commanding colonist, and both sit on a cooldown so they can't be spammed.</FCP_Settings_Info_RankCommand.Desc>
+	<FCP_Settings_Info_RankExpeditions.Title>Expeditions</FCP_Settings_Info_RankExpeditions.Title>
+	<FCP_Settings_Info_RankExpeditions.Desc>Higher ranks unlock expeditions: a colonist walks off the map edge and comes back days later with loot, skill experience, and sometimes a nearby site revealed. Outcomes scale with the colonist's own skill and the mission's danger, so a green colonist sent on a hard mission risks coming back injured, missing a piece of gear, or busted down a rank, while a skilled one on an easy mission usually comes home clean with some bonus scavenged loot on top.</FCP_Settings_Info_RankExpeditions.Desc>
+	<FCP_Settings_Info_RankRoster.Title>The Ranks Tab</FCP_Settings_Info_RankRoster.Title>
+	<FCP_Settings_Info_RankRoster.Desc>The ranks button at the bottom of the screen opens a dedicated Personnel, Chain of Command, and Service Log window: who's enrolled and their current rank, a family-tree view of who trained whom, and a running log of promotions, demotions, and other rank history across the whole colony.</FCP_Settings_Info_RankRoster.Desc>
+	<FCP_Settings_Info_RankDevTools.Title>Developer Tools</FCP_Settings_Info_RankDevTools.Title>
+	<FCP_Settings_Info_RankDevTools.Desc>With Developer Mode on, the ranks tab gets red DEV buttons to force a promotion or enrollment that skips the normal requirements, and to force an away colonist back from their expedition right away. These are for testing, not meant for normal play.</FCP_Settings_Info_RankDevTools.Desc>
+
+	<FCP_Settings_Info_Group_World.Title>World, Tech &amp; Comfort</FCP_Settings_Info_Group_World.Title>
+	<FCP_Settings_Info_Holotapes.Title>Holotapes &amp; Pip-Boy</FCP_Settings_Info_Holotapes.Title>
+	<FCP_Settings_Info_Holotapes.Desc>Holotapes are collectible reads that stand in for RimWorld's books, Fallout-flavored lore included, and some can be studied once through the Pip-Boy for a flat shot of skill experience.</FCP_Settings_Info_Holotapes.Desc>
+	<FCP_Settings_Info_Terminal_Hacking.Title>Terminal Hacking Minigame</FCP_Settings_Info_Terminal_Hacking.Title>
+	<FCP_Settings_Info_Terminal_Hacking.Desc>Locked terminals run a RobCo-style password-guessing minigame instead of a flat skill check. Click a matched bracket pair mid-hack for a coin flip that either resets your attempts or blacks out a wrong guess, and cracking a terminal rewards a random lore holotape you haven't found yet.</FCP_Settings_Info_Terminal_Hacking.Desc>
+	<FCP_Settings_Info_ResearchTrees.Title>Faction Research Trees</FCP_Settings_Info_ResearchTrees.Title>
+	<FCP_Settings_Info_ResearchTrees.Desc>Most factions run their own tiered research chain gating faction-specific gear. The NCR's runs from Civilian Outfitters up through the Presidential Suite, for example, instead of everything sharing one generic tech tree. Robotics has its own separate line per robot type.</FCP_Settings_Info_ResearchTrees.Desc>
+	<FCP_Settings_Info_Blueprints.Title>Gun Runners Blueprints</FCP_Settings_Info_Blueprints.Title>
+	<FCP_Settings_Info_Blueprints.Desc>Some weapon and gadget schematics are Gun Runners blueprints instead of normal research. Each one needs an actual techprint item you find or buy, and can only be studied at a workbench with a terminal attached, not a plain research desk. The whole system only shows up with Wastelanders active, since that's the mod adding the caravans who actually sell the techprints.</FCP_Settings_Info_Blueprints.Desc>
+	<FCP_Settings_Info_ProductionBenches.Title>Custom Workbenches</FCP_Settings_Info_ProductionBenches.Title>
+	<FCP_Settings_Info_ProductionBenches.Desc>Beyond the terminal-equipped benches blueprints need, there's an Ammo Press for loading your own ammunition and a Power Armor Station that racks a full suit piece by piece on a mannequin frame. Dock a set there and you can swap a whole loadout in one job, and the station slowly repairs whatever's stored on it over time.</FCP_Settings_Info_ProductionBenches.Desc>
+	<FCP_Settings_Info_Tents.Title>Tents &amp; Camp Sleeping</FCP_Settings_Info_Tents.Title>
+	<FCP_Settings_Info_Tents.Desc>Tents are a lightweight, portable place to sleep for caravanning colonists or anyone without a proper bed yet. Better than the dirt, not as good as a real room.</FCP_Settings_Info_Tents.Desc>
+	<FCP_Settings_Info_PocketMaps.Title>Pocket Dimension Maps</FCP_Settings_Info_PocketMaps.Title>
+	<FCP_Settings_Info_PocketMaps.Desc>Certain quests and items drop you into a separate, self-contained map, like a vault or an Oasis-style pocket dimension, cut off from the main world map until you're done there.</FCP_Settings_Info_PocketMaps.Desc>
+	<FCP_Settings_Info_VaultDoor.Title>Rolling Vault Doors</FCP_Settings_Info_VaultDoor.Title>
+	<FCP_Settings_Info_VaultDoor.Desc>The big rotating vault door is slow and heavy on purpose: it grinds open on its own timer with a mechanical groan and a burst of steam, not an instant swing like a normal door. It also won't budge for a colonist who isn't wearing a Pip-Boy, so stumbling onto a sealed vault out in the wasteland doesn't mean you're getting inside right away.</FCP_Settings_Info_VaultDoor.Desc>
+
+	<FCP_Settings_Info_Group_Misc.Title>Other Changes</FCP_Settings_Info_Group_Misc.Title>
+	<FCP_Settings_Info_GearRestrictions.Title>Weapon &amp; Gear Restrictions</FCP_Settings_Info_GearRestrictions.Title>
+	<FCP_Settings_Info_GearRestrictions.Desc>Factions won't sell or wear gear that doesn't fit who they are. Legion forces steer clear of energy weapons, for instance, so shops actually feel different from one another instead of selling the same generic stock.</FCP_Settings_Info_GearRestrictions.Desc>
+	<FCP_Settings_Info_LootableFurniture.Title>Searchable Furniture</FCP_Settings_Info_LootableFurniture.Title>
+	<FCP_Settings_Info_LootableFurniture.Desc>Abandoned shelves you find out in the world aren't just storage. Right-click one and choose Search, and a colonist digs through it once for a random haul of meds, food, scrap, or occasionally a weapon. Once it's searched, that's it, it won't refill.</FCP_Settings_Info_LootableFurniture.Desc>
+	<FCP_Settings_Info_FeralWildlife.Title>Feral &amp; Hostile Wildlife</FCP_Settings_Info_FeralWildlife.Title>
+	<FCP_Settings_Info_FeralWildlife.Desc>Fallout's nastier wildlife hits harder than typical RimWorld animals, and some of it fights dirty. Deathclaws can cloak and go nearly invisible for a stretch before striking, nightstalkers do the same trick more often but for shorter bursts, and fire geckos breathe fire at range instead of just biting. Molerats burrow underground and burst up next to a target for a surprise melee hit, with their burrows spawning more until you dig them out, and mirelurks nest and swarm the same way. Feral variants also carry a hediff that keeps them permanently hostile, so waiting them out or taming them isn't an option like it would be with a normal animal.</FCP_Settings_Info_FeralWildlife.Desc>
+	<FCP_Settings_Info_AnimalHerds.Title>Animal Herds &amp; Companions</FCP_Settings_Info_AnimalHerds.Title>
+	<FCP_Settings_Info_AnimalHerds.Desc>A herd of Fallout-flavored creatures occasionally wanders across the map. Hunt them or leave them be, same idea as RimWorld's thrumbo herds. Some unique characters also show up with a bonded companion animal at their side instead of arriving alone.</FCP_Settings_Info_AnimalHerds.Desc>
+
+	<!-- Scenario Settings -->
+
+	<FCP_Settings_Scenarios_Enlistment>Enlistment</FCP_Settings_Scenarios_Enlistment>
+	<FCP_Settings_Scenarios_EnableEnlistedStart>Allow scenarios to start already enlisted</FCP_Settings_Scenarios_EnableEnlistedStart>
+	<FCP_Settings_Scenarios_EnableEnlistedStart_Desc>When enabled, scenarios that include a "start enlisted" part will automatically enlist your colony with that faction's enlistment program at game start, granting immediate access to salary, provisions, and other enlistment benefits. Disable this to make such scenarios start unenlisted instead.</FCP_Settings_Scenarios_EnableEnlistedStart_Desc>
+	<FCP_Settings_Scenarios_Calendar>Calendar</FCP_Settings_Scenarios_Calendar>
+	<FCP_Settings_Scenarios_StartingYear>Starting year</FCP_Settings_Scenarios_StartingYear>
+	<FCP_Settings_Scenarios_StartingYear_Desc>The in-fiction calendar year your playthrough is set in. Purely cosmetic - it's used in opening narration text where scenarios reference it, but doesn't change game mechanics.</FCP_Settings_Scenarios_StartingYear_Desc>
+
+	<!-- Terminal UI Settings -->
+
+	<FCP_Settings_Terminal>Terminal UI</FCP_Settings_Terminal>
+	<FCP_Settings_Terminal_ColorTheme>Color Theme</FCP_Settings_Terminal_ColorTheme>
+	<FCP_Settings_Terminal_ColorTheme_Green>Green (Fallout 3)</FCP_Settings_Terminal_ColorTheme_Green>
+	<FCP_Settings_Terminal_ColorTheme_Amber>Amber (Fallout: New Vegas)</FCP_Settings_Terminal_ColorTheme_Amber>
+	
+	<!-- Quest Icon Settings -->
+	
+	<FCP_Settings_QuestIcon_ColorTheme>Quest Icon Color</FCP_Settings_QuestIcon_ColorTheme>
 
 	<!-- Stims Settings -->
+
 	<FCP_Settings_Stims>Stims</FCP_Settings_Stims>
 	<FCP_Settings_Stims_AutoStim>Auto-inject stimpaks</FCP_Settings_Stims_AutoStim>
 	<FCP_Settings_Stims_AutoStim_Desc>Pawns will automatically use stimpaks from their inventory when damaged.</FCP_Settings_Stims_AutoStim_Desc>
 	<FCP_Settings_Stims_TeetotalerAutoStim>Teetotalers can auto-inject</FCP_Settings_Stims_TeetotalerAutoStim>
 	<FCP_Settings_Stims_TeetotalerAutoStim_Desc>Allow pawns with the teetotaler trait to automatically use stimpaks.</FCP_Settings_Stims_TeetotalerAutoStim_Desc>
 
+	<!-- Weapon Condition Settings -->
+
+	<FCP_Settings_WeaponCondition>Weapon Condition</FCP_Settings_WeaponCondition>
+	<FCP_Settings_WeaponCondition_Enabled>Enable weapon condition and jamming</FCP_Settings_WeaponCondition_Enabled>
+	<FCP_Settings_WeaponCondition_Enabled_Desc>FCP weapons degrade with each shot. Below 30 condition they may jam mid-combat, causing a shot to fail and penalising shooting accuracy until cleared. At 1 condition the weapon is completely locked and must be repaired at a repair bench before it can fire again.</FCP_Settings_WeaponCondition_Enabled_Desc>
+	<FCP_Settings_WeaponCondition_DegradationRate>Degradation rate: {0}</FCP_Settings_WeaponCondition_DegradationRate>
+	<FCP_Settings_WeaponCondition_DegradationRate_Desc>Scales how much condition FCP weapons lose per shot. 100% is the default rate; 0% stops weapons from losing condition while still allowing jamming and repairs to function.</FCP_Settings_WeaponCondition_DegradationRate_Desc>
+
+	<!-- Grenade Settings -->
+
+	<FCP_Settings_Grenades>Grenades</FCP_Settings_Grenades>
+	<FCP_Settings_Grenades_Consumable>Consumable grenades</FCP_Settings_Grenades_Consumable>
+	<FCP_Settings_Grenades_Consumable_Desc>Grenades are consumed when thrown. Each grenade counts as 1 throw. When equipped grenades run out, they'll auto-reload from inventory. When disabled, both FCP and vanilla grenades can be thrown infinitely like vanilla behavior.</FCP_Settings_Grenades_Consumable_Desc>
+
+	<!-- Named Settlement Settings -->
+
+	<FCP_Settings_NamedSettlements>Named Settlements</FCP_Settings_NamedSettlements>
+	<FCP_Settings_NamedSettlements_Enabled>Use lore-accurate named settlements</FCP_Settings_NamedSettlements_Enabled>
+	<FCP_Settings_NamedSettlements_Enabled_Desc>At world generation, factions with fixed lore locations (like the NCR's Shady Sands or the Enclave's Oil Rig) will rename, relocate, and cap their settlements to match those locations, and populate them with named shops. Disable this to let settlements generate the normal vanilla RimWorld way instead, with random names and placement.</FCP_Settings_NamedSettlements_Enabled_Desc>
+	<FCP_Settings_NamedTraders>Named Settlement Trading</FCP_Settings_NamedTraders>
+	<FCP_Settings_NamedTraders_Enabled>Restrict trade to named shops</FCP_Settings_NamedTraders_Enabled>
+	<FCP_Settings_Ranks>Ranks</FCP_Settings_Ranks>
+	<FCP_Settings_Ranks_NoTraining>No mentor training</FCP_Settings_Ranks_NoTraining>
+	<FCP_Settings_Ranks_NoTraining_Desc>Ranked pawns won't stop what they're doing to train with their mentor or visit them in their free time. Drills and study sessions you order still work.</FCP_Settings_Ranks_NoTraining_Desc>
+	<FCP_Settings_NamedTraders_Enabled_Desc>Settlements with named traders (like Megaton's Craterside Supply or the NCR's Shady Sands) will hide the vanilla "Trade with settlement" option, so you must pick one of their named shops instead. Disable this to trade with the settlement's generic stock the normal RimWorld way, alongside its named shops.</FCP_Settings_NamedTraders_Enabled_Desc>
+
+	<!-- Weapon Condition Inspect Strings -->
+
+	<FCP_WeaponCondition_Condition>Condition: {0}/100</FCP_WeaponCondition_Condition>
+	<FCP_WeaponCondition_Jammed>JAMMED - clearing...</FCP_WeaponCondition_Jammed>
+	<FCP_WeaponCondition_JamMessage>{0}'s {1} has jammed!</FCP_WeaponCondition_JamMessage>
+	<FCP_WeaponCondition_Disabled>BROKEN - must be repaired before use</FCP_WeaponCondition_Disabled>
+	<FCP_JuryRig_FloatMenu>Jury rig: {0}</FCP_JuryRig_FloatMenu>
+	<FCP_JuryRig_MessageDone>{0} jury-rigged {1}. Condition: {2}/100.</FCP_JuryRig_MessageDone>
+
+	<!-- Repair Bench -->
+
+	<FCP_RepairBench_Empty>Weapon slot: empty</FCP_RepairBench_Empty>
+	<FCP_RepairBench_Loaded>Weapon slot: {0}</FCP_RepairBench_Loaded>
+	<FCP_RepairBench_Load>Load weapon</FCP_RepairBench_Load>
+	<FCP_RepairBench_Load_Desc>Select an FCP weapon from the map to load onto the bench for repair.</FCP_RepairBench_Load_Desc>
+	<FCP_RepairBench_Eject>Remove: {0}</FCP_RepairBench_Eject>
+	<FCP_RepairBench_Eject_Desc>Remove the loaded weapon from the bench and drop it at the interaction cell.</FCP_RepairBench_Eject_Desc>
+	<FCP_RepairBench_NoWeapons>No FCP weapons found on the map.</FCP_RepairBench_NoWeapons>
+	<FCP_RepairBench_NoHauler>No colonist available to haul the weapon to the bench.</FCP_RepairBench_NoHauler>
+	<FCP_RepairBench_Done>{0} has repaired {1}.</FCP_RepairBench_Done>
+
+	<!-- Apparel Bench -->
+
+	<FCP_ApparelBench_Empty>Apparel slot: empty</FCP_ApparelBench_Empty>
+	<FCP_ApparelBench_Loaded>Apparel slot: {0}</FCP_ApparelBench_Loaded>
+	<FCP_ApparelBench_Load>Load apparel</FCP_ApparelBench_Load>
+	<FCP_ApparelBench_Load_Desc>Select an FCP garment or armor from the map to load onto the bench for repair.</FCP_ApparelBench_Load_Desc>
+	<FCP_ApparelBench_Eject>Remove: {0}</FCP_ApparelBench_Eject>
+	<FCP_ApparelBench_Eject_Desc>Remove the loaded item from the bench and drop it at the interaction cell.</FCP_ApparelBench_Eject_Desc>
+	<FCP_ApparelBench_NoApparel>No FCP apparel found on the map.</FCP_ApparelBench_NoApparel>
+	<FCP_ApparelBench_NoHauler>No colonist available to haul the item to the bench.</FCP_ApparelBench_NoHauler>
+	<FCP_ApparelBench_Done>{0} has repaired {1}.</FCP_ApparelBench_Done>
+	<FCP_VaultNumberStencil_DialogTitle>Set vault number</FCP_VaultNumberStencil_DialogTitle>
+	<FCP_VaultNumberStencil_DialogNeedsDigits>Enter 1 to {0} digits.</FCP_VaultNumberStencil_DialogNeedsDigits>
+
+	<!-- Delivery Quests -->
+
+	<FCP_NoDeliveryQuestsAvailable>No delivery contracts available at this outpost right now.</FCP_NoDeliveryQuestsAvailable>
+	<FCP_DeliveryQuestAccepted>Delivery contract accepted: bring {COUNT}x {THING} to {DEST}.</FCP_DeliveryQuestAccepted>
+	<FCP_DeliveryQuestNotEnoughItems>Need {COUNT}x {THING} to complete this delivery.</FCP_DeliveryQuestNotEnoughItems>
+
 	<!-- Enlistment Settings -->
+
 	<FCP_Settings_Enlistment>Enlistment</FCP_Settings_Enlistment>
 	<FCP_Settings_Enlistment_ActiveTypes>Active Enlistment Types</FCP_Settings_Enlistment_ActiveTypes>
+	<FCP_Settings_Enlistment_ActiveTypes_Desc>Uncheck a faction to remove its enlistment option from the game entirely. Colonists already enlisted with a disabled faction keep their enlistment until they resign.</FCP_Settings_Enlistment_ActiveTypes_Desc>
+	<FCP_Settings_Enlistment_Checkbox_Desc>Enable or disable enlistment with {0}.</FCP_Settings_Enlistment_Checkbox_Desc>
+
+	<!-- Institute Settings -->
+
+	<FCP_Settings_Institute_Replacement>Synth Replacement</FCP_Settings_Institute_Replacement>
+	<FCP_Settings_Institute_ReplacementEnabled>Enable synth replacement</FCP_Settings_Institute_ReplacementEnabled>
+	<FCP_Settings_Institute_ReplacementEnabled_Desc>When enabled, colonists returning from a caravan trip, a different map, or a Rank expedition have a small chance of quietly being replaced by a Gen 3 synth infiltrator.</FCP_Settings_Institute_ReplacementEnabled_Desc>
+	<FCP_Settings_Institute_ReplacementChance>Replacement chance: {0}</FCP_Settings_Institute_ReplacementChance>
+	<FCP_Settings_Institute_ReplacementChance_Desc>Chance, per eligible colonist per return trip, that they're quietly replaced.</FCP_Settings_Institute_ReplacementChance_Desc>
+	<FCP_Settings_Institute_Relocation>Relocation Offer</FCP_Settings_Institute_Relocation>
+	<FCP_Settings_Institute_RelocationEnabled>Enable relocation offers</FCP_Settings_Institute_RelocationEnabled>
+	<FCP_Settings_Institute_RelocationEnabled_Desc>When enabled, the Institute can occasionally offer to permanently relocate one of your colonists underground in exchange for goods and goodwill.</FCP_Settings_Institute_RelocationEnabled_Desc>
+	<FCP_Settings_Institute_RelocationRewardMin>Minimum reward value: {0}</FCP_Settings_Institute_RelocationRewardMin>
+	<FCP_Settings_Institute_RelocationRewardMax>Maximum reward value: {0}</FCP_Settings_Institute_RelocationRewardMax>
+	<FCP_Settings_Institute_RelocationGoodwill>Goodwill gained: {0}</FCP_Settings_Institute_RelocationGoodwill>
 
 	<!-- Debug Settings-->
+
 	<FCP_Settings_Debug>Debug</FCP_Settings_Debug>
 	<FCP_Settings_Debug_tt>Options to help with the diagnosis of issues or modify behaviour for debugging</FCP_Settings_Debug_tt>
-
 	<FCP_Settings_Debug_Logging>Logging</FCP_Settings_Debug_Logging>
 	<FCP_Settings_Debug_VerboseLogging>Verbose Logging</FCP_Settings_Debug_VerboseLogging>
 
 	<!-- Permits -->
+
 	<FCP_MessagePermitLostOnPromotion>Due to {0_possessive} promotion to {1}, {0_labelShort} has lost {0_possessive} {2} permit</FCP_MessagePermitLostOnPromotion>
 
 	<!-- Storyteller Joiner -->
+
 	<FCP_LetterLabel_SpecialWandererJoins>Special Wanderer: {PAWN_nameDef}</FCP_LetterLabel_SpecialWandererJoins>
 	<FCP_Letter_SpecialWandererJoins>A pawn {PAWN_title} named {PAWN_nameDef} has arrived and wants to join the colony.</FCP_Letter_SpecialWandererJoins>
 	<FCP_RarityCommon>Common</FCP_RarityCommon>
@@ -43,17 +309,291 @@
 \nThe physical form of techprints can range from scraps of paper with diagrams, all the way to advanced self-contained teaching machines. Regardless of form, they play the same role. They give your researchers the confidence that an idea is possible, and a rough idea of the designs used in more established societies.
 \nYour researchers need the foundational knowledge offered by techprints to know where to start on a given technology. Only after enough techprints have been applied can your researchers work out the fine details of how to make use of the technology in your particular situation.
 \nApplying techprints to a satisfied project fulfills half the remaining research progress. In addition, researchers always gain a boost to their intellectual skills when applying techprints, even on already-completed technologies.</FCP_Techprint_Desc>
+	<FCP_GunRunnersBlueprint_Label>Gun Runners blueprint ({PROJECT_label})</FCP_GunRunnersBlueprint_Label>
+	<FCP_GunRunnersBlueprint_Desc>A weapon blueprint sold by the Gun Runners, detailing the construction specifications for '{PROJECT_label}'.
+\nThe Gun Runners are the wasteland's premier arms manufacturer, and their blueprints are prized commodities - buying and applying one grants your engineers the schematics needed to manufacture the weapon themselves.</FCP_GunRunnersBlueprint_Desc>
 	<FCP_WrongXenotype>Wrong xenotype</FCP_WrongXenotype>
 
 	<!-- Weapon Requirements -->
+
 	<FCP_WeaponReq_RequirementsNotMet>Requirements not met</FCP_WeaponReq_RequirementsNotMet>
 	<FCP_WeaponReq_NoXenotype>Requires a xenotype</FCP_WeaponReq_NoXenotype>
 	<FCP_WeaponReq_BannedXenotype>Banned xenotype: {0}</FCP_WeaponReq_BannedXenotype>
 	<FCP_WeaponReq_WrongXenotype>Requires xenotype: {0}</FCP_WeaponReq_WrongXenotype>
 	<FCP_WeaponReq_RequiresApparel>Requires apparel: {0}</FCP_WeaponReq_RequiresApparel>
 
+	<!-- Apparel Requirements -->
+
+	<FCP_ApparelRequirement.RequiresTrait>Requires Trait: {0}</FCP_ApparelRequirement.RequiresTrait>
+	<FCP_ApparelRequirement.RequiresApparel>Requires: {0}</FCP_ApparelRequirement.RequiresApparel>
+	<FCP_ApparelRequirement.RequiresAnyOfApparel>Requires any of: {0}</FCP_ApparelRequirement.RequiresAnyOfApparel>
+	<FCP_ApparelRequirement.RequiresPowerArmorTraining>Requires Power Armor Training</FCP_ApparelRequirement.RequiresPowerArmorTraining>
+
 	<!-- Enlistment - Hostile Factions -->
+
 	<FCP_Enemy_Of_Enlist_Faction>New Enemy</FCP_Enemy_Of_Enlist_Faction>
 	<FCP_Enemy_Of_Enlist_Faction_Desc>By enlisting with {ENLISTED_name}, you have become an enemy of {HOSTILE_name}. They are now hostile toward your colony.</FCP_Enemy_Of_Enlist_Faction_Desc>
+
+	<!-- Enlistment - Start Enlisted ScenPart -->
+
+	<FCP_ScenPart_StartEnlisted>start already enlisted with {0}</FCP_ScenPart_StartEnlisted>
+
+	<!-- G.O.A.T. Exam ScenPart -->
+
+	<FCP_ScenPart_GOATExam>take the G.O.A.T. exam</FCP_ScenPart_GOATExam>
+	<FCP_GOATExam_Title>{0}'s G.O.A.T. Exam</FCP_GOATExam_Title>
+	<FCP_GOATExam_Result>Based on {0}'s answers, the aptitude test suggests a career in {1}.</FCP_GOATExam_Result>
+	<FCP_GOATExam_ResultNone>{0} answered the test so evenly that no clear aptitude stood out.</FCP_GOATExam_ResultNone>
+	<FCP_GOATExam_ResultTrait>The test also flags a personality trait: {0} is {1}.</FCP_GOATExam_ResultTrait>
+	<FCP_GOATExam_ResultTradeoff>All that focus came at a cost - {0} has drifted on {1}, and it shows a little less passion for it now.</FCP_GOATExam_ResultTradeoff>
+	<FCP_GOATExam_Skip>Skip Exam</FCP_GOATExam_Skip>
+
+	<!-- Squatters -->
+
+	<FCP_Squatters_LetStay>Let them stay</FCP_Squatters_LetStay>
+	<FCP_Squatters_TurnAway>Turn them away</FCP_Squatters_TurnAway>
+	<FCP_Squatters_DriveOff>Drive them off</FCP_Squatters_DriveOff>
+	<FCP_Squatters_LetStay_Message>{0} squatter(s) have joined the colony.</FCP_Squatters_LetStay_Message>
+
+	<!-- Notoriety -->
+
+	<FCP_Alert_Notoriety_Label>Wasteland Notoriety</FCP_Alert_Notoriety_Label>
+	<FCP_Alert_Notoriety_Desc>Word has spread about what this colony has been doing to people. Bounty hunters may come looking for a payday.</FCP_Alert_Notoriety_Desc>
+
+	<!-- Explosive Collar -->
+
+	<FCP_Collar_Detonate>Detonate collar</FCP_Collar_Detonate>
+	<FCP_Collar_Detonate_Desc>Set off the explosive charge in this slave's collar, killing them instantly. There is no undoing this.</FCP_Collar_Detonate_Desc>
+
+	<!-- Goodwill Recipe -->
+
+	<GoodwillUnmet>not enough goodwill with {0}, require {1} minimum</GoodwillUnmet>
+	<Goodwill_FactionDefeated>{0} has beed defeated</Goodwill_FactionDefeated>
+	<Goodwill_FactionDontExist>Faction {0} doesn't exist</Goodwill_FactionDontExist>
+
+	<!-- Power Armor -->
+
+	<FCP_CannotUsePowerArmorStation>Cannot use power armor station</FCP_CannotUsePowerArmorStation>
+	<FCP_StorePowerArmor>Store power armor</FCP_StorePowerArmor>
+	<FCP_EquipFromStation>Equip from station</FCP_EquipFromStation>
+	<FCP_SwapPowerArmor>Swap power armor</FCP_SwapPowerArmor>
+	<FCP_StoredApparel>Stored apparel</FCP_StoredApparel>
+
+	<!-- Terminal -->
+
+	<FCP_ExtractHolotape>Search for anything useful</FCP_ExtractHolotape>
+	<FCP_ExtractHolotape_AlreadyExtracted>Already extracted</FCP_ExtractHolotape_AlreadyExtracted>
+	<FCP_ExtractedHolotape>{PAWN_nameDef} found a {1} in the terminal!</FCP_ExtractedHolotape>
+	<FCP_NoHolotapeFound>{PAWN_nameDef} found no useful data in the terminal.</FCP_NoHolotapeFound>
+	<FCP_HolotapeStatus_Extracted>Data already extracted</FCP_HolotapeStatus_Extracted>
+	<FCP_HolotapeStatus_CanExtract>May contain data</FCP_HolotapeStatus_CanExtract>
+	<MustPlaceOnWall>Must place on wall</MustPlaceOnWall>
+	<FCP_HackTerminal>Hack terminal</FCP_HackTerminal>
+	<FCP_TerminalLocked>Locked - requires hacking</FCP_TerminalLocked>
+	<FCP_TerminalHackSuccess>Terminal unlocked - received {0}</FCP_TerminalHackSuccess>
+	<FCP_TerminalHackSuccess_Holotape>Terminal unlocked - {0} added to archive</FCP_TerminalHackSuccess_Holotape>
+	<FCP_TerminalLockedOut>Terminal locked out for {0} hours</FCP_TerminalLockedOut>
+	<FCP_TerminalLockedOut_Status>Locked ({0}h remaining)</FCP_TerminalLockedOut_Status>
+
+	<!-- V.A.T.S. -->
+
+	<FCP_Settings_VATS>V.A.T.S.</FCP_Settings_VATS>
+	<FCP_Settings_VATS_header>V.A.T.S. Settings</FCP_Settings_VATS_header>
+	<FCP_VATS_Settings_EnableSlowDownTime>Enable time slowdown</FCP_VATS_Settings_EnableSlowDownTime>
+	<FCP_VATS_Settings_EnableZoom>Enable the zoom shader</FCP_VATS_Settings_EnableZoom>
+	<FCP_VATS_Settings_ZoomTimeout>How many ticks after creation until we force remove the zoom (in case of bugs): {0} ticks</FCP_VATS_Settings_ZoomTimeout>
+	<FCP_VATS_Settings_CooldownTicks>How many ticks the VATS cooldown is: {0} ticks</FCP_VATS_Settings_CooldownTicks>
+	<FCP_VATS_Settings_BodyPartMultipliers>Accuracy multipliers for various body parts.</FCP_VATS_Settings_BodyPartMultipliers>
+	<FCP_VATS_Settings_Gain_Per_Level>Accuracy Gain Per Level Multiplier [{0}].</FCP_VATS_Settings_Gain_Per_Level>
+	<FCP_VATS_Settings_Gain_Per_Level_Mouseover>Values less than 1 exponentially scale to zero gain per level. Values greater than 1 exponentially scale to infinity.</FCP_VATS_Settings_Gain_Per_Level_Mouseover>
+	<FCP_VATS_Settings_FlatHitChanceBoost>Flat boost to aiming with VATS [{0}].</FCP_VATS_Settings_FlatHitChanceBoost>
+	<FCP_VATS_Settings_FlatHitChanceBoost_Mouseover>Adds a flat boost to aiming, as the calculation for hit chance at lower levels is very not fun.</FCP_VATS_Settings_FlatHitChanceBoost_Mouseover>
+	<FCP_VATS_Settings_ClampingFactor>Clamping Factor for accuracy scaling [{0}]</FCP_VATS_Settings_ClampingFactor>
+	<FCP_VATS_Settings_ClampingFactor_Mouseover>Clamps the max accuracy boost, and scales appropriately</FCP_VATS_Settings_ClampingFactor_Mouseover>
+	<FCP_VATS_Settings_Reset>Reset</FCP_VATS_Settings_Reset>
+	<FCP_VATS_LegendaryStats>Legendary effects:</FCP_VATS_LegendaryStats>
+	<FCP_VATS_MessageReceivedDamageFromHediff>{PAWN_labelShort} has a crippled {1}.</FCP_VATS_MessageReceivedDamageFromHediff>
+
+	<!-- Cages -->
+
+	<FCP_ReleaseAnimalFromCage>Release {0}</FCP_ReleaseAnimalFromCage>
+	<FCP_CarryAnimalToCage>Carry {0} to cage</FCP_CarryAnimalToCage>
+	<FCP_ShouldCaptureCommand>Will this cage capture wild animals.</FCP_ShouldCaptureCommand>
+	<FCP_ShouldCaptureTrue>Will capture wild animals.</FCP_ShouldCaptureTrue>
+	<FCP_ShouldCaptureFalse>Will not capture wild animals.</FCP_ShouldCaptureFalse>
+	<FCP_CageAnimalCapturedLabel>Animal captured!</FCP_CageAnimalCapturedLabel>
+	<FCP_CageAnimalCapturedText>You have captured {0} in your cage.</FCP_CageAnimalCapturedText>
+	<FCP_ChooseAnimalCage>Choose new cage</FCP_ChooseAnimalCage>
+	<FCP_SelectThisCage>Select this cage.</FCP_SelectThisCage>
+	<FCP_TransferAnimalBetweenCages>Transfer {0} to another cage.</FCP_TransferAnimalBetweenCages>
+
+	<!-- Music Expanded -->
+
+	<ME_MusicExpanded>Music Expanded</ME_MusicExpanded>
+	<ME_Theme>Theme</ME_Theme>
+	<ME_ThemeDescription>Theme</ME_ThemeDescription>
+	<ME_SelectTheme>Select Theme</ME_SelectTheme>
+	<ME_ShowNowPlaying>Show Now Playing</ME_ShowNowPlaying>
+	<ME_ShowNowPlayingDescription>When on, a message will appear with the title of the currently selected track.</ME_ShowNowPlayingDescription>
+	<ME_VanillaMusicUpdate>Vanilla Music Update</ME_VanillaMusicUpdate>
+	<ME_VanillaMusicUpdateDescription>When on, RimWorld will play music periodically, rather than constantly.</ME_VanillaMusicUpdateDescription>
+	<ME_SelectSounds>Select Sounds</ME_SelectSounds>
+	<ME_SelectSoundsDescription>This theme will be used for sounds when possible. Any sounds not replaced will use vanilla sounds.</ME_SelectSoundsDescription>
+	<ME_NowPlaying>Now Playing: {0}</ME_NowPlaying>
+	<ME_Vanilla_Label>Music Expanded: Vanilla</ME_Vanilla_Label>
+	<ME_Vanilla_Description>All vanilla SongDefs implemented with the features of MusicExpanded!</ME_Vanilla_Description>
+
+	<!-- Vertibird Atmospheric Only -->
+
+	<FCP_CannotLaunchToOrbit>This vertibird is designed for atmospheric flight only and cannot reach orbital altitudes.</FCP_CannotLaunchToOrbit>
+
+	<!-- Radio -->
+
+	<FCP_Radio_Use>Use radio</FCP_Radio_Use>
+	<FCP_Radio_TuneStation>Tune radio station</FCP_Radio_TuneStation>
+	<FCP_Radio_NowPlaying>Now playing: {0}</FCP_Radio_NowPlaying>
+	<FCP_Radio_CallCaravan>Call {0} ({1} {2})</FCP_Radio_CallCaravan>
+	<FCP_Radio_CallReinforcements>Call reinforcements from {0}</FCP_Radio_CallReinforcements>
+	<FCP_Radio_GatherIntel>Gather intel about the wastes</FCP_Radio_GatherIntel>
+	<FCP_Radio_OnCooldown>ready in {0}d</FCP_Radio_OnCooldown>
+	<FCP_Radio_IntelFoundTitle>Intel Gathered</FCP_Radio_IntelFoundTitle>
+	<FCP_Radio_IntelFoundText>{0} picked up chatter on the radio and pinpointed a nearby location worth investigating: {1}.</FCP_Radio_IntelFoundText>
+	<FCP_Radio_IntelNothingFound>{0} found nothing useful on the radio waves.</FCP_Radio_IntelNothingFound>
+	<FCP_Radio_TraderDead>{0} is dead</FCP_Radio_TraderDead>
+	<FCP_Radio_TraderBusy>{0} is already out and about</FCP_Radio_TraderBusy>
+	<FCP_Radio_TraderArrivedTitle>Trader Arrived</FCP_Radio_TraderArrivedTitle>
+	<FCP_Radio_TraderArrivedText>{0} answered the call over the radio and has arrived to trade, courtesy of {1}.</FCP_Radio_TraderArrivedText>
+
+	<!-- Ranks -->
+
+	<FCP_Rank_TerminalTitle>Rank Terminal</FCP_Rank_TerminalTitle>
+	<FCP_Rank_Unranked>Unranked</FCP_Rank_Unranked>
+	<FCP_Rank_NoPawnSelected>Select a colonist to view their rank.</FCP_Rank_NoPawnSelected>
+	<FCP_Rank_NotEnrolled>No service record on file.</FCP_Rank_NotEnrolled>
+	<FCP_Rank_EnrollIn>Enroll: {0}</FCP_Rank_EnrollIn>
+	<FCP_Rank_RequiresEnlistment>{0}: enlist with them first</FCP_Rank_RequiresEnlistment>
+	<FCP_Rank_DaysInRank>Time in rank: {0}d</FCP_Rank_DaysInRank>
+	<FCP_Rank_Suspended_Title>Rank Suspended</FCP_Rank_Suspended_Title>
+	<FCP_Rank_Suspended_Text>No longer enlisted with the faction that grants this rank. Standing benefits are suspended until you re-enlist with {0}. Progress is not lost.</FCP_Rank_Suspended_Text>
+	<FCP_Rank_Mentor>Mentor:</FCP_Rank_Mentor>
+	<FCP_Rank_NoMentor>None</FCP_Rank_NoMentor>
+	<FCP_Rank_ChoosePath>Choose a path</FCP_Rank_ChoosePath>
+	<FCP_Rank_NextRank>Next rank</FCP_Rank_NextRank>
+	<FCP_Rank_Req_Days>Time in rank: {0}/{1} days</FCP_Rank_Req_Days>
+	<FCP_Rank_Req_SquiresTrained>Trainees mentored: {0}/{1}</FCP_Rank_Req_SquiresTrained>
+	<FCP_Rank_Req_MissionsCompleted>Missions completed: {0}/{1}</FCP_Rank_Req_MissionsCompleted>
+	<FCP_Rank_Promote>Promote</FCP_Rank_Promote>
+	<FCP_Rank_Promoted_Title>Promoted: {0}</FCP_Rank_Promoted_Title>
+	<FCP_Rank_Promoted_Text>{0} has been promoted to {1}.</FCP_Rank_Promoted_Text>
+	<FCP_Rank_TrainingComplete>{0} finished a training session with {1}.</FCP_Rank_TrainingComplete>
+	<FCP_Rank_DrillingComplete>{0} and {1} finished drilling.</FCP_Rank_DrillingComplete>
+	<FCP_Rank_StudyingComplete>{0} and {1} finished studying.</FCP_Rank_StudyingComplete>
+	<FCP_Rank_DrillGizmo>Drill with...</FCP_Rank_DrillGizmo>
+	<FCP_Rank_DrillGizmoDesc>Drill with any colonist. Both stop and draw their weapons for the session. Both gain skill XP. Once per day.</FCP_Rank_DrillGizmoDesc>
+	<FCP_Rank_StudyGizmo>Study with...</FCP_Rank_StudyGizmo>
+	<FCP_Rank_StudyGizmoDesc>Study with another scholarly-ranked colonist. Both gain skill XP. Once per day.</FCP_Rank_StudyGizmoDesc>
+	<FCP_Rank_SessionOnCooldown>Already done today</FCP_Rank_SessionOnCooldown>
+	<FCP_Rank_SendOnExpedition>Send on expedition: {0}</FCP_Rank_SendOnExpedition>
+	<FCP_Rank_OnExpedition>Away on expedition: {0}</FCP_Rank_OnExpedition>
+	<FCP_Rank_ExpeditionReturnsIn>Returns in {0}d</FCP_Rank_ExpeditionReturnsIn>
+	<FCP_Rank_Expedition_ReturnTitle>{0} has returned</FCP_Rank_Expedition_ReturnTitle>
+	<FCP_Rank_Expedition_FailTitle>Mission failed: {0}</FCP_Rank_Expedition_FailTitle>
+	<FCP_Rank_Expedition_FailText>{0}'s {1} went badly and ended in a demotion.</FCP_Rank_Expedition_FailText>
+	<FCP_Rank_Expedition_Injured>{0} came back from their mission injured.</FCP_Rank_Expedition_Injured>
+	<FCP_Rank_Expedition_GearLost>{0} lost their {1} out in the field.</FCP_Rank_Expedition_GearLost>
+	<FCP_Rank_Expedition_NoExit>{0} can't find a way off the map to depart on the expedition.</FCP_Rank_Expedition_NoExit>
+	<FCP_Rank_Expedition_DepartureInterrupted>{0}'s departure was interrupted before they could leave.</FCP_Rank_Expedition_DepartureInterrupted>
+	<FCP_Rank_DevForceReturn>DEV: Force Return</FCP_Rank_DevForceReturn>
+	<FCP_Rank_Demoted_Title>Demoted: {0}</FCP_Rank_Demoted_Title>
+	<FCP_Rank_Demoted_Expedition>{0} was busted down from {1} to {2} after a botched mission.</FCP_Rank_Demoted_Expedition>
+	<FCP_Rank_Demoted_KickedOut>{0} was busted down from {1} to {2} after the faction cut ties with the colony.</FCP_Rank_Demoted_KickedOut>
+	<FCP_Rank_History_Enrolled>Enrolled as {0}.</FCP_Rank_History_Enrolled>
+	<FCP_Rank_MentorDown_Message>{0}'s mentor, {1}, has fallen! {0} surges with a squire's duty.</FCP_Rank_MentorDown_Message>
+	<FCP_Rank_History_MentorDown>Mentor {0} went down in battle. Surged with a squire's duty.</FCP_Rank_History_MentorDown>
+	<FCP_Rank_History_MentorDied>Mentor {0} died in battle.</FCP_Rank_History_MentorDied>
+	<FCP_Rank_RallyGizmo>Rally</FCP_Rank_RallyGizmo>
+	<FCP_Rank_RallyGizmoDesc>Rally every member of {0} on this map with a burst of speed and morale. Once every few days.</FCP_Rank_RallyGizmoDesc>
+	<FCP_Rank_Rally_Title>{0} rallies {1}</FCP_Rank_Rally_Title>
+	<FCP_Rank_Rally_Text>{0} raises a call to arms, and every member of {1} on the map feels its pull.</FCP_Rank_Rally_Text>
+	<FCP_Rank_History_Rallied>Rallied {0}.</FCP_Rank_History_Rallied>
+	<FCP_Rank_FormUpGizmo>Fall In</FCP_Rank_FormUpGizmo>
+	<FCP_Rank_FormUpGizmoDesc>Order {0} to form up behind you in ranks, up to four deep, interrupting whatever they're doing. They'll hold formation until dismissed.</FCP_Rank_FormUpGizmoDesc>
+	<FCP_Rank_FormUp_Message>{0} calls {1} to fall in.</FCP_Rank_FormUp_Message>
+	<FCP_Rank_History_FormedUp>Called {0} to fall in.</FCP_Rank_History_FormedUp>
+	<FCP_Rank_DismissGizmo>Dismiss</FCP_Rank_DismissGizmo>
+	<FCP_Rank_DismissGizmoDesc>Dismiss {0} from formation, letting them return to what they were doing.</FCP_Rank_DismissGizmoDesc>
+	<FCP_Rank_Dismiss_Message>{0} dismisses {1}.</FCP_Rank_Dismiss_Message>
+	<FCP_Rank_History_GearMaintenance>Serviced {0}'s arms and armor at the station.</FCP_Rank_History_GearMaintenance>
+	<FCP_Rank_InspectGizmo>Inspect...</FCP_Rank_InspectGizmo>
+	<FCP_Rank_InspectGizmoDesc>Inspect a lower-ranked colonist's weapon and armor condition. They'll draw their weapon for the review. Well-kept gear earns a commendation, neglected gear earns a reprimand. Once per day per colonist.</FCP_Rank_InspectGizmoDesc>
+	<FCP_Rank_InspectionComplete_Commended>{0} commends {1} for keeping their gear in top condition.</FCP_Rank_InspectionComplete_Commended>
+	<FCP_Rank_InspectionComplete_Reprimanded>{0} reprimands {1} for the poor state of their gear.</FCP_Rank_InspectionComplete_Reprimanded>
+	<FCP_Rank_InspectionComplete_Passed>{0} looks {1} over. Nothing to report either way.</FCP_Rank_InspectionComplete_Passed>
+	<FCP_Rank_InspectionComplete_NoGear>{0} looks {1} over, but there's no weapon or armor to inspect.</FCP_Rank_InspectionComplete_NoGear>
+	<FCP_Rank_History_Inspected>Inspected {0}.</FCP_Rank_History_Inspected>
+	<FCP_Rank_PunishGizmo>Assign Punishment Detail...</FCP_Rank_PunishGizmo>
+	<FCP_Rank_PunishGizmoDesc>Sentence a lower-ranked colonist to a stretch of hard labor, souring their mood. Once per day per colonist.</FCP_Rank_PunishGizmoDesc>
+	<FCP_Rank_PunishmentAssigned>{0} assigns {1} to punishment detail.</FCP_Rank_PunishmentAssigned>
+	<FCP_Rank_PunishmentComplete>{0} finished their punishment detail.</FCP_Rank_PunishmentComplete>
+	<FCP_Rank_History_Punished>Assigned {0} to punishment detail.</FCP_Rank_History_Punished>
+	<FCP_Rank_Tab_Order>Personnel</FCP_Rank_Tab_Order>
+	<FCP_Rank_Tab_Lineage>Chain of Command</FCP_Rank_Tab_Lineage>
+	<FCP_Rank_Tab_Records>Service Log</FCP_Rank_Tab_Records>
+	<FCP_Rank_Lineage_Empty>No lines of succession on file yet. Assign a mentor to start one.</FCP_Rank_Lineage_Empty>
+	<FCP_Rank_Lineage_Founder>{0}, {1} (no mentor on record)</FCP_Rank_Lineage_Founder>
+	<FCP_Rank_Lineage_Trained>{0}, {1} (trained by {2})</FCP_Rank_Lineage_Trained>
+	<FCP_Rank_Lineage_FolderCount>{0} notable, {1} enlisted</FCP_Rank_Lineage_FolderCount>
+	<FCP_Rank_Lineage_Leader>Leader</FCP_Rank_Lineage_Leader>
+	<FCP_Rank_Lineage_Independent>Independent</FCP_Rank_Lineage_Independent>
+	<FCP_Rank_Records_Empty>No entries logged yet.</FCP_Rank_Records_Empty>
+	<FCP_Rank_Records_Entry>{0}d ago, {1}: {2}</FCP_Rank_Records_Entry>
+	<FCP_Rank_DevForcePromote>DEV: Force Promote</FCP_Rank_DevForcePromote>
+	<FCP_Rank_DevForceEnroll>DEV: Force Enroll in {0}</FCP_Rank_DevForceEnroll>
+
+	<!-- Enlist Terminal -->
+
+	<FCP_Enlist_TerminalTitle>{0} Terminal</FCP_Enlist_TerminalTitle>
+	<FCP_Enlist_OpenTerminal>Open Terminal: {0}</FCP_Enlist_OpenTerminal>
+	<FCP_Enlist_OpenTerminalDesc>Open the {0} terminal to manage missions, salary, supplies, and standing.</FCP_Enlist_OpenTerminalDesc>
+	<FCP_Enlist_Tab_Overview>Overview</FCP_Enlist_Tab_Overview>
+	<FCP_Enlist_Tab_Missions>Missions</FCP_Enlist_Tab_Missions>
+	<FCP_Enlist_Tab_Trade>Trade &amp; Supply</FCP_Enlist_Tab_Trade>
+	<FCP_Enlist_Tab_Work>Work Detail</FCP_Enlist_Tab_Work>
+	<FCP_Enlist_Tab_Command>Command</FCP_Enlist_Tab_Command>
+	<FCP_Enlist_NotEnlisted>Not enlisted with {0}.</FCP_Enlist_NotEnlisted>
+	<FCP_Enlist_Goodwill>Standing: {0}</FCP_Enlist_Goodwill>
+	<FCP_Enlist_Promotion>Promotion</FCP_Enlist_Promotion>
+	<FCP_Enlist_NotAvailable>Not available.</FCP_Enlist_NotAvailable>
+	<FCP_Enlist_NoMissions>No missions on file right now.</FCP_Enlist_NoMissions>
+	<FCP_Enlist_BountyInProgress>in progress</FCP_Enlist_BountyInProgress>
+	<FCP_Enlist_Salary>Salary</FCP_Enlist_Salary>
+	<FCP_Enlist_Provisions>Provisions</FCP_Enlist_Provisions>
+	<FCP_Enlist_PromotedProvisions>Provisions (Promoted)</FCP_Enlist_PromotedProvisions>
+	<FCP_Enlist_Storage>Storage</FCP_Enlist_Storage>
+	<FCP_Enlist_Traders>Traders</FCP_Enlist_Traders>
+	<FCP_Enlist_MechSerum>Field Repair</FCP_Enlist_MechSerum>
+	<FCP_Enlist_DeliveryQuests>Delivery Board</FCP_Enlist_DeliveryQuests>
+	<FCP_Enlist_WorkDetails>Work Details</FCP_Enlist_WorkDetails>
+	<FCP_Enlist_AbilityTraining>Ability Training</FCP_Enlist_AbilityTraining>
+	<FCP_TrainingAlreadyActive>{PAWN_nameDef} is already in training.</FCP_TrainingAlreadyActive>
+	<FCP_TrainingNotEnoughFunds>Not enough funds to pay for this training.</FCP_TrainingNotEnoughFunds>
+
+	<!-- GECK -->
+	<FCP_GECK_Activate>Activate G.E.C.K.</FCP_GECK_Activate>
+	<FCP_GECK_ActivateDesc>Trigger the Garden of Eden Creation Kit, converting the barren ground for a wide radius around it into rich, fertile soil. The device is consumed in the process and cannot be reused.</FCP_GECK_ActivateDesc>
+	<FCP_GECK_ConfirmActivate>This will consume the G.E.C.K. permanently, reshaping the earth for a large area around it into rich soil. There is no undoing this once it starts. Proceed?</FCP_GECK_ConfirmActivate>
+	<FCP_GECK_LetterLabel>G.E.C.K. Activated</FCP_GECK_LetterLabel>
+	<FCP_GECK_LetterText>The Garden of Eden Creation Kit has discharged. Ground for a wide radius around the device has been converted to rich, fertile soil, ready for planting. The kit itself is spent, its casing left dark and empty.</FCP_GECK_LetterText>
+
+	<!-- Abolitionists -->
+	<FCP_Abolitionist_ReleaseLetterLabel>The Abolitionists Are Watching</FCP_Abolitionist_ReleaseLetterLabel>
+	<FCP_Abolitionist_ReleaseLetterText>Word travels fast in the wasteland. Freeing {PAWN_nameDef} hasn't gone unnoticed - a runner left a small payment nearby, along with a message: the Abolitionists don't forget who cuts the chains.</FCP_Abolitionist_ReleaseLetterText>
+
+	<!-- Scenario Start Letters -->
+	<FCP_ScenPart_TerminalStartDialog>Opening transmission</FCP_ScenPart_TerminalStartDialog>
+	<FCP_TerminalLetter_Continue>Continue</FCP_TerminalLetter_Continue>
+
+	<!-- Research Items -->
+	<FCP_ResearchAlreadyKnown>{0} is already known</FCP_ResearchAlreadyKnown>
 
 </LanguageData>

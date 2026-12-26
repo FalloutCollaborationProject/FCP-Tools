@@ -1,17 +1,17 @@
-﻿using System.Collections;
+using System.Collections;
 
 namespace FCP.Core;
 
 [StaticConstructorOnStartup]
 public static class CharacterRoleUtils
 {
-    // Central dictionary for CharacterDefs grouped by role type
     private static readonly Dictionary<Type, IList> RoleRegistry = new Dictionary<Type, IList>();
 
-    /// <summary>
-    /// Helper method to get all CharacterDefs with a specific role
-    /// </summary>
-    /// <typeparam name="TRole">The CharacterRole you're looking for</typeparam>
+    private static readonly Dictionary<FactionDef, CharacterDefWithRole<CharacterRole_FactionLeader>[]> LeadersByFaction;
+
+    internal static IReadOnlyList<CharacterDefWithRole<CharacterRole_FactionLeader>> GetLeaders(FactionDef faction)
+        => LeadersByFaction.GetValueOrDefault(faction) ?? [];
+
     public static IReadOnlyList<CharacterDefWithRole<TRole>> GetAllWithRole<TRole>() where TRole : CharacterRole
     {
         if (RoleRegistry.TryGetValue(typeof(TRole), out IList roleList))
@@ -19,13 +19,9 @@ public static class CharacterRoleUtils
             return (List<CharacterDefWithRole<TRole>>)roleList;
         }
 
-        // Return empty list when no characters have this role - this is expected behavior
         return new List<CharacterDefWithRole<TRole>>();
     }
     
-    /// <summary>
-    /// Return a list of all role types in the registry.
-    /// </summary>
     public static IReadOnlyList<Type> GetAllRoleTypes()
     {
         return RoleRegistry.Keys.ToList(); 
@@ -37,18 +33,17 @@ public static class CharacterRoleUtils
         {
             foreach (CharacterRole role in characterDef.roles)
             {
+                if (role == null)
+                    continue;
                 Type roleType = role.GetType();
 
-                // Add the role to the registry
                 if (!RoleRegistry.ContainsKey(roleType))
                 {
-                    // List<CharacterDefWithRole<roleType>>
                     Type listType = typeof(List<>).MakeGenericType(typeof(CharacterDefWithRole<>).MakeGenericType(roleType));
                     
                     RoleRegistry[roleType] = (IList)Activator.CreateInstance(listType);
                 }
 
-                // Add the entry to the registry
                 var defWithRole = Activator.CreateInstance(
                     typeof(CharacterDefWithRole<>).MakeGenericType(roleType),
                     characterDef,
@@ -57,8 +52,9 @@ public static class CharacterRoleUtils
                 RoleRegistry[roleType].Add(defWithRole);
             }
         }
+        LeadersByFaction = GetAllWithRole<CharacterRole_FactionLeader>()
+            .Where(entry => entry.characterDef.faction != null)
+            .GroupBy(entry => entry.characterDef.faction)
+            .ToDictionary(group => group.Key, group => group.OrderByDescending(entry => entry.role.seniority).ToArray());
     }
-
-    
-
 }

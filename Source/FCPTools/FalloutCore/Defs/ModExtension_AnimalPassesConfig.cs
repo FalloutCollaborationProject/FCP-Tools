@@ -1,11 +1,7 @@
-﻿using System.Diagnostics.CodeAnalysis;
 
 namespace FCP.Core;
 
-/// <summary>
-/// Configuration ModExtension for the IncidentWorker_AnimalPasses
-/// </summary>
-[UsedImplicitly, SuppressMessage("ReSharper", "UnassignedField.Global")]
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
 public class ModExtension_AnimalPassesConfig : DefModExtension
 {
     public ThingDef animalThing;

@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+    <!--__________ Bullets __________-->
+
+    <!-- .45-70 Government Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_4570mm</defName>
+        <label>.45-70 Government Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>75</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>22</damageAmountBase>
+            <armorPenetrationBase>1.7</armorPenetrationBase>
+            <stoppingPower>1.5</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .223 Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_223mm</defName>
+        <label>.223 Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>70</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>11</damageAmountBase>
+            <armorPenetrationBase>1.0</armorPenetrationBase>
+            <stoppingPower>0.8</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- BB Pellet -->
+    
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_BB</defName>
+        <label>BB Pellet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>40</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>4</damageAmountBase>
+            <armorPenetrationBase>0.05</armorPenetrationBase>
+            <stoppingPower>0.1</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- Nail -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_Nail</defName>
+        <label>Nail</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>50</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>5</damageAmountBase>
+            <armorPenetrationBase>0.30</armorPenetrationBase>
+            <stoppingPower>0.2</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 12.7mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_127mm</defName>
+        <label>12.7mm Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>75</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>20</damageAmountBase>
+            <armorPenetrationBase>1.3</armorPenetrationBase>
+            <stoppingPower>1.5</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .308 Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_308mm</defName>
+        <label>.308 Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>80</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>20</damageAmountBase>
+            <armorPenetrationBase>1.6</armorPenetrationBase>
+            <stoppingPower>1.2</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 5mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_5mm</defName>
+        <label>5mm Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>70</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>8</damageAmountBase>
+            <armorPenetrationBase>0.9</armorPenetrationBase>
+            <stoppingPower>0.5</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 10mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_10mm</defName>
+        <label>10mm Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>65</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>12</damageAmountBase>
+            <armorPenetrationBase>0.45</armorPenetrationBase>
+            <stoppingPower>0.8</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 9mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_9mm</defName>
+        <label>9mm Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>60</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>10</damageAmountBase>
+            <armorPenetrationBase>0.35</armorPenetrationBase>
+            <stoppingPower>0.6</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .32 Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_32mm</defName>
+        <label>.32 Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>55</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>10</damageAmountBase>
+            <armorPenetrationBase>0.25</armorPenetrationBase>
+            <stoppingPower>0.5</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 14mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_14mm</defName>
+        <label>14mm bullet</label>
+        <description>A powerful 14mm round for high-caliber pistols.</description>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>19</damageAmountBase>
+            <speed>70</speed>
+            <armorPenetrationBase>1.4</armorPenetrationBase>
+            <stoppingPower>1.3</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .45 ACP Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_45ACP</defName>
+        <label>.45 ACP Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>50</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>13</damageAmountBase>
+            <armorPenetrationBase>0.45</armorPenetrationBase>
+            <stoppingPower>1.0</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .22 LR Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_22LR</defName>
+        <label>.22 LR Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>55</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>7</damageAmountBase>
+            <armorPenetrationBase>0.15</armorPenetrationBase>
+            <stoppingPower>0.3</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .44 Magnum Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_44Magnum</defName>
+        <label>.44 Magnum Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>70</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>18</damageAmountBase>
+            <armorPenetrationBase>1.1</armorPenetrationBase>
+            <stoppingPower>1.2</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 5.56mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_556mm</defName>
+        <label>5.56mm Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>10</damageAmountBase>
+            <speed>75</speed>
+            <armorPenetrationBase>1.0</armorPenetrationBase>
+            <stoppingPower>0.7</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- Ranger Sequoia Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_Ranger_Sequoia</defName>
+        <label>Ranger Sequoia Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>24</damageAmountBase>
+            <stoppingPower>1.8</stoppingPower>
+            <speed>70</speed>
+            <armorPenetrationBase>1.8</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- .357 Magnum Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_357mm</defName>
+        <label>.357 Magnum Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>14</damageAmountBase>
+            <stoppingPower>0.9</stoppingPower>
+            <speed>70</speed>
+            <armorPenetrationBase>0.55</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- .50 AE Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_50AE</defName>
+        <label>.50 AE bullet</label>
+        <description>A massive .50 Action Express round for the most powerful handguns.</description>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>20</damageAmountBase>
+            <speed>65</speed>
+            <armorPenetrationBase>1.2</armorPenetrationBase>
+            <stoppingPower>1.5</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- Anti-Material Rifle -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_AMR</defName>
+        <label>AMR Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_big</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>45</damageAmountBase>
+            <stoppingPower>2.5</stoppingPower>
+            <speed>120</speed>
+            <armorPenetrationBase>3.2</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- 20 Gauge Pellet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_20Gauge_Pellet</defName>
+        <label>20 Gauge Pellet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>60</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>2</damageAmountBase>
+            <armorPenetrationBase>0.20</armorPenetrationBase>
+            <stoppingPower>0.4</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- 12 Gauge Pellet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_12Gauge_Pellet</defName>
+        <label>12 Gauge Pellet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+            <shaderType>TransparentPostLight</shaderType>
+        </graphicData>
+        <projectile>
+            <speed>65</speed>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>3</damageAmountBase>
+            <armorPenetrationBase>0.30</armorPenetrationBase>
+            <stoppingPower>0.6</stoppingPower>
+        </projectile>
+    </ThingDef>
+
+    <!-- .50 Cal Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_50Cal</defName>
+        <label>.50 Cal Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_big</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>30</damageAmountBase>
+            <stoppingPower>2.0</stoppingPower>
+            <speed>115</speed>
+            <armorPenetrationBase>2.6</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- 7.62mm Bullet -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_762mm</defName>
+        <label>7.62mm Bullet</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>16</damageAmountBase>
+            <stoppingPower>1.0</stoppingPower>
+            <speed>80</speed>
+            <armorPenetrationBase>1.5</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- Autocannon Shell -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_Autocannon</defName>
+        <label>Autocannon Shell</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_big</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>40</damageAmountBase>
+            <stoppingPower>3.0</stoppingPower>
+            <speed>100</speed>
+            <armorPenetrationBase>3.0</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+    <!-- Shotgun Slug -->
+
+    <ThingDef ParentName="BaseBullet">
+        <defName>FCP_Bullet_Shotgun</defName>
+        <label>Shotgun Slug</label>
+        <graphicData>
+            <texPath>Things/Projectile/Bullet_Small</texPath>
+            <graphicClass>Graphic_Single</graphicClass>
+        </graphicData>
+        <projectile>
+            <damageDef>Bullet</damageDef>
+            <damageAmountBase>25</damageAmountBase>
+            <stoppingPower>1.8</stoppingPower>
+            <speed>55</speed>
+            <armorPenetrationBase>1.2</armorPenetrationBase>
+        </projectile>
+    </ThingDef>
+
+</Defs>

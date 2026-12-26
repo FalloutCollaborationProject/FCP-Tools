@@ -1,0 +1,150 @@
+<Defs>
+    <ShaderDef>
+        <defName>FCP_InstituteRelayColumn</defName>
+        <shaderProgram>
+            <vertexShaderFileName>FCP_InstituteRelayColumn.vert.glsl</vertexShaderFileName>
+            <fragmentShaderFileName>FCP_InstituteRelayColumn.frag.glsl</fragmentShaderFileName>
+            <useTexture>false</useTexture>
+            <transparent>true</transparent>
+            <depthTest>false</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <blendMode>Additive</blendMode>
+            <renderQueue>3152</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_InstituteRelayColumn</defName>
+        <shaderPath>FCP_InstituteRelayColumn</shaderPath>
+    </ShaderTypeDef>
+
+    <ShaderDef>
+        <defName>FCP_InstituteRelayGround</defName>
+        <shaderProgram>
+            <vertexShaderFileName>FCP_InstituteRelayGround.vert.glsl</vertexShaderFileName>
+            <fragmentShaderFileName>FCP_InstituteRelayGround.frag.glsl</fragmentShaderFileName>
+            <useTexture>false</useTexture>
+            <transparent>true</transparent>
+            <depthTest>false</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <blendMode>Additive</blendMode>
+            <renderQueue>3152</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_InstituteRelayGround</defName>
+        <shaderPath>FCP_InstituteRelayGround</shaderPath>
+    </ShaderTypeDef>
+
+    <EffecterDef>
+        <defName>FCP_InstituteRelayArrival</defName>
+        <!-- Maintain for exactly one sound interval. Flecks finish independently. -->
+        <maintainTicks>6</maintainTicks>
+        <children>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+                <fleckDef>FCP_InstituteRelayArrivalGround</fleckDef>
+                <absoluteAngle>true</absoluteAngle>
+                <rotation>0</rotation>
+            </li>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+                <fleckDef>FCP_InstituteRelayArrivalColumn</fleckDef>
+                <absoluteAngle>true</absoluteAngle>
+                <rotation>0</rotation>
+            </li>
+            <li>
+                <subEffecterClass>SubEffecter_SoundIntermittent</subEffecterClass>
+                <intermittentSoundInterval>6</intermittentSoundInterval>
+                <soundDef>FCP_Sound_InstituteRelay</soundDef>
+            </li>
+        </children>
+    </EffecterDef>
+
+    <FleckDef ParentName="FleckBase">
+        <defName>FCP_InstituteRelayArrivalGround</defName>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <solidTime>1</solidTime>
+        <graphicData>
+            <graphicClass>Graphic_FleckPulse</graphicClass>
+            <shaderType>FCP_InstituteRelayGround</shaderType>
+            <texPath>Things/Mote/PsycastSkipFlash</texPath>
+            <drawSize>4.4</drawSize>
+            <shaderParameters>
+                <_Departure>0</_Departure>
+            </shaderParameters>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef ParentName="FleckBase">
+        <defName>FCP_InstituteRelayArrivalColumn</defName>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <solidTime>1</solidTime>
+        <graphicData>
+            <graphicClass>Graphic_FleckPulse</graphicClass>
+            <shaderType>FCP_InstituteRelayColumn</shaderType>
+            <texPath>Things/Mote/PsycastSkipFlash</texPath>
+            <drawSize>(3.2, 4.8)</drawSize>
+            <shaderParameters>
+                <_Departure>0</_Departure>
+            </shaderParameters>
+        </graphicData>
+    </FleckDef>
+
+    <EffecterDef>
+        <defName>FCP_InstituteRelayDeparture</defName>
+        <!-- Maintain for exactly one sound interval. Flecks finish independently. -->
+        <maintainTicks>6</maintainTicks>
+        <children>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+                <fleckDef>FCP_InstituteRelayDepartureGround</fleckDef>
+                <absoluteAngle>true</absoluteAngle>
+                <rotation>0</rotation>
+            </li>
+            <li>
+                <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+                <fleckDef>FCP_InstituteRelayDepartureColumn</fleckDef>
+                <absoluteAngle>true</absoluteAngle>
+                <rotation>0</rotation>
+            </li>
+            <li>
+                <subEffecterClass>SubEffecter_SoundIntermittent</subEffecterClass>
+                <intermittentSoundInterval>6</intermittentSoundInterval>
+                <soundDef>FCP_Sound_InstituteRelay</soundDef>
+            </li>
+        </children>
+    </EffecterDef>
+
+    <FleckDef ParentName="FleckBase">
+        <defName>FCP_InstituteRelayDepartureGround</defName>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <solidTime>1</solidTime>
+        <graphicData>
+            <graphicClass>Graphic_FleckPulse</graphicClass>
+            <shaderType>FCP_InstituteRelayGround</shaderType>
+            <texPath>Things/Mote/PsycastSkipFlash</texPath>
+            <drawSize>4.4</drawSize>
+            <shaderParameters>
+                <_Departure>1</_Departure>
+            </shaderParameters>
+        </graphicData>
+    </FleckDef>
+
+    <FleckDef ParentName="FleckBase">
+        <defName>FCP_InstituteRelayDepartureColumn</defName>
+        <altitudeLayer>MoteOverhead</altitudeLayer>
+        <solidTime>1</solidTime>
+        <graphicData>
+            <graphicClass>Graphic_FleckPulse</graphicClass>
+            <shaderType>FCP_InstituteRelayColumn</shaderType>
+            <texPath>Things/Mote/PsycastSkipFlash</texPath>
+            <drawSize>(3.2, 4.8)</drawSize>
+            <shaderParameters>
+                <_Departure>1</_Departure>
+            </shaderParameters>
+        </graphicData>
+    </FleckDef>
+
+</Defs>

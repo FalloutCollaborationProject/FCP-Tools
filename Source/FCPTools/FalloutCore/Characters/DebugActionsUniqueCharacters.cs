@@ -8,10 +8,18 @@ public static class DebugActionsUniqueCharacters
 {
     private const string CategoryName = "FCP: Characters";
 
+    [DebugAction(CategoryName, "Log Age Risks", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
+    private static void LogAgeRisks()
+    {
+        var risks = DefDatabase<CharacterDef>.AllDefsListForReading
+            .Select(character => character.AgeRisk()).Where(risk => risk != null).ToList();
+        FCPLog.Message($"Characters at risk of old-age injuries ({risks.Count})\n" + string.Join("\n", risks));
+    }
+
     [DebugAction(CategoryName, "Log Characters", actionType = DebugActionType.Action, allowedGameStates = AllowedGameStates.Playing)]
     private static void LogCharacters()
     {
-        var characterDefs = DefDatabase<CharacterDef>.AllDefsListForReading;
+        List<CharacterDef> characterDefs = DefDatabase<CharacterDef>.AllDefsListForReading;
 
         FCPLog.Message("Logging Characters: ");
         foreach (CharacterDef charDef in characterDefs)
